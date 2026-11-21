@@ -110,6 +110,8 @@ func get_item_at_mouse_pos(pos: Vector2) -> D2Item:
 
 func get_tooltip_position() -> Vector2:
 	var row: TreeItem = _tree.get_item_at_position(_tree.get_local_mouse_position())
+	if not row:
+		return Vector2.ZERO
 	var row_rect: Rect2 = _tree.get_item_area_rect(row)
 	return _tree.global_position + row_rect.position + Vector2(0, row_rect.size.y)
 
