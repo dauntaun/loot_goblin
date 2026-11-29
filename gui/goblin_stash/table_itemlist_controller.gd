@@ -65,12 +65,14 @@ func _init(tree: Tree) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if (event.button_index == MOUSE_BUTTON_LEFT) and event.pressed:
 			var row: TreeItem = _tree.get_item_at_position(event.position)
 	
 			if row and row.get_parent() == _tree.get_root():
+				if event.double_click:
+					double_clicked.emit()
+					return
 				_handle_row_selection(row, event)
-				#_tree.accept_event()
 				return
 	
 	elif event is InputEventKey:
@@ -101,6 +103,10 @@ func _gui_input(event: InputEvent) -> void:
 		TooltipHandler.hide_tooltip()
 
 
+func get_control() -> Control:
+	return _tree
+
+
 func get_item_at_mouse_pos(pos: Vector2) -> D2Item:
 	var row: TreeItem = _tree.get_item_at_position(pos)
 	if not row:
@@ -112,8 +118,20 @@ func get_tooltip_position() -> Vector2:
 	var row: TreeItem = _tree.get_item_at_position(_tree.get_local_mouse_position())
 	if not row:
 		return Vector2.ZERO
+
 	var row_rect: Rect2 = _tree.get_item_area_rect(row)
-	return _tree.global_position + row_rect.position + Vector2(0, row_rect.size.y)
+	var row_top: Vector2 = _tree.global_position + row_rect.position
+	var row_bottom: Vector2 = row_top + Vector2(0, row_rect.size.y)
+
+	var tooltip_height: float = TooltipHandler._tooltip.size.y
+	var screen_bottom: float = _tree.get_viewport_rect().end.y
+
+	# If the tooltip would extend beyond the bottom of the viewport,
+	# place it entirely above the row instead.
+	if row_bottom.y + tooltip_height > screen_bottom:
+		return row_top - Vector2(0, tooltip_height)
+
+	return row_bottom
 
 
 func _on_column_clicked(col_index: int, _mouse_button: int) -> void:
@@ -155,9 +173,7 @@ func rebuild_display(items: Array[D2Item]) -> void:
 
 func clear_selection() -> void:
 	_clear_manual_selection()
-	_prev_selected_items.clear()
 	_selection_anchor = null
-	items_selected.emit(_selected_items)
 
 
 func select_all_items() -> void:
@@ -173,72 +189,8 @@ func select_all_items() -> void:
 	_emit_manual_selection()
 
 
-func restore_last_selection(restore_selection: RestoreSelection, restore_fallback := RestoreFallback.NONE) -> void:
-	match restore_selection:
-		RestoreSelection.BY_INDEX:
-			var child_count := _tree.get_root().get_child_count()
-			if child_count >= _prev_selected_index + 1:
-				_select_existing_row_by_index(_prev_selected_index)
-				return
-		RestoreSelection.BY_ITEM:
-			_restore_previous_selection()
-			return
-		RestoreSelection.NONE:
-			return
-	# Fallback
-	match restore_fallback:
-		RestoreFallback.FIRST_INDEX:
-			_select_existing_row_by_index(0)
-		RestoreFallback.LAST_INDEX:
-			_select_existing_row_by_index(-1)
-
-
-func _restore_previous_selection() -> void:
-	_clear_manual_selection()
-	_selection_anchor = null
-
-	var last_selected_row: TreeItem = null
-
-	for item: D2Item in _prev_selected_items:
-		if not _item_map.has(item):
-			continue
-
-		var row: TreeItem = _item_map[item]
-		_set_row_selected(row, true)
-		last_selected_row = row
-
-	if last_selected_row:
-		_selection_anchor = last_selected_row
-		_prev_selected_index = last_selected_row.get_index()
-
-	_emit_manual_selection()
-
-
-func _select_existing_row_by_index(index: int) -> void:
-	var root := _tree.get_root()
-	if not root:
-		return
-
-	var rows: Array[TreeItem] = root.get_children()
-	if rows.is_empty():
-		return
-
-	# Support negative indices, such as -1 for the last row.
-	if index < 0:
-		index += rows.size()
-
-	if index < 0 or index >= rows.size():
-		return
-
-	var row: TreeItem = rows[index]
-	_clear_manual_selection()
-	_set_row_selected(row, true)
-
-	_selection_anchor = row
-	_save_previous_selection()
-	_prev_selected_index = index
-
-	_emit_manual_selection()
+func get_max_items_per_page() -> int:
+	return 150
 
 
 func _create_row(item: D2Item) -> void:
@@ -329,19 +281,7 @@ func _handle_row_selection(row: TreeItem, event: InputEventMouseButton) -> void:
 		_clear_manual_selection()
 		_set_row_selected(row, true)
 		_selection_anchor = row
-
-	_prev_selected_index = row.get_index()
-	_save_previous_selection()
 	_emit_manual_selection()
-
-
-func _save_previous_selection() -> void:
-	_prev_selected_items.clear()
-
-	for selected_row: TreeItem in _selected_rows:
-		var item: D2Item = selected_row.get_metadata(0)
-		if item:
-			_prev_selected_items.append(item)
 
 
 func _toggle_row_selection(row: TreeItem) -> void:

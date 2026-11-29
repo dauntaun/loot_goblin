@@ -16,6 +16,7 @@ const FILE_FONT = preload("uid://cen8snwgwauy1")
 @onready var _settings_tabs: TabContainer = %SettingsTabs
 # Global settings
 @onready var _version_label: Label = %VersionLabel
+@onready var _choose_load_goblin: CheckBox = %LoadGoblin
 @onready var _reset_goblin_debug: Control = %ResetGoblinDebug
 @onready var _choose_instant_search: CheckBox = %InstantSearch
 @onready var _choose_goblin_tooltips: CheckBox = %StashTooltips
@@ -34,7 +35,12 @@ const FILE_FONT = preload("uid://cen8snwgwauy1")
 @onready var _choose_default_stash_page: SpinBox = %DefaultStashPage
 @onready var _choose_auto_retrieve: CheckBox = %AutoRetrieve
 @onready var _choose_hardcore: OptionButton = %HardcoreSelect
+@onready var _choose_collection: OptionButton = %CollectionSelect
+@onready var _choose_source: OptionButton = %SourceSelect
 @onready var _choose_load_characters: CheckBox = %LoadCharacters
+@onready var _choose_load_shared: CheckBox = %LoadShared
+# Update settings
+@onready var _choose_update_check: CheckBox = %ChooseUpdateCheck
 
 # Updated via signals
 @onready var _loaded_goblin_save_file_label: LineEdit = %LoadedGoblinLabel
@@ -44,16 +50,20 @@ const FILE_FONT = preload("uid://cen8snwgwauy1")
 func _ready() -> void:
 	for child: Node in _loaded_pd2_files.get_children():
 		child.queue_free()
+	_choose_collection.clear()
 	_version_label.text = "v" + GlobalSettings.version
 	_reset_goblin_debug.visible = GlobalSettings.debug_mode
 	sync_controls_with_settings()
 	# Item list
 	_settings_list.item_selected.connect(func(index: int): _settings_tabs.current_tab = index)
+	_settings_list.select(0)
+	_settings_list.item_selected.emit(0)
 	# Unsaved changes
 	CommandQueue.command_queued.connect(_disable_option_buttons)
 	CommandQueue.queue_committed.connect(_enable_option_buttons)
 	CommandQueue.queue_undone.connect(_enable_option_buttons)
 	# Connect to global settings
+	_choose_load_goblin.toggled.connect(GlobalSettings.update_setting.bind("load_goblin"))
 	_choose_instant_search.toggled.connect(GlobalSettings.update_setting.bind("instant_search"))
 	_choose_goblin_tooltips.toggled.connect(GlobalSettings.update_setting.bind("show_goblin_tooltips"))
 	_choose_pd2_tooltips.toggled.connect(GlobalSettings.update_setting.bind("show_pd2_tooltips"))
@@ -70,14 +80,40 @@ func _ready() -> void:
 	_choose_default_stash_page.value_changed.connect(GlobalSettings.update_setting.bind("pd2_stash_page"))
 	_choose_auto_retrieve.toggled.connect(GlobalSettings.update_setting.bind("auto_retrieve"))
 	_choose_hardcore.item_selected.connect(GlobalSettings.update_setting.bind("hardcore_shared_stash"))
+	_choose_source.item_selected.connect(GlobalSettings.update_setting.bind("default_source"))
+	_choose_collection.item_selected.connect(func(index: int) -> void:
+		var collection_id: int = _choose_collection.get_item_metadata(index)
+		GlobalSettings.update_setting(collection_id, "default_collection"))
 	_choose_load_characters.toggled.connect(GlobalSettings.update_setting.bind("load_characters"))
+	_choose_load_shared.toggled.connect(GlobalSettings.update_setting.bind("load_pd2_shared"))
+	
+	_choose_update_check.toggled.connect(GlobalSettings.update_setting.bind("check_for_updates"))
 	# Connect to StashRegistry
-	StashRegistry.goblin_registered.connect(func() -> void:
-		_loaded_goblin_save_file_label.text = StashRegistry.get_goblin_save_file().load_path.get_file())
-	StashRegistry.pd2_shared_registered.connect(func() -> void:
-		_loaded_pd2_save_file_label.text = StashRegistry.get_pd2_shared_save_file().load_path.get_file()
-		save_pd2_button.disabled = false)
-	StashRegistry.characters_registered.connect(_show_character_files)
+	StashRegistry.registration_completed.connect(func() -> void:
+		if StashRegistry.is_goblin_registered():
+			_loaded_goblin_save_file_label.text = StashRegistry.get_goblin_save_file().load_path.get_file()
+		else:
+			_loaded_goblin_save_file_label.text = ""
+		_sync_default_collection_options())
+	StashRegistry.registration_completed.connect(func() -> void:
+		if StashRegistry.is_pd2_shared_registered():
+			_loaded_pd2_save_file_label.text = StashRegistry.get_pd2_shared_save_file().load_path.get_file()
+			save_pd2_button.disabled = false
+		else:
+			_loaded_pd2_save_file_label.text = ""
+			save_pd2_button.disabled = true)
+	StashRegistry.registration_completed.connect(_sync_character_file_labels)
+	StashRegistry.collections_changed.connect(_sync_default_collection_options)
+
+
+func _sync_default_collection_options() -> void:
+	_choose_collection.clear()
+	for i: int in StashRegistry.get_collection_count():
+		var collection_id := StashRegistry.get_collection_id_by_index(i)
+		var collection_name := StashRegistry.get_collection_name(collection_id)
+		_choose_collection.add_item(collection_name)
+		_choose_collection.set_item_metadata(i, collection_id)
+		_choose_collection.selected = GlobalSettings.default_collection
 
 
 func _restore_background_color() -> void:
@@ -101,7 +137,7 @@ func _enable_option_buttons() -> void:
 	load_stash_button.disabled = false
 
 
-func _show_character_files() -> void:
+func _sync_character_file_labels() -> void:
 	for child: Node in _loaded_pd2_files.get_children():
 		child.queue_free()
 	
@@ -118,6 +154,8 @@ func _show_character_files() -> void:
 
 
 func sync_controls_with_settings() -> void:
+	_choose_source.selected = GlobalSettings.default_source
+	_choose_collection.selected = GlobalSettings.default_collection
 	_choose_instant_search.button_pressed = GlobalSettings.instant_search
 	_choose_goblin_tooltips.button_pressed = GlobalSettings.show_goblin_tooltips
 	_choose_pd2_tooltips.button_pressed = GlobalSettings.show_pd2_tooltips
@@ -131,3 +169,7 @@ func sync_controls_with_settings() -> void:
 	_choose_auto_retrieve.button_pressed = GlobalSettings.auto_retrieve
 	_choose_hardcore.selected = GlobalSettings.hardcore_shared_stash
 	_choose_load_characters.button_pressed = GlobalSettings.load_characters
+	_choose_load_shared.button_pressed = GlobalSettings.load_pd2_shared
+	_choose_load_goblin.button_pressed = GlobalSettings.load_goblin
+	
+	_choose_update_check.button_pressed = GlobalSettings.check_for_updates

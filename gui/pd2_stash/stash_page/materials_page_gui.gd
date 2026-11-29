@@ -1,4 +1,4 @@
-class_name MaterialsPageGUI # TODO make base class with regular stash pages
+class_name MaterialsPageGUI
 extends Control
 
 var _initialized: bool = false
@@ -178,12 +178,11 @@ var _initialized: bool = false
 }
 
 
-func _ready() -> void:
-	StashRegistry.pd2_shared_registered.connect(init_materials)
-
-
-func init_materials() -> void:
-	var materials_page := StashRegistry.get_pd2_shared_save_file().materials_page
+func init_materials(materials_page: MaterialsPage) -> void:
+	if not materials_page:
+		_initialized = false
+		reset()
+		return
 	if _initialized:
 		reset()
 	var items := materials_page.get_materials()

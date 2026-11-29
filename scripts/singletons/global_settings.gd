@@ -21,6 +21,9 @@ const DEFAULT_BACKGROUND_COLOR := Color("#4f4770")
 
 const SETTINGS := {
 	# Global
+	"default_collection": {"section": GLOBAL_SECTION, "default": 0},
+	"default_source": {"section": GLOBAL_SECTION, "default": 1},
+	"load_goblin": {"section": GLOBAL_SECTION, "default": true},
 	"instant_search": {"section": GLOBAL_SECTION, "default": true},
 	"show_goblin_tooltips": {"section": GLOBAL_SECTION, "default": true},
 	"show_pd2_tooltips": {"section": GLOBAL_SECTION, "default": true},
@@ -28,6 +31,7 @@ const SETTINGS := {
 	"character_level": {"section": GLOBAL_SECTION, "default": 99, "min": 1, "max": 99},
 	"max_backups": {"section": GLOBAL_SECTION, "default": 5, "min": 0, "max": 10},
 	"background_color": {"section": GLOBAL_SECTION, "default": Color("#4f4770")},
+	"check_for_updates": {"section": GLOBAL_SECTION, "default": true},
 
 	# PD2
 	"pd2_folder": {"section": PD2_SECTION, "default": "C:/Program Files (x86)/Diablo II/Save"},
@@ -35,12 +39,16 @@ const SETTINGS := {
 	"auto_retrieve": {"section": PD2_SECTION, "default": false},
 	"hardcore_shared_stash": {"section": PD2_SECTION, "default": false},
 	"load_characters": {"section": PD2_SECTION, "default": true},
+	"load_pd2_shared": {"section": PD2_SECTION, "default": true},
 }
 
 var version: String
 var debug_mode := false
-var force_update_cache := true
+var force_update_cache := false
 # Setting vars
+var default_source: int
+var default_collection: int
+var load_goblin: bool
 var max_backups: int
 var instant_search: bool
 var show_goblin_tooltips: bool
@@ -52,8 +60,11 @@ var background_color: Color
 var pd2_folder: String
 var hardcore_shared_stash: bool
 var load_characters: bool
+var load_pd2_shared: bool
 var pd2_stash_page: int
 var auto_retrieve: bool
+
+var check_for_updates: bool
 
 var _config_file := ConfigFile.new()
 
@@ -84,6 +95,10 @@ func get_shared_stash_path() -> String:
 	else:
 		dir = dir.path_join(SOFTCORE_SHARED_STASH_FILENAME)
 	return dir
+
+
+func get_shared_stash_filename() -> String:
+	return HARDCORE_SHARED_STASH_FILENAME if hardcore_shared_stash else SOFTCORE_SHARED_STASH_FILENAME
 
 
 func get_pd2_folder() -> String:

@@ -970,13 +970,13 @@ func get_item_invfile(item: D2Item) -> Texture2D:
 		var unique_invfile: String = unique_items[item.unique_id]["invfile"]
 		if unique_invfile == "":
 			unique_invfile = all_codes[item.code_string].get("uniqueinvfile", "")
-		if unique_invfile != "":
+		else:
 			invfile = unique_invfile
 	elif item.rarity == D2Item.ItemRarity.SET:
 		var set_invfile: String = set_items[item.set_id]["invfile"]
 		if set_invfile == "":
 			set_invfile = all_codes[item.code_string].get("setinvfile", "")
-		if set_invfile != "":
+		else:
 			invfile = set_invfile
 	var texture: Texture2D = load("res://assets/item_art/" + invfile + ".png")
 	if not texture:

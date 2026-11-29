@@ -1,3 +1,4 @@
+class_name ItemTransferGUI
 extends Control
 
 @onready var item_info: ItemTooltip = %ItemInfo
@@ -23,12 +24,13 @@ func _ready() -> void:
 	ItemSelection.active_page_changed.connect(_update_page_label)
 	ItemSelection.active_page_changed.connect(_update_transfer_button.unbind(1))
 	ItemSelection.active_character_changed.connect(_update_transfer_button.unbind(1))
+	ItemSelection.active_character_changed.connect(_sync_character_options.unbind(1))
 	ItemSelection.active_collection_changed.connect(_update_transfer_button.unbind(1))
+	ItemSelection.active_collection_changed.connect(_sync_goblin_options.unbind(1))
 	ItemSelection.selection_changed.connect(_update_item_info)
 	
-	StashRegistry.characters_registered.connect(_update_character_options)
-	StashRegistry.goblin_registered.connect(_update_goblin_options)
-	StashRegistry.collections_changed.connect(_update_goblin_options)
+	StashRegistry.registration_completed.connect(_sync_destination_options)
+	StashRegistry.collections_changed.connect(_sync_goblin_options)
 	
 	transfer_button.pressed.connect(ItemSelection.transfer_selection)
 	destination_stash_option.item_selected.connect(_change_destination)
@@ -40,7 +42,12 @@ func _ready() -> void:
 	_update_destination_labels(ItemSelection.get_destination_stash_type())
 
 
-func _update_character_options() -> void:
+func _sync_destination_options() -> void:
+	_sync_character_options()
+	_sync_goblin_options()
+
+
+func _sync_character_options() -> void:
 	character_option.clear()
 	
 	var character_names := StashRegistry.get_character_names()
@@ -49,19 +56,25 @@ func _update_character_options() -> void:
 	for i: int in character_names.size():
 		character_option.add_item(character_names[i])
 		_character_option_map[character_option.item_count - 1] = character_ids[i]
-		if ItemSelection.get_destination_character_id() == -1:
-			ItemSelection.set_destination_character(character_ids[i])
+		if character_ids[i] == ItemSelection.get_destination_character_id():
+			character_option.selected = i
+	
+	if ItemSelection.get_destination_character_id() == -1 and not character_ids.is_empty():
+		ItemSelection.set_destination_character(character_ids[0])
 
 
-func _update_goblin_options() -> void:
+func _sync_goblin_options() -> void:
 	collection_option.clear()
 	var collection_ids := StashRegistry.get_goblin_collection_ids()
 	for i: int in collection_ids.size():
-		var collection := StashRegistry.get_goblin_collection(collection_ids[i])
-		collection_option.add_item(collection.name)
-		_collection_option_map[i] = collection_ids[i]
-	if ItemSelection.get_destination_collection_id() == -1:
-		ItemSelection.set_destination_collection(collection_ids[0])
+		var collection_id := collection_ids[i]
+		collection_option.add_item(StashRegistry.get_collection_name(collection_id))
+		_collection_option_map[i] = collection_id
+		if collection_id == ItemSelection.get_destination_collection_id():
+			collection_option.selected = i
+	
+	if not StashRegistry.has_collection(ItemSelection.get_destination_collection_id()):
+		ItemSelection.set_destination_collection(StashRegistry.get_main_collection_id())
 
 
 func _update_item_info() -> void:
@@ -75,25 +88,35 @@ func _update_item_info() -> void:
 
 
 func _update_transfer_button() -> void:
-	match ItemSelection.can_transfer_selection():
+	var item_count := ItemSelection.get_selected_items().size()
+	transfer_button.text = "Send (%d)" % ItemSelection.get_selected_items().size() if item_count > 1 else "Send"
+	match ItemSelection.get_transfer_selection_outcome():
 		ItemSelection.SelectionTransferOutcome.ALLOWED:
-			var item_count := ItemSelection.get_selected_items().size()
-			transfer_button.text = "Send (%d)" % ItemSelection.get_selected_items().size() if item_count > 1 else "Send"
+			transfer_button.tooltip_text = "Send selected items"
 			transfer_button.disabled = false
+		ItemSelection.SelectionTransferOutcome.NO_DESTINATION:
+			transfer_button.text = "Disabled"
+			transfer_button.tooltip_text = "Invalid destination"
+			transfer_button.disabled = true
 		ItemSelection.SelectionTransferOutcome.QUEUE_BLOCKED:
-			transfer_button.text = "Pending PlugY import, save first"
+			transfer_button.text = "Disabled"
+			transfer_button.tooltip_text = "Pending changes, save first"
 			transfer_button.disabled = true
 		ItemSelection.SelectionTransferOutcome.NO_ITEMS:
-			transfer_button.text = "No selection"
+			transfer_button.tooltip_text = "No selection"
 			transfer_button.disabled = true
 		ItemSelection.SelectionTransferOutcome.NO_SPACE:
-			transfer_button.text = "No space"
+			transfer_button.tooltip_text = "No space"
 			transfer_button.disabled = true
 		ItemSelection.SelectionTransferOutcome.SAME_DESTINATION:
-			transfer_button.text = "Cannot send to same stash"
+			transfer_button.tooltip_text = "Cannot send to same stash"
+			transfer_button.disabled = true
+		ItemSelection.SelectionTransferOutcome.VIRTUAL_STASH:
+			transfer_button.text = "Disabled"
+			transfer_button.tooltip_text = "Cannot send to/from virtual source"
 			transfer_button.disabled = true
 		_:
-			transfer_button.text = "Cannot send"
+			transfer_button.tooltip_text = "Cannot send"
 			transfer_button.disabled = true
 
 

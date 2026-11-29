@@ -38,7 +38,7 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.6590723, 0.10262375, 0.18563667, 1)
+border_color = Color(0.8, 0.3372549, 0.3372549, 1)
 
 [node name="ItemRect" type="Panel" unique_id=1300969932]
 offset_right = 40.0
@@ -64,7 +64,7 @@ theme_override_constants/margin_bottom = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-color = Color(0.65012825, 0.6501283, 0.6501282, 1)
+color = Color(0.8, 0.3372549, 0.3372549, 1)
 
 [node name="BackgroundTexture" type="TextureRect" parent="MarginContainer" unique_id=1176329987]
 unique_name_in_owner = true

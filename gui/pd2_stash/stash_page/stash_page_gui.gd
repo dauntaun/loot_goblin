@@ -3,13 +3,20 @@ class_name StashPageGUI
 extends Control
 
 
-signal item_rect_clicked(item_rect: ItemRect)
+signal item_rect_clicked(item_rect: ItemRect, double_click: bool)
 signal right_clicked_grid
 
 const ITEM_RECT_SCENE = preload("uid://dmcf3j2822imo")
 const MIN_CELL_SIZE := 40
 
+const LINE_COLOR := Color("#545454ff")
+const BACKGROUND_COLOR := Color("#1d1d1dff")
+const DISABLE_COLOR := Color("ffffff00")
 
+@export var disabled: bool:
+	set(new):
+		disabled = new
+		queue_redraw()
 @export_range(1, 10) var grid_width: int = 10: 
 	set(new):
 		grid_width = new
@@ -53,8 +60,8 @@ func _draw() -> void:
 	var cell_size: Vector2 = size / Vector2(grid_width, grid_height)
 
 	var line_width := 2.0
-	var line_color := Color("#545454ff")
-	var bg_color := Color("#1d1d1dff")
+	var line_color := DISABLE_COLOR if disabled else LINE_COLOR 
+	var bg_color := DISABLE_COLOR if disabled else BACKGROUND_COLOR
 
 	# Draw background
 	draw_rect(Rect2(Vector2.ZERO, size), bg_color)
@@ -168,6 +175,6 @@ func remove_item(item: D2Item) -> void:
 	_item_rect_mapping.erase(item)
 
 
-func _relay_item_rect_clicked(item_rect: ItemRect) -> void:
-	item_rect_clicked.emit(item_rect)
+func _relay_item_rect_clicked(double_click: bool, item_rect: ItemRect) -> void:
+	item_rect_clicked.emit(item_rect, double_click)
 	_prev_selected_item = item_rect._item

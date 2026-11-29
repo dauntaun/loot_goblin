@@ -60,6 +60,8 @@ func _import_plugy_stash(path: String) -> void:
 	_plugy_files_container.get_children().map(func(x): x.queue_free())
 	_add_plugy_import_labels(path, plugy_file.get_total_item_count(), plugy_file.get_page_count())
 	_total_item_count_label.text = "Items found: %d" % plugy_file.get_total_item_count()
+	_import_plugy_button.disabled = plugy_file.get_total_item_count() == 0
+	_import_plugy_button.text = "Copy items to %s" % StashRegistry.get_collection_name(ItemSelection.get_destination_collection_id())
 	_main_import_container.show()
 
 
@@ -128,3 +130,5 @@ func _import_plugy_folder(dir: String) -> void:
 			_add_plugy_import_labels(path, item_count, plugy_file.get_page_count())
 	_total_item_count_label.text = "Items found: %d" % total_item_count
 	_main_import_container.show()
+	_import_plugy_button.disabled = total_item_count == 0
+	_import_plugy_button.text = "Copy items to %s" % StashRegistry.get_collection_name(ItemSelection.get_destination_collection_id())

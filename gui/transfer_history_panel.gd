@@ -65,9 +65,9 @@ func add_command_label(command: CommandQueue.BasicCommand) -> void:
 	elif command is CommandQueue.RenameCollectionCommand:
 		_rename_collection_label(command.new_name)
 	elif command is CommandQueue.DeleteCollectionCommand:
-		_delete_collection_label(command.collection.name)
+		_delete_collection_label(command.collection_name)
 	elif command is CommandQueue.MoveCollectionCommand:
-		_move_collection_label(command.collection.name)
+		_move_collection_label(command.collection_name)
 
 
 func _add_transfer_label(command: CommandQueue.ItemTransferCommand) -> void:
@@ -175,7 +175,7 @@ func _get_stash_name(stash_id: int) -> String:
 	var stash_type := StashRegistry.get_stash_type(stash_id)
 	match stash_type:
 		StashRegistry.StashType.GOBLIN:
-			return "Stash"
+			return "Gob"
 		StashRegistry.StashType.PD2_SHARED:
 			return "PD2"
 		StashRegistry.StashType.PD2_PERSONAL:

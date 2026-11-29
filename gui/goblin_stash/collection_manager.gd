@@ -35,11 +35,15 @@ func refresh() -> void:
 	var collection_ids := StashRegistry.get_goblin_collection_ids()
 	_tree.clear()
 	_tree.create_item() # Root
+	_rename_button.disabled = true
+	_remove_button.disabled = true
+	_move_up_button.disabled = true
+	_move_down_button.disabled = true
 	for collection_id: int in collection_ids:
-		var collection := StashRegistry.get_goblin_collection(collection_id)
 		var row := _tree.create_item()
-		row.set_text(0, collection.name)
-		var stash_view := StashRegistry.get_stash_view(collection.item_list.stash_id)
+		row.set_text(0, StashRegistry.get_collection_name(collection_id))
+		var stash_id := StashRegistry.get_collection_stash_id(collection_id)
+		var stash_view := StashRegistry.get_stash_view(stash_id)
 		row.set_text(1, str(stash_view.get_item_count()))
 		row.set_metadata(0, collection_id)
 
@@ -84,8 +88,8 @@ func _on_item_selected() -> void:
 	var item_count := 0
 	if row.get_metadata(0):
 		var collection_id: int = row.get_metadata(0)
-		var collection := StashRegistry.get_goblin_collection(collection_id)
-		var stash_view := StashRegistry.get_stash_view(collection.item_list.stash_id)
+		var stash_id := StashRegistry.get_collection_stash_id(collection_id)
+		var stash_view := StashRegistry.get_stash_view(stash_id)
 		item_count = stash_view.get_item_count()
 	var main_index := row.get_index() == 0
 	_rename_button.disabled = main_index

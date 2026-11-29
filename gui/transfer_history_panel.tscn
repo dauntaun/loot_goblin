@@ -14,7 +14,7 @@ script = ExtResource("1_8p7u7")
 [node name="Control" type="PanelContainer" parent="." unique_id=1205291650]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 10
+size_flags_vertical = 2
 theme_override_styles/panel = ExtResource("2_xrvkh")
 
 [node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1897068747]
@@ -27,7 +27,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=1214943238]
 layout_mode = 2
-text = "Changes"
+text = "Save changes"
 horizontal_alignment = 1
 
 [node name="AddContainer" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1208896013]

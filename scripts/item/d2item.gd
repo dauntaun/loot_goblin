@@ -125,7 +125,7 @@ func get_runes_string() -> String:
 		if socketed_item.is_rune:
 			runes_string += socketed_item.item_name.split(" ")[0]
 	if runes_string != "":
-		runes_string = "'" + runes_string + "'"
+		runes_string = "'%s'" % runes_string
 		return runes_string
 	return ""
 

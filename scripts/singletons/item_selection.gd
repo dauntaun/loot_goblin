@@ -3,6 +3,7 @@ extends Node
 
 # Source changed
 signal selection_changed
+signal selection_cleared
 # Destination changed
 signal destination_changed(new_stash_type: StashRegistry.StashType)
 signal active_page_changed(new_page: int)
@@ -13,13 +14,14 @@ signal items_transferred(to_stash_id: int)
 signal stash_cleared
 signal plugy_imported
 
-enum SelectionTransferOutcome {ALLOWED, QUEUE_BLOCKED, NO_ITEMS, NO_SPACE, SAME_DESTINATION}
+enum SelectionTransferOutcome {NOT_ALLOWED, ALLOWED, QUEUE_BLOCKED, NO_ITEMS, NO_SPACE, SAME_DESTINATION, NO_DESTINATION, VIRTUAL_STASH}
 
 # Source state
+var _virtual_stash: bool
 var _selected_items: Array[D2Item]
 # Destination state
 var _destination_stash_type: StashRegistry.StashType
-var _destination_page_index := 8
+var _destination_page_index := -1
 var _destination_collection_id := -1
 var _destination_character_id := -1
 var _destination_stash_id := -1
@@ -34,10 +36,16 @@ func set_selection(items: Array[D2Item]) -> void:
 		selection_changed.emit()
 
 
+func set_virtual(status: bool) -> void:
+	_virtual_stash = status
+
+
 func clear_selection() -> void:
 	if _selected_items:
 		_selected_items = []
+		_virtual_stash = false
 		selection_changed.emit()
+		selection_cleared.emit()
 
 
 func clear_destination() -> void:
@@ -45,6 +53,11 @@ func clear_destination() -> void:
 	_destination_collection_id = -1
 	_destination_character_id = -1
 	_destination_stash_type = StashRegistry.StashType.UNKNOWN
+
+
+func clear_all() -> void:
+	clear_selection()
+	clear_destination()
 
 
 func get_last_selected_item() -> D2Item:
@@ -56,6 +69,10 @@ func get_last_selected_item() -> D2Item:
 
 func get_selected_items() -> Array[D2Item]:
 	return _selected_items
+
+
+func is_selection_empty() -> bool:
+	return _selected_items.is_empty()
 
 
 func set_destination_page_index(page_index: int) -> void:
@@ -73,7 +90,7 @@ func set_destination_character(character_id: int) -> void:
 
 
 func set_destination_collection(collection_id: int) -> void:
-	if _destination_collection_id != collection_id:
+	if _destination_collection_id != collection_id and StashRegistry.has_collection(collection_id):
 		_destination_collection_id = collection_id
 		_update_destination_stash_id()
 		active_collection_changed.emit(collection_id)
@@ -109,7 +126,7 @@ func set_destination(stash_type: StashRegistry.StashType) -> void:
 
 func store_active_page() -> void:
 	var pd2_stash_id := StashRegistry.get_pd2_shared_stash_id()
-	var goblin_stash_id := StashRegistry.get_goblin_main_stash_id()
+	var goblin_stash_id := StashRegistry.get_goblin_stash_id(_destination_collection_id)
 	if pd2_stash_id == -1 or goblin_stash_id == -1:
 		return
 	var pd2_view := StashRegistry.get_stash_view(pd2_stash_id) as PagedStashView
@@ -121,7 +138,7 @@ func store_active_page() -> void:
 
 
 func transfer_selection() -> void:
-	if not can_transfer_selection() == SelectionTransferOutcome.ALLOWED:
+	if not can_transfer_selection():
 		push_error("Cannot transfer selection")
 		return
 	transfer_items()
@@ -139,18 +156,28 @@ func transfer_items() -> void:
 	items_transferred.emit(_destination_stash_id)
 
 
-func can_transfer_selection() -> SelectionTransferOutcome:
-	var selected_items := get_selected_items()
-	if not StashRegistry.has_stash(_destination_stash_id) \
-		or selected_items.is_empty():
-			return SelectionTransferOutcome.NO_ITEMS
+func can_transfer_selection() -> bool:
+	return get_transfer_selection_outcome() == SelectionTransferOutcome.ALLOWED
+
+
+func get_transfer_selection_outcome() -> SelectionTransferOutcome:
+	# Generic checks
+	if _virtual_stash:
+		return SelectionTransferOutcome.VIRTUAL_STASH
+	if not StashRegistry.has_stash(_destination_stash_id):
+		return SelectionTransferOutcome.NO_DESTINATION
 	if CommandQueue.is_command_queue_blocked():
 		return SelectionTransferOutcome.QUEUE_BLOCKED
+	# Check items
+	var selected_items := get_selected_items()
+	if selected_items.is_empty():
+		return SelectionTransferOutcome.NO_ITEMS
+		
 	var destination_view := StashRegistry.get_stash_view(_destination_stash_id)
 	if not destination_view.can_add_items(selected_items, _destination_page_index, D2Item.ItemLocation.STORED, D2Item.StoreLocation.STASH):
 		return SelectionTransferOutcome.NO_SPACE
 	for item: D2Item in selected_items:
-		var stash_id := ItemRegistry.get_item_data_stash_id(item.item_id)
+		var stash_id := ItemRegistry.get_item_view_stash_id(item.item_id)
 		var stash_type := StashRegistry.get_stash_type(stash_id)
 		if _destination_stash_type == stash_type:
 			match stash_type:
@@ -158,7 +185,9 @@ func can_transfer_selection() -> SelectionTransferOutcome:
 					if item.equipped_id == _destination_page_index + 1:
 						return SelectionTransferOutcome.SAME_DESTINATION
 				StashRegistry.StashType.PD2_PERSONAL:
-					return SelectionTransferOutcome.SAME_DESTINATION
+					var character_id := StashRegistry.get_character_id_from_stash_id(stash_id)
+					if _destination_character_id == character_id:
+						return SelectionTransferOutcome.SAME_DESTINATION
 				StashRegistry.StashType.GOBLIN:
 					var collection_id := StashRegistry.get_collection_id_from_stash_id(stash_id)
 					if _destination_collection_id == collection_id:
@@ -167,14 +196,15 @@ func can_transfer_selection() -> SelectionTransferOutcome:
 
 
 func clear_goblin_stash() -> void:
-	var clear_command := CommandQueue.StashClearCommand.new(StashRegistry.get_goblin_main_stash_id())
+	var clear_command := CommandQueue.StashClearCommand.new(StashRegistry.get_main_collection_stash_id())
 	CommandQueue.record_command(clear_command)
 	clear_selection()
 	stash_cleared.emit()
 
 
 func import_plugy_items(item_lists: Array[D2ItemList]) -> void:
-	var import_command := CommandQueue.ImportPlugyCommand.new(item_lists, StashRegistry.get_goblin_main_stash_id())
+	var destination_stash_id := StashRegistry.get_goblin_stash_id(ItemSelection.get_destination_collection_id())
+	var import_command := CommandQueue.ImportPlugyCommand.new(item_lists, destination_stash_id)
 	CommandQueue.record_command(import_command)
 	clear_selection()
 	plugy_imported.emit()

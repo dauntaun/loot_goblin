@@ -29,6 +29,8 @@ var rw_total_completion: Dictionary
 
 
 func _ready() -> void:
+	return
+	@warning_ignore("unreachable_code")
 	for category: String in unique_subcategories:
 		unique_completion_by_subcategory[category] = {"total": 0, "found": 0, "missing": 0, "missing_eth": 0}
 	for category: String in unique_main_categories:
@@ -45,6 +47,8 @@ func _ready() -> void:
 
 
 func update_grail() -> void:
+	return
+	@warning_ignore("unreachable_code")
 	for item: D2Item in ItemRegistry.item_register.values():
 		if item.has_runeword:
 			grail_runewords[item.item_name].found = true

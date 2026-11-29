@@ -1,23 +1,19 @@
 class_name PD2CharacterGUI
 extends Control
 
-signal item_rect_clicked(item_rect: ItemRect)
+signal item_rect_clicked(item_rect: ItemRect, double_click: bool)
 signal grid_right_clicked(grid: StashPageGUI)
 
-@onready var character_select: CharacterSelectGUI = %CharacterSelect
 @onready var char_inventory: StashPageGUI = %CharInventory
 @onready var cube_inventory: StashPageGUI = %CubeInventory
 @onready var char_equip: CharacterEquipGUI = %Character
 @onready var merc_equip: CharacterEquipGUI = %Mercenary
-@onready var pd2_stash: PD2StashGUI = %PD2Stash
 
-var _current_character_id := -1
 var _char_view: CharacterStashView
 var _merc_view: CharacterStashView
 
 
 func _ready() -> void:
-	character_select.character_selected.connect(_init_character_inventory)
 	char_inventory.item_rect_clicked.connect(_relay_item_rect_clicked)
 	cube_inventory.item_rect_clicked.connect(_relay_item_rect_clicked)
 	char_inventory.right_clicked_grid.connect(_relay_right_clicked_grid.bind(char_inventory))
@@ -26,27 +22,22 @@ func _ready() -> void:
 	merc_equip.item_rect_clicked.connect(_relay_item_rect_clicked)
 
 
-func _init_character_inventory(character_id: int) -> void:
-	if _current_character_id == character_id:
+func init_character_inventory(char_stash_view: CharacterStashView, merc_stash_view: CharacterStashView = null) -> void:
+	if not char_stash_view:
+		_reset_character_inventory()
 		return
-	if _current_character_id != -1:
-		_cleanup_connections()
-	var char_stash_id := StashRegistry.get_character_stash_id(character_id)
-	var char_stash_view := StashRegistry.get_stash_view(char_stash_id)
+	_cleanup_connections()
 	char_stash_view.item_added.connect(_on_item_added_in_char_view)
 	char_stash_view.item_removed.connect(_on_item_removed_from_char_view)
 	_char_view = char_stash_view
 	var equipped_items := char_stash_view.get_equipped_items()
 	var inventory_items := char_stash_view.get_inventory_items()
 	var cube_items := char_stash_view.get_cube_items()
-	pd2_stash.init_personal_page(char_stash_view)
 	char_equip.init_equipped_items(equipped_items)
 	char_inventory.init_page(inventory_items)
 	cube_inventory.init_page(cube_items)
 	
-	var merc_stash_id := StashRegistry.get_mercenary_stash_id(character_id)
-	if merc_stash_id != -1:
-		var merc_stash_view := StashRegistry.get_stash_view(merc_stash_id)
+	if merc_stash_view:
 		merc_stash_view.item_added.connect(_on_item_added_in_merc_view)
 		merc_stash_view.item_removed.connect(_on_item_removed_from_merc_view)
 		_merc_view = merc_stash_view
@@ -55,12 +46,19 @@ func _init_character_inventory(character_id: int) -> void:
 	else:
 		_merc_view = null
 		merc_equip.init_equipped_items([])
-	
-	_current_character_id = character_id
 
 
-func _relay_item_rect_clicked(item_rect: ItemRect) -> void:
-	item_rect_clicked.emit(item_rect)
+func _reset_character_inventory() -> void:
+	_cleanup_connections()
+	_char_view = null
+	_merc_view = null
+	char_equip._reset()
+	char_inventory._reset()
+	cube_inventory._reset()
+
+
+func _relay_item_rect_clicked(item_rect: ItemRect, double_click: bool) -> void:
+	item_rect_clicked.emit(item_rect, double_click)
 
 
 func _relay_right_clicked_grid(grid: StashPageGUI) -> void:
@@ -100,8 +98,9 @@ func _on_item_removed_from_merc_view(item: D2Item) -> void:
 
 
 func _cleanup_connections() -> void:
-	_char_view.item_added.disconnect(_on_item_added_in_char_view)
-	_char_view.item_removed.disconnect(_on_item_removed_from_char_view)
+	if _char_view:
+		_char_view.item_added.disconnect(_on_item_added_in_char_view)
+		_char_view.item_removed.disconnect(_on_item_removed_from_char_view)
 	if _merc_view:
 		_merc_view.item_added.disconnect(_on_item_added_in_merc_view)
 		_merc_view.item_removed.disconnect(_on_item_removed_from_merc_view)

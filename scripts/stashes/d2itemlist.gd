@@ -1,4 +1,4 @@
-class_name D2ItemList
+class_name D2ItemList #TODO make an error handler and pass it to ItemParser
 
 signal list_cleared
 signal items_imported

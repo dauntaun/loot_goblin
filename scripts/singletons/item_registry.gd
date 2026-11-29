@@ -21,8 +21,10 @@ func unregister_all_items() -> void:
 
 
 func unregister_items_from_stash(stash_id: int) -> void:
+	if stash_id == -1:
+		return
+	
 	var to_remove: Array[int]
-
 	for item_id: int in item_data_register:
 		if item_data_register[item_id] == stash_id:
 			to_remove.append(item_id)

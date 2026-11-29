@@ -1,6 +1,7 @@
 class_name GoblinSaveFile
 extends BasicSaveFile
 
+const EXTENSION := "gstash"
 # Main header 50 bytes
 const FILE_HEADER := 0x00424F47 ## GOB
 const FILE_VERSION_BYTE_OFFSET := 4 ## 2 bytes
@@ -31,6 +32,8 @@ func load_file() -> void:
 	var cursor := BitCursor.new(data, MAIN_COLLECTION_START_BYTE_OFFSET << 3)
 	for i: int in collections_count:
 		var collection := GoblinCollection.from_cursor(cursor)
+		if not collection:
+			return
 		if not collection.item_list.init_successful:
 			return
 		collections.append(collection)
@@ -81,65 +84,94 @@ func append_collection(collection: GoblinCollection) -> void:
 	collection.item_list.bytes_shifted.connect(_update_collection_offsets)
 
 
-func delete_collection(collection: GoblinCollection) -> void:
-	if not collections.has(collection):
+func delete_collection(collection_id: int) -> void:
+	var collection: GoblinCollection
+	for coll: GoblinCollection in collections:
+		if coll.collection_id == collection_id:
+			collection = coll
+			break
+	if not collection:
+		push_error("Trying to delete non-existing collection")
 		return
+	
 	var start_byte := collection._start_byte
 	var length := collection.item_list.get_end_byte() - start_byte
 	BitFieldIO.remove_section(data, start_byte, length)
 	collections.erase(collection)
+	collection.item_list.bytes_shifted.disconnect(_update_collection_offsets)
 	
 	_update_collection_offsets(-length, start_byte)
 
 
-func reorder_collection(collection: GoblinCollection, new_index: int) -> void:
-	if not collections.has(collection) or new_index > collections.size() or new_index == 0:
-		return
-	var old_index := collections.find(collection)
-	if old_index == new_index:
+func has_collection(collection_id: int) -> bool:
+	for collection: GoblinCollection in collections:
+		if collection_id == collection.collection_id:
+			return true
+	return false
+
+
+func reorder_collection(collection_id: int, new_index: int) -> void:
+	var collection: GoblinCollection
+	for coll: GoblinCollection in collections:
+		if coll.collection_id == collection_id:
+			collection = coll
+			break
+	if not collection:
+		push_error("Trying to reorder non-existing collection")
 		return
 	
+	var old_index := collections.find(collection)
+	if new_index > collections.size() or new_index == 0 or old_index == new_index:
+		push_error("Trying to reorder collection to invalid index")
+		return
+	
+	# Extract the serialized section.
 	var start_byte := collection._start_byte
 	var end_byte := collection.item_list.get_end_byte()
+	var length := end_byte - start_byte
 	var section := data.slice(start_byte, end_byte)
-
-	BitFieldIO.remove_section(data, start_byte, end_byte - start_byte)
-
-	var new_start_byte := collections[new_index]._start_byte
-	BitFieldIO.insert_section(data, new_start_byte, section)
-
+	
+	# Remove the section from the binary data.
+	BitFieldIO.remove_section(data, start_byte, length)
+	
+	# Remove it from the logical collection ordering.
 	collections.remove_at(old_index)
+	
+	# Adjust the offsets of the collections that were after the removed section.
+	_update_collection_offsets(-length, start_byte)
+	
+	# Determine the insertion byte offset in the updated ordering.
+	var new_start_byte: int
+	if new_index == collections.size():
+		new_start_byte = data.size()
+	else:
+		new_start_byte = collections[new_index]._start_byte
+	
+	# Insert the serialized section at the new location.
+	BitFieldIO.insert_section(data, new_start_byte, section)
+	
+	# Shift the offsets of collections displaced by the insertion.
+	_update_collection_offsets(length, new_start_byte)
+	
+	# Update the moved collection's own offsets.
+	collection._start_byte = new_start_byte
+	collection.item_list._start_byte = new_start_byte + GoblinCollection.ITEM_LIST_BYTE_OFFSET
+	collection.item_list._end_byte = new_start_byte + length
+	
+	# Restore the logical ordering.
 	collections.insert(new_index, collection)
-
-	_rebuild_collection_offsets()
-
-
-func _rebuild_collection_offsets() -> void:
-	var offset := MAIN_COLLECTION_START_BYTE_OFFSET
-
-	for collection: GoblinCollection in collections:
-		var length := collection.item_list.get_end_byte() - collection._start_byte
-
-		collection._start_byte = offset
-		collection.item_list._start_byte = offset + GoblinCollection.ITEM_LIST_BYTE_OFFSET
-		collection.item_list._end_byte = offset + length
-
-		collection._data = data
-		collection.item_list._data = data
-
-		offset += length
 
 
 func _update_collection_offsets(delta: int, from_offset: int) -> void:
 	for collection: GoblinCollection in collections:
-		if collection._start_byte > from_offset:
+		if collection._start_byte >= from_offset:
 			collection._start_byte += delta
 			collection.item_list._start_byte += delta
 			collection.item_list._end_byte += delta
 
 
 class GoblinCollection: # 74 bytes
-	const COLLECTION_HEADER := 0x4743 ## GC / 2 bytes
+	const COLLECTION_HEADER := 0x4743 ## CG / 2 bytes
 	const COLLECTION_NAME_BYTE_OFFSET := 20 ## Relative to start
 	const COLLECTION_NAME_BYTE_LENGTH := 50 ## Null terminates string
 	const ITEM_LIST_BYTE_OFFSET := 70 ## Relative to start

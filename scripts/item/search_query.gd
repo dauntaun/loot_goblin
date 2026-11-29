@@ -1,6 +1,6 @@
 class_name ItemSearchQuery
 
-enum QuickFilter {TYPE, WEAPON, WEAPON_SIZE, WEAPON_TYPE, CHEST, MISC, CLASS, RARITY, TIER, PROPERTY, SOCKET, ETHEREAL, CORRUPT, RUNEWORD}
+enum QuickFilter {TYPE, WEAPON, ARMOR, MISC, WEAPON_SIZE, WEAPON_TYPE, CLASS, RARITY, TIER, PROPERTY, SOCKET, ETHEREAL, CORRUPT, RUNEWORD}
 
 # Quick filter query
 var _quickfilter_query := CompiledQuickFilterQuery.new()
@@ -50,14 +50,9 @@ func mark_applied() -> void:
 
 
 class CompiledQuickFilterQuery:
-	enum TypeFilter {
-		# Weapon 21 types
-		AXE, CLUB, MACE, HAMMER, SWORD, DAGGER, THROWING_AXE, THROWING_KNIFE, JAVELIN, AMAZON_JAVELIN, SPEAR, AMAZON_SPEAR, POLEARM, BOW, AMAZON_BOW, CROSSBOW, STAFF, WAND, SCEPTER, CLAW, ORB,
-		# Armor 11 types
-		HELM, CIRCLET, CHEST, SHIELD, GLOVES, BOOTS, BELT, DRUID_HELM, BARBARIAN_HELM, PALADIN_SHIELD, NECROMANCER_SHIELD,
-		# Misc 9 types
-		RING, AMULET, JEWEL, ARROWS, BOLTS, MAP, SMALL_CHARM, LARGE_CHARM, GRAND_CHARM
-		}
+	enum WeaponFilter {AXE, CLUB, MACE, HAMMER, SWORD, DAGGER, THROWING_AXE, THROWING_KNIFE, JAVELIN, AMAZON_JAVELIN, SPEAR, AMAZON_SPEAR, POLEARM, BOW, AMAZON_BOW, CROSSBOW, STAFF, WAND, SCEPTER, CLAW, ORB}
+	enum ArmorFilter {HELM, CIRCLET, CHEST, SHIELD, GLOVES, BOOTS, BELT, DRUID_HELM, BARBARIAN_HELM, PALADIN_SHIELD, NECROMANCER_SHIELD}
+	enum MiscFilter {RING, AMULET, JEWEL, ARROWS, BOLTS, MAP, SMALL_CHARM, LARGE_CHARM, GRAND_CHARM}
 	enum WeaponSizeFilter {ONE_HANDED, TWO_HANDED}
 	enum WeaponTypeFilter {MELEE, MISSILE, THROWING}
 	enum RarityFilter {NORMAL, MAGIC, RARE, CRAFTED, UNIQUE, SET}
@@ -94,8 +89,12 @@ class CompiledQuickFilterQuery:
 
 	func _get_match_function(filter: QuickFilter) -> Callable:
 		match filter:
-			QuickFilter.TYPE:
-				return _item_matches_type
+			QuickFilter.WEAPON:
+				return _item_matches_weapon
+			QuickFilter.ARMOR:
+				return _item_matches_armor
+			QuickFilter.MISC:
+				return _item_matches_misc
 			QuickFilter.RARITY:
 				return _item_matches_rarity
 			QuickFilter.TIER:
@@ -119,53 +118,61 @@ class CompiledQuickFilterQuery:
 		return func() -> void: pass
 
 
-	func _item_matches_type(item: D2Item, type: TypeFilter) -> bool:
+	func _item_matches_weapon(item: D2Item, type: WeaponFilter) -> bool:
+		match type:
+			# Weapon
+			WeaponFilter.AXE: return item.item_type == "Axe"
+			WeaponFilter.CLUB: return item.item_type == "Club"
+			WeaponFilter.MACE: return item.item_type == "Mace"
+			WeaponFilter.HAMMER: return item.item_type == "Hammer"
+			WeaponFilter.SWORD: return item.item_type == "Sword"
+			WeaponFilter.DAGGER: return item.item_type == "Dagger"
+			WeaponFilter.THROWING_AXE: return item.item_type == "Throwing Axe"
+			WeaponFilter.THROWING_KNIFE: return item.item_type == "Throwing Knife"
+			WeaponFilter.JAVELIN: return item.item_type == "Javelin"
+			WeaponFilter.SPEAR: return item.item_type == "Spear"
+			WeaponFilter.POLEARM: return item.item_type == "Polearm"
+			WeaponFilter.BOW: return item.item_type == "Bow"
+			WeaponFilter.CROSSBOW: return item.item_type == "Crossbow"
+			WeaponFilter.STAFF: return item.item_type == "Staff"
+			WeaponFilter.WAND: return item.item_type == "Wand"
+			WeaponFilter.SCEPTER: return item.item_type == "Scepter"
+			WeaponFilter.CLAW: return item.item_type == "Claw"
+			WeaponFilter.ORB: return item.item_type == "Orb"
+			WeaponFilter.AMAZON_BOW: return item.item_type == "Amazon Bow"
+			WeaponFilter.AMAZON_SPEAR: return item.item_type == "Amazon Spear"
+			WeaponFilter.AMAZON_JAVELIN: return item.item_type == "Amazon Javelin"
+		return false
+	
+	
+	func _item_matches_armor(item: D2Item, type: ArmorFilter) -> bool:
 			match type:
-				# Weapon
-				TypeFilter.AXE: return item.item_type == "Axe"
-				TypeFilter.CLUB: return item.item_type == "Club"
-				TypeFilter.MACE: return item.item_type == "Mace"
-				TypeFilter.HAMMER: return item.item_type == "Hammer"
-				TypeFilter.SWORD: return item.item_type == "Sword"
-				TypeFilter.DAGGER: return item.item_type == "Dagger"
-				TypeFilter.THROWING_AXE: return item.item_type == "Throwing Axe"
-				TypeFilter.THROWING_KNIFE: return item.item_type == "Throwing Knife"
-				TypeFilter.JAVELIN: return item.item_type == "Javelin"
-				TypeFilter.SPEAR: return item.item_type == "Spear"
-				TypeFilter.POLEARM: return item.item_type == "Polearm"
-				TypeFilter.BOW: return item.item_type == "Bow"
-				TypeFilter.CROSSBOW: return item.item_type == "Crossbow"
-				TypeFilter.STAFF: return item.item_type == "Staff"
-				TypeFilter.WAND: return item.item_type == "Wand"
-				TypeFilter.SCEPTER: return item.item_type == "Scepter"
-				TypeFilter.CLAW: return item.item_type == "Claw"
-				TypeFilter.ORB: return item.item_type == "Orb"
-				TypeFilter.AMAZON_BOW: return item.item_type == "Amazon Bow"
-				TypeFilter.AMAZON_SPEAR: return item.item_type == "Amazon Spear"
-				TypeFilter.AMAZON_JAVELIN: return item.item_type == "Amazon Javelin"
-				# Armor
-				TypeFilter.HELM: return item.item_type == "Helm"
-				TypeFilter.CIRCLET: return item.item_type == "Circlet"
-				TypeFilter.CHEST: return item.item_type == "Chest"
-				TypeFilter.SHIELD: return item.item_type == "Shield"
-				TypeFilter.GLOVES: return item.item_type == "Gloves"
-				TypeFilter.BOOTS: return item.item_type == "Boots"
-				TypeFilter.BELT: return item.item_type == "Belt"
-				TypeFilter.DRUID_HELM: return item.item_type == "Druid Helm"
-				TypeFilter.BARBARIAN_HELM: return item.item_type == "Barbarian Helm"
-				TypeFilter.PALADIN_SHIELD: return item.item_type == "Paladin Shield"
-				TypeFilter.NECROMANCER_SHIELD: return item.item_type == "Necromancer Shield"
-				# Misc
-				TypeFilter.RING: return item.base_name == "Ring"
-				TypeFilter.AMULET: return item.base_name == "Amulet"
-				TypeFilter.ARROWS: return item.item_type == "Arrows"
-				TypeFilter.BOLTS: return item.item_type == "Bolts"
-				TypeFilter.SMALL_CHARM: return item.base_name == "Small Charm"
-				TypeFilter.LARGE_CHARM: return item.base_name == "Large Charm"
-				TypeFilter.GRAND_CHARM: return item.base_name == "Grand Charm"
-				TypeFilter.JEWEL: return item.item_type == "Jewel"
-				TypeFilter.MAP: return item.item_type in ["Map T1", "Map T2", "Map T3", "Map T4", "Map T5"]
+				ArmorFilter.HELM: return item.item_type == "Helm"
+				ArmorFilter.CIRCLET: return item.item_type == "Circlet"
+				ArmorFilter.CHEST: return item.item_type == "Chest"
+				ArmorFilter.SHIELD: return item.item_type == "Shield"
+				ArmorFilter.GLOVES: return item.item_type == "Gloves"
+				ArmorFilter.BOOTS: return item.item_type == "Boots"
+				ArmorFilter.BELT: return item.item_type == "Belt"
+				ArmorFilter.DRUID_HELM: return item.item_type == "Druid Helm"
+				ArmorFilter.BARBARIAN_HELM: return item.item_type == "Barbarian Helm"
+				ArmorFilter.PALADIN_SHIELD: return item.item_type == "Paladin Shield"
+				ArmorFilter.NECROMANCER_SHIELD: return item.item_type == "Necromancer Shield"
 			return false
+	
+	
+	func _item_matches_misc(item: D2Item, type: MiscFilter) -> bool:
+		match type:
+			MiscFilter.RING: return item.base_name == "Ring"
+			MiscFilter.AMULET: return item.base_name == "Amulet"
+			MiscFilter.ARROWS: return item.item_type == "Arrows"
+			MiscFilter.BOLTS: return item.item_type == "Bolts"
+			MiscFilter.SMALL_CHARM: return item.base_name == "Small Charm"
+			MiscFilter.LARGE_CHARM: return item.base_name == "Large Charm"
+			MiscFilter.GRAND_CHARM: return item.base_name == "Grand Charm"
+			MiscFilter.JEWEL: return item.item_type == "Jewel"
+			MiscFilter.MAP: return item.item_type in ["Map T1", "Map T2", "Map T3", "Map T4", "Map T5"]
+		return false
 
 
 	func _item_matches_weapon_type(item: D2Item, weapon_type: WeaponTypeFilter) -> bool:
@@ -548,6 +555,8 @@ class CompiledStringQuery:
 				return _matches_property(item, numeric_expression, 153)
 			"itd":
 				return _matches_property(item, numeric_expression, 115)
+			"req":
+				return _matches_property(item, numeric_expression, 91)
 			"eth":
 				return item.is_ethereal
 			"minmax":
@@ -570,6 +579,62 @@ class CompiledStringQuery:
 				return _matches_property_pseudo(item, numeric_expression, [48, 49, 50, 51, 54, 55])
 			"stats":
 				return _matches_property_pseudo(item, numeric_expression, [0, 1, 2, 3])
+			"ama":
+				return _matches_multi_param_property(item, numeric_expression, 83, 0)
+			"sor":
+				return _matches_multi_param_property(item, numeric_expression, 83, 1)
+			"nec":
+				return _matches_multi_param_property(item, numeric_expression, 83, 2)
+			"pal":
+				return _matches_multi_param_property(item, numeric_expression, 83, 3)
+			"bar":
+				return _matches_multi_param_property(item, numeric_expression, 83, 4)
+			"dru":
+				return _matches_multi_param_property(item, numeric_expression, 83, 5)
+			"ass":
+				return _matches_multi_param_property(item, numeric_expression, 83, 6)
+			"amatab1":
+				return _matches_multi_param_property(item, numeric_expression, 188, 0)
+			"amatab2":
+				return _matches_multi_param_property(item, numeric_expression, 188, 1)
+			"amatab3":
+				return _matches_multi_param_property(item, numeric_expression, 188, 2)
+			"sortab1":
+				return _matches_multi_param_property(item, numeric_expression, 188, 8)
+			"sortab2":
+				return _matches_multi_param_property(item, numeric_expression, 188, 9)
+			"sortab3":
+				return _matches_multi_param_property(item, numeric_expression, 188, 10)
+			"nectab1":
+				return _matches_multi_param_property(item, numeric_expression, 188, 16)
+			"nectab2":
+				return _matches_multi_param_property(item, numeric_expression, 188, 17)
+			"nectab3":
+				return _matches_multi_param_property(item, numeric_expression, 188, 18)
+			"paltab1":
+				return _matches_multi_param_property(item, numeric_expression, 188, 24)
+			"paltab2":
+				return _matches_multi_param_property(item, numeric_expression, 188, 25)
+			"paltab3":
+				return _matches_multi_param_property(item, numeric_expression, 188, 26)
+			"bartab1":
+				return _matches_multi_param_property(item, numeric_expression, 188, 32)
+			"bartab2":
+				return _matches_multi_param_property(item, numeric_expression, 188, 33)
+			"bartab3":
+				return _matches_multi_param_property(item, numeric_expression, 188, 34)
+			"drutab1":
+				return _matches_multi_param_property(item, numeric_expression, 188, 40)
+			"drutab2":
+				return _matches_multi_param_property(item, numeric_expression, 188, 41)
+			"drutab3":
+				return _matches_multi_param_property(item, numeric_expression, 188, 42)
+			"asstab1":
+				return _matches_multi_param_property(item, numeric_expression, 188, 48)
+			"asstab2":
+				return _matches_multi_param_property(item, numeric_expression, 188, 49)
+			"asstab3":
+				return _matches_multi_param_property(item, numeric_expression, 188, 50)
 			_:
 				return false
 	
@@ -577,6 +642,13 @@ class CompiledStringQuery:
 		for prop: Dictionary in item.all_properties:
 			if prop.stat_id == stat_id:
 				return NumericExpression.matches(numeric_expression, prop.params[0])
+		return false
+	
+	func _matches_multi_param_property(item: D2Item, numeric_expression: NumericExpression, stat_id: int, param_one: int) -> bool:
+		for prop: Dictionary in item.all_properties:
+			if prop.stat_id == stat_id:
+				if prop.params[0] == param_one:
+					return NumericExpression.matches(numeric_expression, prop.params[1])
 		return false
 	
 	func _matches_property_pseudo(item: D2Item, numeirc_expression: NumericExpression, stat_ids: Array[int]) -> bool:
@@ -647,7 +719,12 @@ class CompiledStringQuery:
 					return false
 				if a.numeric_expression.operator != b.numeric_expression.operator:
 					return false
-			
+				if a.numeric_expression.value != b.numeric_expression.value:
+					return false
+				if a.numeric_expression.min_value != b.numeric_expression.min_value:
+					return false
+				if a.numeric_expression.max_value != b.numeric_expression.max_value:
+					return false
 			if not _raw_query.begins_with(previous._raw_query):
 				return false
 
@@ -771,6 +848,35 @@ class NumericExpression:
 		"emin": true,
 		"emax": true,
 		"eminmax": true,
+		"req": true,
+		"ama": true,
+		"sor": true,
+		"nec": true,
+		"pal": true,
+		"bar": true,
+		"dru": true,
+		"ass": true,
+		"amatab1": true,
+		"amatab2": true,
+		"amatab3": true,
+		"sortab1": true,
+		"sortab2": true,
+		"sortab3": true,
+		"nectab1": true,
+		"nectab2": true,
+		"nectab3": true,
+		"paltab1": true,
+		"paltab2": true,
+		"paltab3": true,
+		"bartab1": true,
+		"bartab2": true,
+		"bartab3": true,
+		"drutab1": true,
+		"drutab2": true,
+		"drutab3": true,
+		"asstab1": true,
+		"asstab2": true,
+		"asstab3": true,
 	}
 	
 	var key: String

@@ -4,11 +4,15 @@
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_ycdy4"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dsg5o"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2cqfq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yaehf"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_w48qg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kc4ey"]
 
 [node name="CharEquip" type="PanelContainer" unique_id=219751203]
 custom_minimum_size = Vector2(0, 280)
@@ -87,6 +91,7 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_stretch_ratio = 4.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dsg5o")
 current_tab = 0
 tabs_visible = false
 
@@ -255,6 +260,7 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_stretch_ratio = 4.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kc4ey")
 current_tab = 0
 tabs_visible = false
 

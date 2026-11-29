@@ -29,11 +29,13 @@ func record_command(new_command: BasicCommand) -> void:
 				prev_command.undo_move_view()
 				_command_queue.erase(prev_command)
 				if _command_queue.is_empty():
+					#command_queued.emit()
 					queue_undone.emit()
+					return
 				if new_command.continue_redundancy_check():
 					continue
 				else:
-					#command_queued.emit()
+					command_queued.emit()
 					return
 			elif not cancel_command:
 				prev_command.update_with(new_command)
@@ -209,8 +211,10 @@ class StashClearCommand extends BasicCommand:
 
 
 class AddCollectionCommand extends BasicCommand:
-	var collection: GoblinSaveFile.GoblinCollection
-	var collection_name
+	var collection_id: int
+	var collection_name: String
+	var _collection: GoblinSaveFile.GoblinCollection
+	
 	
 	func _init(init_name: String) -> void:
 		collection_name = init_name
@@ -220,21 +224,21 @@ class AddCollectionCommand extends BasicCommand:
 	func execute_move_view() -> void:
 		var new_data := PackedByteArray()
 		new_data.resize(74)
-		collection = GoblinSaveFile.GoblinCollection.new(0, new_data)
-		collection.name = collection_name
-		collection.write_headers()
-		collection.init_item_list()
-		
-		StashRegistry.register_new_collection(collection)
+		_collection = GoblinSaveFile.GoblinCollection.new(0, new_data)
+		_collection.name = collection_name
+		_collection.write_headers()
+		_collection.init_item_list()
+		collection_id = _collection.collection_id
+		StashRegistry.register_new_collection(_collection)
 	
 	
 	func undo_move_view() -> void:
-		StashRegistry.unregister_collection(collection)
+		StashRegistry.unregister_collection(collection_id)
 	
 	
 	func execute_move_data() -> void:
 		destination_save = destination_save as GoblinSaveFile
-		destination_save.append_collection(collection)
+		destination_save.append_collection(_collection)
 	
 	
 	func validate_move_data() -> bool:
@@ -256,29 +260,28 @@ class AddCollectionCommand extends BasicCommand:
 
 
 class RenameCollectionCommand extends BasicCommand:
-	var collection: GoblinSaveFile.GoblinCollection
+	var collection_id: int
 	var new_name: String
 	var old_name: String
 	
 	
 	func _init(init_id: int, init_name: String) -> void:
-		collection = StashRegistry.get_goblin_collection(init_id)
+		collection_id = init_id
 		new_name = init_name
-		old_name = collection.name
+		old_name = StashRegistry.get_collection_name(collection_id)
 		destination_save = StashRegistry.get_goblin_save_file()
 	
 	
 	func execute_move_view() -> void:
-		collection.name = new_name
-		StashRegistry.reregister_collection_name(collection)
+		StashRegistry.reregister_collection_name(collection_id, new_name)
 	
 	
 	func undo_move_view() -> void:
-		collection.name = old_name
-		StashRegistry.reregister_collection_name(collection)
+		StashRegistry.reregister_collection_name(collection_id, old_name)
 	
 	
 	func execute_move_data() -> void:
+		var collection := StashRegistry.get_goblin_collection(collection_id)
 		collection.write_name()
 	
 	
@@ -311,30 +314,30 @@ class RenameCollectionCommand extends BasicCommand:
 
 
 class DeleteCollectionCommand extends BasicCommand:
-	var collection: GoblinSaveFile.GoblinCollection
 	var collection_id: int
-	var collection_index: int
+	var collection_name: String
+	var old_index: int
 	
 	
 	func _init(init_id: int) -> void:
 		collection_id = init_id
-		collection = StashRegistry.get_goblin_collection(collection_id)
-		collection_index = StashRegistry.get_goblin_collection_ids().find(collection.collection_id)
+		old_index = StashRegistry.get_collection_index(collection_id)
+		collection_name = StashRegistry.get_collection_name(collection_id)
 		destination_save = StashRegistry.get_goblin_save_file()
 	
 	
 	func execute_move_view() -> void:
-		StashRegistry.unregister_collection(collection)
+		StashRegistry.unregister_collection_index(collection_id)
 	
 	
 	func undo_move_view() -> void:
-		StashRegistry.register_new_collection(collection)
-		StashRegistry.reregister_collection_index(collection, collection_index)
+		StashRegistry.reregister_collection_index(collection_id, old_index)
 	
 	
 	func execute_move_data() -> void:
 		destination_save = destination_save as GoblinSaveFile
-		destination_save.delete_collection(collection)
+		destination_save.delete_collection(collection_id)
+		StashRegistry.unregister_collection(collection_id)
 	
 	
 	func validate_move_data() -> bool:
@@ -361,29 +364,31 @@ class DeleteCollectionCommand extends BasicCommand:
 
 
 class MoveCollectionCommand extends BasicCommand:
-	var collection: GoblinSaveFile.GoblinCollection
+	var collection_id: int
+	var collection_name: String
 	var new_index: int
 	var old_index: int
 	
 	
 	func _init(init_id: int, init_index: int) -> void:
-		collection = StashRegistry.get_goblin_collection(init_id)
+		collection_id = init_id
 		new_index = init_index
-		old_index = StashRegistry.get_goblin_collection_ids().find(collection.collection_id)
+		old_index = StashRegistry.get_collection_index(collection_id)
+		collection_name = StashRegistry.get_collection_name(collection_id)
 		destination_save = StashRegistry.get_goblin_save_file()
 	
 	
 	func execute_move_view() -> void:
-		StashRegistry.reregister_collection_index(collection, new_index)
+		StashRegistry.reregister_collection_index(collection_id, new_index)
 	
 	
 	func undo_move_view() -> void:
-		StashRegistry.reregister_collection_index(collection, old_index)
+		StashRegistry.reregister_collection_index(collection_id, old_index)
 	
 	
 	func execute_move_data() -> void:
 		destination_save = destination_save as GoblinSaveFile
-		destination_save.reorder_collection(collection, new_index)
+		destination_save.reorder_collection(collection_id, new_index)
 	
 	
 	func validate_move_data() -> bool:

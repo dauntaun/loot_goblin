@@ -2,7 +2,7 @@ class_name CharacterEquipGUI
 extends PanelContainer
 
 
-signal item_rect_clicked(item_rect: ItemRect)
+signal item_rect_clicked(item_rect: ItemRect, double_click: bool)
 
 const ITEM_RECT_SCENE = preload("uid://dmcf3j2822imo")
 
@@ -68,7 +68,7 @@ func _ready() -> void:
 
 func init_equipped_items(items: Array[D2Item]) -> void:
 	if _initialized:
-		_clear_equipped_items()
+		_reset()
 	if items.size() > 12:
 		push_error("Too many equipped items")
 		return
@@ -82,7 +82,7 @@ func add_item_rect(item: D2Item) -> void:
 	equip_map[item.equipped_id].add_child(item_rect)
 	_item_rect_mapping[item] = item_rect
 	item_rect.init_rect(item)
-	item_rect.hide_background_texture()
+	#item_rect.hide_background_texture()
 	item_rect.rect_clicked.connect(_relay_item_rect_clicked.bind(item_rect))
 
 
@@ -107,13 +107,13 @@ func _swap_weapons(weapon_set: int) -> void:
 		right_tab.current_tab = 1
 
 
-func _clear_equipped_items() -> void:
+func _reset() -> void:
 	_item_rect_mapping.clear()
 	for equip: D2Item.EquipLocation in equip_map:
 		for node: Node in equip_map[equip].get_children():
 			node.queue_free()
 
 
-func _relay_item_rect_clicked(item_rect: ItemRect) -> void:
-	item_rect_clicked.emit(item_rect)
+func _relay_item_rect_clicked(double_click: bool, item_rect: ItemRect) -> void:
+	item_rect_clicked.emit(item_rect, double_click)
 	

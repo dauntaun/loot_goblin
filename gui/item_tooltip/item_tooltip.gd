@@ -124,6 +124,10 @@ func update_tooltip(item: D2Item) -> void:
 		label.newline()
 		label.pop()
 	
+	if GlobalSettings.show_ilvl_in_tooltips:
+		label.add_text("ilvl: %d" % [item.item_level])
+		label.newline()
+	
 	# Description
 	if item.is_armor:
 		label.add_text("Defense: ")
@@ -200,10 +204,6 @@ func update_tooltip(item: D2Item) -> void:
 		label.newline()
 	if item.required_level > 0:
 		label.add_text("Required Level: %d" % [item.required_level])
-		label.newline()
-	
-	if GlobalSettings.show_ilvl_in_tooltips:
-		label.add_text("ilvl: %d" % [item.item_level])
 		label.newline()
 	
 	# Properties

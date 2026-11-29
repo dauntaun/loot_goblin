@@ -1,30 +1,44 @@
 class_name PD2GUI
 extends Control
 
-var _selected_item_rects: Array[ItemRect]
-var _sort_menu: PopupMenu
-var _sort_grid: StashPageGUI
+signal item_selected
 
-@onready var _PD2_stash_GUI: PD2StashGUI = %PD2Stash
-@onready var _PD2_character_GUI: PD2CharacterGUI = %PD2Character
+var _selected_item_rects: Array[ItemRect]
+var _context_menu: StashContextMenu
+var _right_clicked_grid: StashPageGUI
+
+@onready var _goblin_gui: GoblinStashGUI = %GoblinStash
+
+@onready var _pd2_stash: PD2StashGUI = %PD2Stash
+@onready var _materials_page: MaterialsPageGUI = %MaterialsPageGUI
+@onready var _pd2_character: PD2CharacterGUI = %PD2Character
+@onready var _pd2_character_select: CharacterSelectGUI = %CharacterSelect
 @onready var _stash_tab_container: TabContainer = %StashTabContainer
 @onready var _cube: PanelContainer = %Cube
+@onready var _auto_destination: Button = %AutoDestination
 
 
 func _ready() -> void:
-	_PD2_stash_GUI.item_rect_clicked.connect(_on_item_rect_clicked)
-	_PD2_stash_GUI.grid_right_clicked.connect(_on_grid_right_clicked)
-	_PD2_character_GUI.item_rect_clicked.connect(_on_item_rect_clicked)
-	_PD2_character_GUI.grid_right_clicked.connect(_on_grid_right_clicked)
+	# Setup context menu
+	_context_menu = StashContextMenu.new()
+	add_child(_context_menu)
+	_context_menu.option_picked.connect(_on_context_menu_picked)
+	# Setup connections
+	_goblin_gui.item_selected.connect(clear_selection)
+	_pd2_stash.item_rect_clicked.connect(_on_item_rect_clicked)
+	_pd2_stash.grid_right_clicked.connect(_on_grid_right_clicked)
+	_pd2_character.item_rect_clicked.connect(_on_item_rect_clicked)
+	_pd2_character.grid_right_clicked.connect(_on_grid_right_clicked)
 	_stash_tab_container.tab_changed.connect(_toggle_cube_inventory)
-	# Setup right click to sort
-	_sort_menu = PopupMenu.new()
-	_sort_menu.add_item("Select All", 99)
-	add_child(_sort_menu)
-	_sort_menu.id_pressed.connect(_on_sort_menu_picked)
+	_pd2_character_select.character_selected.connect(_init_character)
+	ItemSelection.selection_cleared.connect(clear_selection)
+	StashRegistry.registration_completed.connect(_init_pd2_gui)
 
 
-func _on_item_rect_clicked(item_rect: ItemRect) -> void:
+func _on_item_rect_clicked(item_rect: ItemRect, double_click: bool) -> void:
+	if double_click and ItemSelection.can_transfer_selection():
+		ItemSelection.transfer_selection()
+		return
 	if Input.is_key_pressed(KEY_CTRL):
 		if item_rect in _selected_item_rects:
 			_deselect_item(item_rect)
@@ -33,7 +47,6 @@ func _on_item_rect_clicked(item_rect: ItemRect) -> void:
 	else:
 		clear_selection()
 		_select_item(item_rect)
-
 	_update_selection()
 
 
@@ -64,8 +77,18 @@ func clear_selection() -> void:
 	for item_rect: ItemRect in _selected_item_rects:
 		if is_instance_valid(item_rect):
 			item_rect.deselect()
-
+	_context_menu.toggle_option(StashContextMenu.ContextOption.SEND, true)
 	_selected_item_rects.clear()
+
+
+func set_destination_with_current_page() -> void:
+	if not _auto_destination.button_pressed:
+		return
+	if _pd2_stash.current_tab == 0:
+		ItemSelection.set_destination(StashRegistry.StashType.PD2_PERSONAL)
+		ItemSelection.set_destination_character(_pd2_character_select.get_selected_character_id())
+	else:
+		ItemSelection.set_destination(StashRegistry.StashType.PD2_SHARED)
 
 
 func _on_selected_item_tree_exited(item_rect: ItemRect) -> void:
@@ -83,25 +106,75 @@ func _update_selection() -> void:
 			selected_items.append(item_rect._item)
 
 	ItemSelection.set_selection(selected_items)
+	_goblin_gui.set_destination_with_current_source()
+	_context_menu.toggle_option(StashContextMenu.ContextOption.SEND, selected_items.is_empty())
+	item_selected.emit()
 
 
-func _on_sort_menu_picked(id: int) -> void:
-	if id == 99:
-		clear_selection()
-		for item_rect: ItemRect in _sort_grid._item_rect_mapping.values():
-			item_rect.select()
-		_selected_item_rects = _sort_grid._item_rect_mapping.values()
-		ItemSelection.set_selection(_sort_grid._item_rect_mapping.keys())
+func _on_context_menu_picked(option: StashContextMenu.ContextOption, _parameters: Dictionary = {}) -> void:
+	match option:
+		StashContextMenu.ContextOption.SEND:
+			ItemSelection.transfer_selection()
+		StashContextMenu.ContextOption.SELECT_ALL:
+			clear_selection()
+			for item_rect: ItemRect in _right_clicked_grid._item_rect_mapping.values():
+				item_rect.select()
+			_selected_item_rects = _right_clicked_grid._item_rect_mapping.values()
+			ItemSelection.set_selection(_right_clicked_grid._item_rect_mapping.keys())
+			_goblin_gui.set_destination_with_current_source()
+			_context_menu.toggle_option(StashContextMenu.ContextOption.SEND, _right_clicked_grid._item_rect_mapping.keys().is_empty())
+			item_selected.emit()
 
 
 func _on_grid_right_clicked(grid: StashPageGUI) -> void:
-	_sort_grid = grid
-	_sort_menu.position = get_global_mouse_position()
-	_sort_menu.popup()
+	_right_clicked_grid = grid
+	_context_menu.toggle_option(StashContextMenu.ContextOption.SEND, not ItemSelection.can_transfer_selection())
+	_context_menu.position = get_global_mouse_position()
+	_context_menu.popup()
 
 
 func _toggle_cube_inventory(tab: int) -> void:
-	if tab > 0 and tab < 6:
+	if tab > 0 and tab < 7:
 		_cube.show()
 	else:
 		_cube.hide()
+
+
+func _init_pd2_gui() -> void:
+	_init_shared_pages()
+	_init_characters()
+
+
+func _init_shared_pages() -> void:
+	var stash_id := StashRegistry.get_pd2_shared_stash_id()
+	var pd2_pages: PagedStashView
+	var materials_page: MaterialsPage
+	if stash_id != -1:
+		pd2_pages = StashRegistry.get_stash_view(stash_id)
+		materials_page = StashRegistry.get_pd2_shared_save_file().materials_page
+	_pd2_stash.init_shared_pages(pd2_pages)
+	_materials_page.init_materials(materials_page)
+
+
+func _init_characters() -> void:
+	_pd2_character_select.init_character_buttons()
+	
+	var char_view: CharacterStashView
+	var merc_view: CharacterStashView
+	var character_id := -1
+	if StashRegistry.has_registered_characters():
+		character_id = StashRegistry.get_character_ids()[0]
+	_init_character(character_id)
+
+
+func _init_character(character_id: int) -> void:
+	var char_view: CharacterStashView
+	var merc_view: CharacterStashView
+	if character_id != -1:
+		var char_stash_id := StashRegistry.get_character_stash_id(character_id)
+		char_view = StashRegistry.get_stash_view(char_stash_id)
+		var merc_stash_id := StashRegistry.get_mercenary_stash_id(character_id)
+		if merc_stash_id != -1:
+			merc_view = StashRegistry.get_stash_view(merc_stash_id)
+	_pd2_character.init_character_inventory(char_view, merc_view)
+	_pd2_stash.init_personal_page(char_view)

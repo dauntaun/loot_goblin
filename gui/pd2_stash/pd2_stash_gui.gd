@@ -1,8 +1,10 @@
 class_name PD2StashGUI
 extends TabContainer
 
-signal item_rect_clicked(item_rect: ItemRect)
+signal item_rect_clicked(item_rect: ItemRect, double_click: bool)
 signal grid_right_clicked(grid: StashPageGUI)
+
+@onready var _unloaded_label: Control = %PD2UnloadedLabel
 
 var _initialized_shared: bool
 var _initialized_personal: bool
@@ -10,15 +12,19 @@ var _pd2_pages: PagedStashView
 var _char_view: CharacterStashView
 var _item_page_map: Dictionary[D2Item, int]
 
-var _personal_page: StashPageGUI # index 0
+var _personal_page: StashPageGUI # tab index 0
 var _personal_view: CharacterStashView
-var _shared_pages: Array[StashPageGUI] # indeces 1-10
+var _shared_pages: Array[StashPageGUI] # tab indeces 1-10
 
 
 func _ready() -> void:
 	for i: int in get_tab_count():
 		set("tab_%d/disabled" % i, true)
 	
+	#for i: int in %StashTabContainer.get_tab_count():
+		#%StashTabContainer.set("tab_%d/disabled" % i, true)
+	
+	current_tab = GlobalSettings.pd2_stash_page
 	_personal_page = get_child(0)
 	for i: int in range(1, 10):
 		var stash_page := get_child(i) as StashPageGUI
@@ -29,22 +35,40 @@ func _ready() -> void:
 	tab_changed.connect(_on_tab_changed)
 	_personal_page.item_rect_clicked.connect(_relay_item_rect_clicked)
 	_personal_page.right_clicked_grid.connect(_relay_right_clicked_grid.bind(_personal_page))
-	StashRegistry.pd2_shared_registered.connect(init_shared_pages)
 
 
-func init_shared_pages() -> void:
-	current_tab = GlobalSettings.pd2_stash_page
-	var pd2_pages := StashRegistry.get_stash_view(StashRegistry.get_pd2_shared_stash_id())
-	
+func init_shared_pages(pd2_pages: PagedStashView) -> void:
+	reset_shared_pages()
+	if not pd2_pages:
+		return
 	if _initialized_shared:
 		cleanup_shared_connections()
 	_pd2_pages = pd2_pages
 	_populate_shared_stash_pages(_pd2_pages)
-	for i: int in range(2, get_tab_count()):
+	for i: int in range(1, get_tab_count()):
 		set("tab_%d/disabled" % i, false)
+	emit_signal("active_tabs_changed")
 	_pd2_pages.item_added.connect(_on_item_added_in_shared_stash)
 	_pd2_pages.item_removed.connect(_on_item_removed_from_shared_stash)
 	_initialized_shared = true
+	if current_tab > 0:
+		_unloaded_label.hide()
+
+
+func reset_shared_pages() -> void:
+	if _initialized_shared:
+		cleanup_shared_connections()
+	_pd2_pages = null
+	for page_index: int in _shared_pages.size():
+		var stash_page: StashPageGUI = _shared_pages[page_index]
+		stash_page._reset()
+	_item_page_map.clear()
+	_initialized_shared = false
+	for i: int in range(1, get_tab_count()):
+		set("tab_%d/disabled" % i, true)
+	emit_signal("active_tabs_changed")
+	if current_tab > 0:
+		_unloaded_label.show()
 
 
 func cleanup_shared_connections() -> void:
@@ -58,15 +82,34 @@ func cleanup_personal_connections() -> void:
 
 
 func init_personal_page(stash_view: CharacterStashView) -> void:
+	if not stash_view:
+		reset_personal_page()
+		return
 	if _initialized_personal:
 		cleanup_personal_connections()
 	_char_view = stash_view
-	set("tab_1/disabled", false)
+	set("tab_0/disabled", false)
+	emit_signal("active_tabs_changed")
 	stash_view.item_added.connect(_on_item_added_in_personal_stash)
 	stash_view.item_removed.connect(_on_item_removed_from_personal_stash)
 	_personal_page.init_page(stash_view.get_stashed_items())
 	_personal_view = stash_view
 	_initialized_personal = true
+	if current_tab == 0:
+		_unloaded_label.hide()
+
+
+func reset_personal_page() -> void:
+	if _initialized_personal:
+		cleanup_personal_connections()
+	_char_view = null
+	_personal_page._reset()
+	_personal_view = null
+	_initialized_personal = false
+	set("tab_0/disabled", true)
+	emit_signal("active_tabs_changed")
+	if current_tab == 0:
+		_unloaded_label.show()
 
 
 func _populate_shared_stash_pages(pd2_pages: PagedStashView) -> void:
@@ -101,12 +144,19 @@ func _on_item_removed_from_personal_stash(item: D2Item) -> void:
 
 
 func _on_tab_changed(tab: int) -> void:
-	if tab > 1:
-		ItemSelection.set_destination_page_index(tab - 2)
+	if tab > 0:
+		if %AutoDestination.button_pressed:
+			ItemSelection.set_destination(StashRegistry.StashType.PD2_SHARED)
+			ItemSelection.set_destination_page_index(tab - 1)
+		_unloaded_label.visible = not _initialized_shared
+	else:
+		if %AutoDestination.button_pressed:
+			ItemSelection.set_destination(StashRegistry.StashType.PD2_PERSONAL)
+		_unloaded_label.visible = not _initialized_personal
 
 
-func _relay_item_rect_clicked(item_rect: ItemRect) -> void:
-	item_rect_clicked.emit(item_rect)
+func _relay_item_rect_clicked(item_rect: ItemRect, double_click: bool) -> void:
+	item_rect_clicked.emit(item_rect, double_click)
 
 
 func _relay_right_clicked_grid(grid: StashPageGUI) -> void:

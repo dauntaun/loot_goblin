@@ -4,7 +4,7 @@
 
 [node name="StashPage" type="Container" unique_id=515020742]
 custom_minimum_size = Vector2(400, 600)
-offset_right = 400.0
+offset_right = 360.0
 offset_bottom = 600.0
 mouse_filter = 0
 script = ExtResource("1_fpfwo")

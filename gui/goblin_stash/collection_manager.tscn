@@ -2,6 +2,13 @@
 
 [ext_resource type="Script" uid="uid://fvxwnrr1bfci" path="res://gui/goblin_stash/collection_manager.gd" id="1_kc4ey"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kc4ey"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.19937277, 0.19937277, 0.19937277, 1)
+
 [node name="PanelContainer" type="PanelContainer" unique_id=944828431]
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,6 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_kc4ey")
 script = ExtResource("1_kc4ey")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2027538059]
@@ -44,6 +52,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 size_flags_horizontal = 10
+tooltip_text = "Move up"
 text = "⬆"
 
 [node name="MoveDownButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1739704599]
@@ -51,6 +60,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 size_flags_horizontal = 2
+tooltip_text = "Move down"
 text = "⬇"
 
 [node name="AddButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1865441936]

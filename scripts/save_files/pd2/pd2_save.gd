@@ -1,6 +1,7 @@
 class_name PD2SaveFile
 extends BasicSaveFile
 
+const EXTENSION := "stash"
 const FILE_SIGNATURE := 0xBB55BB55 # 85,187,85,187
 const FILE_VERSION := 3
 const ITEM_LIST_BYTE_OFFSET: int = 860

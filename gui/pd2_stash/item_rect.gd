@@ -1,8 +1,7 @@
 class_name ItemRect
 extends Control
 
-
-signal rect_clicked
+signal rect_clicked(double_click: bool)
 
 @onready var quantity_label: Label = %QuantityLabel
 @onready var background_texture: TextureRect = %BackgroundTexture
@@ -38,7 +37,7 @@ func init_rect(item: D2Item) -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			rect_clicked.emit()
+			rect_clicked.emit(event.double_click)
 
 
 func hide_background_texture() -> void:
@@ -56,11 +55,13 @@ func _hide_tooltip() -> void:
 
 func select() -> void:
 	highlight_rect.show()
+	background_texture.hide()
 	highlight_panel.show()
 
 
 func deselect() -> void:
 	highlight_rect.hide()
+	background_texture.show()
 	highlight_panel.hide()
 
 

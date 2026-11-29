@@ -6,17 +6,18 @@ const TRANSFER_PANEL_SCENE = preload("res://gui/transfer_history_panel.tscn")
 
 var _saving_disabled: bool
 var _transfer_panel: TransferPanel
+var _popup: PopupPanel
 
 @onready var _cancel_button: Button = %CancelChanges
 
 
 func _ready() -> void:
-	var panel := TRANSFER_PANEL_SCENE.instantiate()
-	_transfer_panel = panel
-	_transfer_panel.hide()
-	_transfer_panel.mouse_filter = Control.MOUSE_FILTER_PASS
-	_transfer_panel.top_level = true
-	add_child(_transfer_panel)
+	_popup = PopupPanel.new()
+	_popup.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_transfer_panel = TRANSFER_PANEL_SCENE.instantiate()
+	_transfer_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_popup)
+	_popup.add_child(_transfer_panel)
 	
 	CommandQueue.command_queued.connect(_update_command_labels)
 	CommandQueue.queue_undone.connect(_update_command_labels)
@@ -24,7 +25,7 @@ func _ready() -> void:
 	mouse_exited.connect(_hide_changes)
 	#_cancel_button.mouse_entered.connect(_show_changes)
 	#_cancel_button.mouse_exited.connect(_hide_changes)
-	gui_input.connect(_forward_scroll_events)
+	_popup.window_input.connect(_forward_scroll_events)
 
 
 func _forward_scroll_events(event: InputEvent) -> void:
@@ -44,14 +45,25 @@ func _update_command_labels() -> void:
 func _show_changes() -> void:
 	if CommandQueue.is_command_queue_clear():
 		return
-	_transfer_panel.show()
-	var screen_limits := get_viewport_rect().size
-	_transfer_panel.global_position.x = clamp(global_position.x, 0, screen_limits.x - _transfer_panel.size.x)
-	_transfer_panel.global_position.y = global_position.y  - _transfer_panel.size.y
+
+	var button_rect := get_global_rect()
+	var viewport_size := get_viewport_rect().size
+	var popup_size := _popup.size
+
+	var popup_pos := Vector2(
+		clamp(
+			button_rect.position.x,
+			0.0,
+			viewport_size.x - popup_size.x
+		),
+		button_rect.end.y
+	)
+
+	_popup.popup(Rect2(popup_pos, popup_size))
 
 
 func _hide_changes() -> void:
-	_transfer_panel.hide()
+	_popup.hide()
 
 
 func clear_save_button() -> void:
@@ -68,5 +80,5 @@ func show_warning() -> void:
 
 
 func hide_warning() -> void:
-	text = "Save"
+	text = ""
 	_saving_disabled = false

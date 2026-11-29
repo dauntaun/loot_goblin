@@ -1,0 +1,1427 @@
+[gd_scene format=3 uid="uid://2shvya3ao6px"]
+
+[ext_resource type="Script" uid="uid://c843smgp8yew0" path="res://gui/goblin_stash/quick_filters.gd" id="1_2hb3y"]
+[ext_resource type="Script" uid="uid://wvntlyjedsqg" path="res://gui/grail/grail_gui.gd" id="2_qbq7i"]
+[ext_resource type="StyleBox" uid="uid://cbkqi01e5m4wf" path="res://gui/resources/custom_theme/section_title_stylebox.tres" id="3_x82q3"]
+[ext_resource type="Script" uid="uid://crplyddrr1g6n" path="res://gui/grail/tab_switcher.gd" id="4_c8v52"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_efxa6"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_kek77"]
+allow_unpress = true
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_0odxb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lswn8"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_lswn8"]
+allow_unpress = true
+
+[node name="GrailView" type="HBoxContainer" unique_id=407242260]
+metadata/_tab_index = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1063160966]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer2" unique_id=2006540573]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftBar" type="ScrollContainer" parent="VBoxContainer2/PanelContainer" unique_id=1610639775]
+visible = false
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+vertical_scroll_mode = 4
+
+[node name="GrailFilters" type="PanelContainer" parent="VBoxContainer2/PanelContainer/LeftBar" unique_id=1334819951]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_efxa6")
+script = ExtResource("1_2hb3y")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters" unique_id=909524063]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2" unique_id=1410608541]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Status" type="FoldableContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer" unique_id=284214118]
+layout_mode = 2
+title = "All"
+
+[node name="UniqueStatus" type="VBoxContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/Status" unique_id=1591717996]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+
+[node name="Missing" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/Status/UniqueStatus" unique_id=1079442291]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Missing"
+
+[node name="Found" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/Status/UniqueStatus" unique_id=1361849583]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Found"
+
+[node name="UniqueWeapon" type="FoldableContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer" unique_id=510179136]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Weapon"
+
+[node name="UniqueWeaponCat" type="VBoxContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon" unique_id=480109855]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+
+[node name="Button15" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1913851261]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Axe"
+
+[node name="Button14" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1425466020]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Mace"
+
+[node name="Button13" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=529839262]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Sword"
+
+[node name="Button12" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1871491284]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Dagger"
+
+[node name="Button11" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1055017676]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Throwing"
+
+[node name="Button10" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=2006990670]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Spear"
+
+[node name="Button9" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1167301162]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Polearm"
+
+[node name="Button8" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1696674691]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Bow"
+
+[node name="Button7" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=46967338]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Crossbow"
+
+[node name="Button6" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1931555916]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Staff"
+
+[node name="Button5" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=850160185]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Wand"
+
+[node name="Button4" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1721211912]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Scepter"
+
+[node name="Button3" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1792387359]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Claw"
+
+[node name="Button2" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=2090028272]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Orb"
+
+[node name="Button" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueWeapon/UniqueWeaponCat" unique_id=1663713378]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Amazon"
+
+[node name="UniqueArmor" type="FoldableContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer" unique_id=662311]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Armor"
+
+[node name="UniqueArmorCat" type="VBoxContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor" unique_id=1621618213]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=1028950943]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Helm"
+
+[node name="Button2" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=162283598]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Circlet"
+
+[node name="Button3" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=107455047]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Armor"
+
+[node name="Button4" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=316652948]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Shield"
+
+[node name="Button5" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=841399984]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Gloves"
+
+[node name="Button6" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=410818433]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Boots"
+
+[node name="Button7" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=1406086751]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Belt"
+
+[node name="Button8" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=1284052095]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Druid"
+
+[node name="Button9" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=376832691]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Barbarian"
+
+[node name="Button10" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=82269246]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Paladin"
+
+[node name="Button11" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueArmor/UniqueArmorCat" unique_id=77755298]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Necromancer"
+
+[node name="UniqueMisc" type="FoldableContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer" unique_id=1926525451]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Misc"
+
+[node name="UniqueMiscCat" type="VBoxContainer" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueMisc" unique_id=865084771]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueMisc/UniqueMiscCat" unique_id=464963021]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Quiver"
+
+[node name="Button2" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueMisc/UniqueMiscCat" unique_id=2037641807]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Amulet"
+
+[node name="Button3" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueMisc/UniqueMiscCat" unique_id=276969467]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Ring"
+
+[node name="Button4" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueMisc/UniqueMiscCat" unique_id=1214887609]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Charm"
+
+[node name="Button5" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueMisc/UniqueMiscCat" unique_id=2100786460]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Jewel"
+
+[node name="Button6" type="Button" parent="VBoxContainer2/PanelContainer/LeftBar/GrailFilters/VBoxContainer2/VBoxContainer/UniqueMisc/UniqueMiscCat" unique_id=1364589612]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Map"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=30304011]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Grail" type="Tree" parent="VBoxContainer" unique_id=1378835199]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+column_titles_visible = true
+allow_search = false
+hide_root = true
+select_mode = 1
+auto_tooltip = false
+script = ExtResource("2_qbq7i")
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1797714831]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer" unique_id=349504221]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer" unique_id=64287799]
+layout_mode = 2
+
+[node name="GrailFoundLabel" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=579277591]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+text = "20/37 found"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GrailMissingLabel" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1188233467]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+text = "7 missing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=191088145]
+layout_mode = 2
+theme_override_constants/margin_right = 8
+
+[node name="GrailSideBar" type="PanelContainer" parent="MarginContainer" unique_id=1033113051]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GrailSideBar" unique_id=348268845]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer" unique_id=59433985]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/VBoxContainer" unique_id=146577663]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/VBoxContainer/PanelContainer" unique_id=2052882036]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="MarginContainer/GrailSideBar/VBoxContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1750344250]
+layout_mode = 2
+text = "Rarity"
+
+[node name="GrailSwitcher" type="HBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/VBoxContainer" unique_id=1108416980 node_paths=PackedStringArray("switch_buttons", "tab_container")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+script = ExtResource("4_c8v52")
+switch_buttons = [NodePath("Button"), NodePath("Button4"), NodePath("Button5")]
+tab_container = NodePath("../../ScrollContainer/GrailTabs")
+
+[node name="Button" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/VBoxContainer/GrailSwitcher" unique_id=395037909]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+theme_override_colors/font_focus_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+theme_override_colors/font_pressed_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+theme_override_colors/font_hover_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+theme_override_colors/font_disabled_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_0odxb")
+text = "Unique"
+
+[node name="Button4" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/VBoxContainer/GrailSwitcher" unique_id=1788107737]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 1, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 0, 1)
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_0odxb")
+text = "Set"
+
+[node name="Button5" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/VBoxContainer/GrailSwitcher" unique_id=1446600911]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_0odxb")
+text = "Runewords"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/GrailSideBar/VBoxContainer" unique_id=63238912]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GrailTabs" type="TabContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer" unique_id=1292474286]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_lswn8")
+current_tab = 0
+tabs_visible = false
+
+[node name="GrailFiltersUnique" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs" unique_id=1156731028]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("1_2hb3y")
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique" unique_id=1005582569]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer" unique_id=1261394439]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/PanelContainer" unique_id=1075039199]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/PanelContainer/MarginContainer" unique_id=1167163349]
+layout_mode = 2
+text = "Weapon"
+
+[node name="WeaponGrail" type="GridContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer" unique_id=1724691942]
+layout_mode = 2
+columns = 3
+
+[node name="Button15" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=581057105]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Axe 1H"
+
+[node name="Button16" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=692982340]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Axe 2H"
+
+[node name="Button14" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1409242467]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Mace 1H"
+
+[node name="Button17" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1211428472]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Mace 2H"
+
+[node name="Button13" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=136903850]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Sword 1H"
+
+[node name="Button18" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1823960840]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Sword 2H"
+
+[node name="Button12" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1154255428]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Dagger"
+
+[node name="Button11" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=835403885]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Throwing"
+
+[node name="Button10" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=723056839]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Spear"
+
+[node name="Button9" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=569672247]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Polearm"
+
+[node name="Button8" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1221828690]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Bow"
+
+[node name="Button7" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=167327318]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Crossbow"
+
+[node name="Button6" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1066912379]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Staff"
+
+[node name="Button5" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1069391106]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Wand"
+
+[node name="Button4" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1476857698]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Scepter"
+
+[node name="Button3" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1210414099]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Claw"
+
+[node name="Button2" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1798529310]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Orb"
+
+[node name="Button" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer/WeaponGrail" unique_id=1890298529]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Amazon"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique" unique_id=2125929723]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2" unique_id=1489850628]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/PanelContainer" unique_id=1569755079]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/PanelContainer/MarginContainer" unique_id=1451217934]
+layout_mode = 2
+text = "Armor"
+
+[node name="ArmorGrail" type="GridContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2" unique_id=312862171]
+layout_mode = 2
+columns = 3
+
+[node name="Button" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=1510600614]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Helm"
+
+[node name="Button2" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=1950306387]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Circlet"
+
+[node name="Button3" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=2059209171]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Chest"
+
+[node name="Button4" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=639186955]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Shield"
+
+[node name="Button5" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=932967264]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Gloves"
+
+[node name="Button6" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=865845373]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Boots"
+
+[node name="Button7" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=349519865]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Belt"
+
+[node name="Button8" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=1614655640]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Druid"
+
+[node name="Button9" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=1172058544]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Barbarian"
+
+[node name="Button10" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=520254076]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Paladin"
+
+[node name="Button11" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer2/ArmorGrail" unique_id=853555502]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Necromancer"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique" unique_id=774290736]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3" unique_id=244697649]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3/PanelContainer" unique_id=304509740]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3/PanelContainer/MarginContainer" unique_id=93516717]
+layout_mode = 2
+text = "Misc"
+
+[node name="MiscGrail" type="GridContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3" unique_id=1991392597]
+layout_mode = 2
+columns = 3
+
+[node name="Button" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3/MiscGrail" unique_id=841822351]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Arrows"
+
+[node name="Button7" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3/MiscGrail" unique_id=1548294945]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Bolts"
+
+[node name="Button2" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3/MiscGrail" unique_id=291106597]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Amulet"
+
+[node name="Button3" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3/MiscGrail" unique_id=1181994449]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Ring"
+
+[node name="Button4" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3/MiscGrail" unique_id=1824838737]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Charm"
+
+[node name="Button5" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3/MiscGrail" unique_id=1768690646]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Jewel"
+
+[node name="Button6" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer3/MiscGrail" unique_id=278460490]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Map"
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique" unique_id=649302669]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer4" unique_id=424503087]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer4/PanelContainer" unique_id=1538724943]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer4/PanelContainer/MarginContainer" unique_id=1724226071]
+layout_mode = 2
+text = "Uber"
+
+[node name="UberGrail" type="GridContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer4" unique_id=1298477128]
+layout_mode = 2
+columns = 3
+
+[node name="Button" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer4/UberGrail" unique_id=1174913032]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "DClone"
+
+[node name="Button3" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersUnique/VBoxContainer4/UberGrail" unique_id=1575275774]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_kek77")
+text = "Rathma"
+
+[node name="GrailFiltersSet" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs" unique_id=746233468]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("1_2hb3y")
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet" unique_id=1867459979]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer" unique_id=635143787]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/PanelContainer" unique_id=762762505]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/PanelContainer/MarginContainer" unique_id=1815444326]
+layout_mode = 2
+text = "Common"
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer" unique_id=595095716]
+layout_mode = 2
+columns = 2
+
+[node name="Button15" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=22856649]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Arctic Gear"
+
+[node name="Button14" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=564960558]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Hsarus's Defense"
+
+[node name="Button13" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=369589370]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Berserker's Arsenal"
+
+[node name="Button12" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=923715239]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Cleglaw's Brace"
+
+[node name="Button11" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=467016488]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Infernal Tools"
+
+[node name="Button10" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=632409919]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Death's Disguise"
+
+[node name="Button9" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=1933712380]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Sigon's Complete Steel"
+
+[node name="Button8" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=1152069837]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Isenhart's Armory"
+
+[node name="Button7" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=1676919409]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Civerb's Vestments"
+
+[node name="Button6" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=1584300777]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Cathan's Traps"
+
+[node name="Button5" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=766243117]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Angelic Raiment"
+
+[node name="Button4" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=1486361727]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Vidala's Rig"
+
+[node name="Button3" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=1088143141]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Arcanna's Tricks"
+
+[node name="Button2" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=1357167422]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Iratha's Finery"
+
+[node name="Button" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=171336222]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Milabrega's Regalia"
+
+[node name="Button16" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer/GridContainer" unique_id=666969779]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Tancred's Battlegear"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet" unique_id=2072717611]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2" unique_id=1809499136]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/PanelContainer" unique_id=1723365134]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/PanelContainer/MarginContainer" unique_id=1822882816]
+layout_mode = 2
+text = "Uncommon"
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2" unique_id=1347921492]
+layout_mode = 2
+columns = 2
+
+[node name="Button" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/GridContainer" unique_id=1308562520]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Cow King's Leathers"
+
+[node name="Button2" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/GridContainer" unique_id=1903414180]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Sander's Folly"
+
+[node name="Button3" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/GridContainer" unique_id=1721118086]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Hwanin's Majesty"
+
+[node name="Button4" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/GridContainer" unique_id=357113112]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Orphan's Call"
+
+[node name="Button5" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/GridContainer" unique_id=1000733008]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "The Disciple"
+
+[node name="Button6" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/GridContainer" unique_id=1450173784]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Naj's Ancient Visage"
+
+[node name="Button7" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/GridContainer" unique_id=1790580046]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Sazabi's Grand Tribute"
+
+[node name="Button8" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/GridContainer" unique_id=318685781]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Heaven's Breathren"
+
+[node name="Button9" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer2/GridContainer" unique_id=407613915]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Bul-Khatos's Children"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet" unique_id=369859366]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3" unique_id=2027439395]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3/PanelContainer" unique_id=976178533]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3/PanelContainer/MarginContainer" unique_id=477750855]
+layout_mode = 2
+text = "Class-Focused"
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3" unique_id=691828781]
+layout_mode = 2
+columns = 2
+
+[node name="Button" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3/GridContainer" unique_id=648897030]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Aldur's Watchtower"
+
+[node name="Button2" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3/GridContainer" unique_id=989626546]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Griswold's Legacy"
+
+[node name="Button3" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3/GridContainer" unique_id=1568369534]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Immortal King"
+
+[node name="Button4" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3/GridContainer" unique_id=1470642387]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "M'avina's Battle Hymn"
+
+[node name="Button5" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3/GridContainer" unique_id=817793227]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Natalya's Odium"
+
+[node name="Button6" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3/GridContainer" unique_id=236184699]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Tal Rasha's Wrappings"
+
+[node name="Button7" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersSet/VBoxContainer3/GridContainer" unique_id=1588579300]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_lswn8")
+text = "Trang-Oul's Avatar"
+
+[node name="GrailFiltersRunes" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs" unique_id=1529710448]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("1_2hb3y")
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes" unique_id=919712212]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer" unique_id=84535535]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_x82q3")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/PanelContainer" unique_id=1235161590]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/PanelContainer/MarginContainer" unique_id=462406265]
+layout_mode = 2
+text = "Runes"
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer" unique_id=2053895595]
+layout_mode = 2
+columns = 3
+
+[node name="Button15" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1265526848]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "El"
+
+[node name="Button16" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1736174153]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Eld"
+
+[node name="Button19" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=599432283]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Tir"
+
+[node name="Button20" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1685242204]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Nef"
+
+[node name="Button17" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=177539272]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Eth"
+
+[node name="Button18" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=44959819]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Ith"
+
+[node name="Button21" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1002642948]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Tal"
+
+[node name="Button22" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1580355041]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Ral"
+
+[node name="Button23" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1049508965]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Ort"
+
+[node name="Button25" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1995201702]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Thul"
+
+[node name="Button24" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1578501673]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Amn"
+
+[node name="Button26" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1023974007]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Sol"
+
+[node name="Button27" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=41941568]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Shael"
+
+[node name="Button28" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1251511271]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Dol"
+
+[node name="Button29" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1598504793]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Hel"
+
+[node name="Button30" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=530064055]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Io"
+
+[node name="Button31" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=260741787]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Lum"
+
+[node name="Button32" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1149265139]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Ko"
+
+[node name="Button33" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1368468303]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Fal"
+
+[node name="Button34" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=207344576]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Lem"
+
+[node name="Button35" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1747963331]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Pul"
+
+[node name="Button36" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1964348736]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Um"
+
+[node name="Button37" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1847374279]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Mal"
+
+[node name="Button38" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=203796173]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Ist"
+
+[node name="Button39" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=741211359]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Gul"
+
+[node name="Button47" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1915228002]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Vex"
+
+[node name="Button40" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=594138757]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Ohm"
+
+[node name="Button41" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=936758559]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Lo"
+
+[node name="Button42" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=13504652]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Sur"
+
+[node name="Button43" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1796012234]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Ber"
+
+[node name="Button44" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=428738833]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Jah"
+
+[node name="Button45" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1542843665]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Cham"
+
+[node name="Button46" type="Button" parent="MarginContainer/GrailSideBar/VBoxContainer/ScrollContainer/GrailTabs/GrailFiltersRunes/VBoxContainer/GridContainer" unique_id=1142485877]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+toggle_mode = true
+text = "Zod"

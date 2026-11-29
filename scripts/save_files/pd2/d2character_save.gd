@@ -1,6 +1,7 @@
 class_name D2CharacterSaveFile
 extends BasicSaveFile
 
+const EXTENSION := "d2s"
 const FILE_SIGNATURE := 0xaa55aa55
 const SKILLS_SIGNATURE := 0x6669 # if
 const MERC_SIGNATURE := 0x666a # jf
