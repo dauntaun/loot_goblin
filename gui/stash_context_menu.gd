@@ -3,7 +3,7 @@ extends PopupMenu
 
 signal option_picked(option: ContextOption, parameters: Dictionary)
 
-enum ContextOption {SEND, SELECT_ALL, SORT}
+enum ContextOption {SEND, SELECT_ALL, TOGGLE_TRANSFER, SORT}
 
 var _sort_menu: PopupMenu
 
@@ -11,6 +11,7 @@ var _sort_menu: PopupMenu
 func _ready() -> void:
 	add_item("Send", 33)
 	add_item("Select All", 99)
+	add_item("Show Transfer", 50)
 	set_item_disabled(0, true)
 	id_pressed.connect(_on_id_pressed)
 
@@ -55,6 +56,8 @@ func _on_id_pressed(id: int) -> void:
 		option_picked.emit(ContextOption.SEND)
 	elif id == 99:
 		option_picked.emit(ContextOption.SELECT_ALL)
+	elif id == 50:
+		option_picked.emit(ContextOption.TOGGLE_TRANSFER)
 
 
 func _on_sort_menu_pressed(id: int) -> void:

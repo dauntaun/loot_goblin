@@ -202,6 +202,8 @@ func _on_context_menu_picked(option: StashContextMenu.ContextOption, parameters:
 			_context_menu.disable_option(StashContextMenu.ContextOption.SEND, true)
 		StashContextMenu.ContextOption.SELECT_ALL:
 			_current_itemlist_controller.select_all_items()
+		StashContextMenu.ContextOption.TOGGLE_TRANSFER:
+			_pd2_gui.visible = not _pd2_gui.visible
 		StashContextMenu.ContextOption.SORT:
 			if parameters.has("sort_key"):
 				var sort_ascending := _item_searcher.get_sort_ascending()

@@ -124,6 +124,8 @@ func _on_context_menu_picked(option: StashContextMenu.ContextOption, _parameters
 			_goblin_gui.set_destination_with_current_source()
 			_context_menu.disable_option(StashContextMenu.ContextOption.SEND, _right_clicked_grid._item_rect_mapping.keys().is_empty())
 			item_selected.emit()
+		StashContextMenu.ContextOption.TOGGLE_TRANSFER:
+			visible = not visible
 
 
 func _on_grid_right_clicked(grid: StashPageGUI) -> void:
