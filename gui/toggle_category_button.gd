@@ -17,6 +17,7 @@ func _ready() -> void:
 	_min_size = custom_minimum_size
 	_name = text
 	_toggle_visibility(button_pressed)
+	target_control.visibility_changed.connect(func() -> void: set_pressed_no_signal(target_control.visible))
 
 
 func _toggle_visibility(toggled_on: bool) -> void:

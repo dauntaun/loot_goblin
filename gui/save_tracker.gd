@@ -45,11 +45,11 @@ func _update_command_labels() -> void:
 func _show_changes() -> void:
 	if CommandQueue.is_command_queue_clear():
 		return
-
+	
 	var button_rect := get_global_rect()
 	var viewport_size := get_viewport_rect().size
 	var popup_size := _popup.size
-
+	
 	var popup_pos := Vector2(
 		clamp(
 			button_rect.position.x,
@@ -58,7 +58,7 @@ func _show_changes() -> void:
 		),
 		button_rect.end.y
 	)
-
+	
 	_popup.popup(Rect2(popup_pos, popup_size))
 
 
