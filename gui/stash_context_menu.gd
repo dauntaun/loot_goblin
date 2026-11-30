@@ -35,7 +35,7 @@ func enable_sort_submenu() -> void:
 	_sort_menu.id_pressed.connect(_on_sort_menu_pressed)
 
 
-func toggle_option(option: ContextOption, disabled: bool) -> void:
+func disable_option(option: ContextOption, disabled: bool) -> void:
 	match option:
 		ContextOption.SEND:
 			set_item_disabled(0, disabled)

@@ -77,7 +77,7 @@ func clear_selection() -> void:
 	for item_rect: ItemRect in _selected_item_rects:
 		if is_instance_valid(item_rect):
 			item_rect.deselect()
-	_context_menu.toggle_option(StashContextMenu.ContextOption.SEND, true)
+	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, true)
 	_selected_item_rects.clear()
 
 
@@ -107,7 +107,7 @@ func _update_selection() -> void:
 
 	ItemSelection.set_selection(selected_items)
 	_goblin_gui.set_destination_with_current_source()
-	_context_menu.toggle_option(StashContextMenu.ContextOption.SEND, selected_items.is_empty())
+	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, selected_items.is_empty())
 	item_selected.emit()
 
 
@@ -122,13 +122,13 @@ func _on_context_menu_picked(option: StashContextMenu.ContextOption, _parameters
 			_selected_item_rects = _right_clicked_grid._item_rect_mapping.values()
 			ItemSelection.set_selection(_right_clicked_grid._item_rect_mapping.keys())
 			_goblin_gui.set_destination_with_current_source()
-			_context_menu.toggle_option(StashContextMenu.ContextOption.SEND, _right_clicked_grid._item_rect_mapping.keys().is_empty())
+			_context_menu.disable_option(StashContextMenu.ContextOption.SEND, _right_clicked_grid._item_rect_mapping.keys().is_empty())
 			item_selected.emit()
 
 
 func _on_grid_right_clicked(grid: StashPageGUI) -> void:
 	_right_clicked_grid = grid
-	_context_menu.toggle_option(StashContextMenu.ContextOption.SEND, not ItemSelection.can_transfer_selection())
+	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, not ItemSelection.can_transfer_selection())
 	_context_menu.position = get_global_mouse_position()
 	_context_menu.popup()
 
