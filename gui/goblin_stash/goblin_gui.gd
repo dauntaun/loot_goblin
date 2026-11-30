@@ -81,6 +81,9 @@ func _init_stash() -> void:
 	_item_searcher = ItemSearcher.new()
 	_item_searcher.filter_outdated.connect(_reset_page_and_refresh_filters)
 	_quick_filters.reset_all_filters()
+	_search_bar.text = ""
+	_search_bar.grab_focus()
+	_search_bar.release_focus()
 	_table_controller.accept_sort(ItemSorter.SortKey.NAME, true)
 	_context_menu.sync_sort_options(ItemSorter.SortKey.NAME, true)
 	_reset_page_and_refresh_filters()
