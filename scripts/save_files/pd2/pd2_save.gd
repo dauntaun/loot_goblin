@@ -2,14 +2,15 @@ class_name PD2SaveFile
 extends BasicSaveFile
 
 const EXTENSION := "stash"
-const FILE_SIGNATURE := 0xBB55BB55 # 85,187,85,187
+const FILE_SIGNATURE := 0xBB55BB55 ## 85,187,85,187
 const FILE_VERSION := 3
-const ITEM_LIST_BYTE_OFFSET: int = 860
+const ITEM_LIST_BYTE_OFFSET := 860
 # S13 legacy
 const FILE_VERSION_LEGACY := 2
-const ITEM_LIST_BYTE_OFFSET_LEGACY: int = 302
+const ITEM_LIST_BYTE_OFFSET_LEGACY := 302
 
 var header: D2SaveHeader
+var discovery: CompendiumDiscovery
 var materials_page: MaterialsPage
 var item_list: D2ItemList
 
@@ -29,6 +30,7 @@ func load_file() -> void:
 	item_list = D2ItemList.new(cursor)
 	if not item_list.init_successful:
 		return
+	discovery = CompendiumDiscovery.new(data)
 	materials_page = MaterialsPage.new(data)
 	
 	load_successful = true
