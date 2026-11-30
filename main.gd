@@ -134,7 +134,7 @@ func _backup_save(save: BasicSaveFile) -> void:
 func _on_setting_changed(value: Variant, setting: String) -> void:
 	match setting:
 		"pd2_folder":
-			if not StashRegistry.get_pd2_shared_save_file() and not StashRegistry.has_registered_characters():
+			if not StashRegistry.is_pd2_shared_registered() and not StashRegistry.has_registered_characters():
 				StashLoader.load_and_register_pd2_folder(value)
 				StashRegistry.complete_registration()
 		"hardcore_shared_stash":

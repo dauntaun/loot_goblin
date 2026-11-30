@@ -1,7 +1,6 @@
 class_name StashLoader
 
 
-
 static func load_and_register_save_file(path: String) -> bool:
 	var save_file := BasicSaveFile.load_save_file(path)
 	if not save_file:
