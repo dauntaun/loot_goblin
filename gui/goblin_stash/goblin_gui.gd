@@ -72,6 +72,7 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			_context_menu.position = get_global_mouse_position()
+			_context_menu.disable_option(StashContextMenu.ContextOption.SEND, not ItemSelection.can_transfer_selection())
 			_context_menu.popup()
 
 
