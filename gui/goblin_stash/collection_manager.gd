@@ -43,13 +43,29 @@ func refresh() -> void:
 
 func _add_new_collection() -> void:
 	var row := _tree.create_item()
-	row.set_text(0, "New collection")
+	var new_name := _get_new_collection_name()
+	row.set_text(0, new_name)
 	row.set_text(1, "0")
 	row.select(0)
-	var add_collection_record := CommandQueue.AddCollectionCommand.new("New collection")
+	var add_collection_record := CommandQueue.AddCollectionCommand.new(new_name)
 	CommandQueue.record_command(add_collection_record)
 	row.set_metadata(0, add_collection_record.collection_id)
 	_on_item_selected()
+
+
+func _get_new_collection_name() -> String:
+	var existing_names: Array[String]
+	for collection_id: int in StashRegistry.get_goblin_collection_ids():
+		existing_names.append(StashRegistry.get_collection_name(collection_id))
+	
+	var base_name := "New collection"
+	if not existing_names.has(base_name):
+		return base_name
+	
+	var suffix := 2
+	while existing_names.has("%s %d" % [base_name, suffix]):
+		suffix += 1
+	return "%s %d" % [base_name, suffix]
 
 
 func _rename_selected_collection() -> void:
