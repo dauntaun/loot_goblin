@@ -26,6 +26,8 @@ static func load_save_file(path: String) -> BasicSaveFile:
 			file = D2CharacterSaveFile.new(path)
 		PD2SaveFile.EXTENSION:
 			file = PD2SaveFile.new(path)
+		CompendiumSaveFile.EXTENSION:
+			file = CompendiumSaveFile.new(path)
 		_:
 			push_error("Unsupported file: ", path.get_file())
 			OS.alert("Could not load: " + path.get_file(), "Error")

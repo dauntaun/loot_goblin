@@ -22,6 +22,11 @@ static func load_and_register_pd2_folder(dir: String) -> void:
 		if not FileAccess.file_exists(shared_stash_path):
 			return
 		load_and_register_save_file(shared_stash_path)
+	# Load PD2 compendium
+	var compendium_path := dir.path_join(GlobalSettings.get_compendium_filename())
+	if not FileAccess.file_exists(compendium_path):
+		return
+	load_and_register_save_file(compendium_path)
 	# Load characters
 	if GlobalSettings.load_characters:
 		var character_files = files.filter(func(x: String): return x.ends_with(D2CharacterSaveFile.EXTENSION)) as Array[String]

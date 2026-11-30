@@ -11,7 +11,9 @@ const PD2_SECTION := "PD2 Settings"
 const GLOBAL_SECTION := "Global Settings"
 
 const SOFTCORE_SHARED_STASH_FILENAME := "pd2_shared.stash"
+const SOFTCORE_COMPENDIUM_FILENAME := "pd2_shared.compendium"
 const HARDCORE_SHARED_STASH_FILENAME := "pd2_hc_shared.stash"
+const HARDCORE_COMPENDIUM_FILENAME := "pd2_hc_shared.compendium"
 const GOBLIN_STASH_DIR := "user://"
 const GOBLIN_STASH_DIR_DEBUG := "res://local_data"
 const PD2_FOLDER_DIR_DEBUG := "res://local_data/test_stash/pd2"
@@ -97,8 +99,21 @@ func get_shared_stash_path() -> String:
 	return dir
 
 
+func get_compendium_path() -> String:
+	var dir := PD2_FOLDER_DIR_DEBUG if GlobalSettings.debug_mode else pd2_folder
+	if hardcore_shared_stash:
+		dir = dir.path_join(HARDCORE_COMPENDIUM_FILENAME)
+	else:
+		dir = dir.path_join(SOFTCORE_COMPENDIUM_FILENAME)
+	return dir
+
+
 func get_shared_stash_filename() -> String:
 	return HARDCORE_SHARED_STASH_FILENAME if hardcore_shared_stash else SOFTCORE_SHARED_STASH_FILENAME
+
+
+func get_compendium_filename() -> String:
+	return HARDCORE_COMPENDIUM_FILENAME if hardcore_shared_stash else SOFTCORE_COMPENDIUM_FILENAME
 
 
 func get_pd2_folder() -> String:
