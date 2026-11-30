@@ -37,21 +37,11 @@ auto_tooltip = false
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=421093419]
 layout_mode = 2
 
-[node name="RenameButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1279623551]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Rename"
-
-[node name="RemoveButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=222333103]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Remove"
-
 [node name="MoveUpButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=848355729]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
-size_flags_horizontal = 10
+size_flags_horizontal = 0
 tooltip_text = "Move up"
 text = "⬆"
 
@@ -63,8 +53,20 @@ size_flags_horizontal = 2
 tooltip_text = "Move down"
 text = "⬇"
 
+[node name="RemoveButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=222333103]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Remove"
+
+[node name="RenameButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1279623551]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Rename"
+
 [node name="AddButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1865441936]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 10
-text = "Add new collection"
+size_flags_horizontal = 8
+text = "Add collection"
