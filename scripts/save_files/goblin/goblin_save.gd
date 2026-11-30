@@ -25,7 +25,7 @@ func load_file() -> void:
 		return
 	var collections_count := data.decode_u16(COLLECTIONS_COUNT_BYTE_OFFSET)
 	if collections_count < 1:
-		push_error("No Goblin collections found in save file")
+		push_error("No collections found")
 		return
 	
 	# Collections parsing
@@ -85,37 +85,25 @@ func append_collection(collection: GoblinCollection) -> void:
 
 
 func delete_collection(collection_id: int) -> void:
-	var collection: GoblinCollection
-	for coll: GoblinCollection in collections:
-		if coll.collection_id == collection_id:
-			collection = coll
-			break
+	var collection := _get_collection_by_id(collection_id)
 	if not collection:
 		push_error("Trying to delete non-existing collection")
+		return
+	if collection == collections[0]:
+		push_error("Trying to delete main collection")
 		return
 	
 	var start_byte := collection._start_byte
 	var length := collection.item_list.get_end_byte() - start_byte
 	BitFieldIO.remove_section(data, start_byte, length)
-	collections.erase(collection)
 	collection.item_list.bytes_shifted.disconnect(_update_collection_offsets)
+	collections.erase(collection)
 	
 	_update_collection_offsets(-length, start_byte)
 
 
-func has_collection(collection_id: int) -> bool:
-	for collection: GoblinCollection in collections:
-		if collection_id == collection.collection_id:
-			return true
-	return false
-
-
 func reorder_collection(collection_id: int, new_index: int) -> void:
-	var collection: GoblinCollection
-	for coll: GoblinCollection in collections:
-		if coll.collection_id == collection_id:
-			collection = coll
-			break
+	var collection := _get_collection_by_id(collection_id)
 	if not collection:
 		push_error("Trying to reorder non-existing collection")
 		return
@@ -168,6 +156,13 @@ func _update_collection_offsets(delta: int, from_offset: int) -> void:
 			collection._start_byte += delta
 			collection.item_list._start_byte += delta
 			collection.item_list._end_byte += delta
+
+
+func _get_collection_by_id(collection_id: int) -> GoblinCollection:
+	for collection: GoblinCollection in collections:
+		if collection_id == collection.collection_id:
+			return collection
+	return null
 
 
 class GoblinCollection: # 74 bytes
