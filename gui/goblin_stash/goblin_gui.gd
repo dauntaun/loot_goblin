@@ -112,7 +112,8 @@ func _on_source_changed() -> void:
 	ItemSelection.clear_selection()
 	var is_virtual := _source_selector.is_source_virtual()
 	ItemSelection.set_virtual(is_virtual)
-	ItemSelection.set_destination_collection(_source_selector._selected_collection_id)
+	if _auto_destination.button_pressed:
+		ItemSelection.set_destination_collection(_source_selector._selected_collection_id)
 
 
 func _on_quick_filters_changed(quick_filter: String, values: Array[int]) -> void:
