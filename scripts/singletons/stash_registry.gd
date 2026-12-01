@@ -4,7 +4,7 @@ extends Node
 signal registration_completed
 signal collections_changed
 
-enum StashType {UNKNOWN, GOBLIN, PD2_SHARED, PD2_MATERIALS, PD2_PERSONAL}
+enum StashType {UNKNOWN, GOBLIN, PD2_SHARED, PD2_MATERIALS, PD2_PERSONAL, PD2_COMPENDIUM}
 
 var _stash_register: Dictionary[int, Dictionary]
 
@@ -19,6 +19,9 @@ var _goblin_main_collection_id := -1
 var _goblin_save: GoblinSaveFile
 var _collection_register: Dictionary[int, GoblinSaveFile.GoblinCollection] ## collection_id -> collection
 var _collection_ids: Array[int]
+# Compendium register
+var _compendium_stash_id := -1
+var _compendium_save: CompendiumSaveFile
 
 
 func complete_registration() -> void:
@@ -32,6 +35,8 @@ func unregister_all_stashes() -> void:
 	_goblin_main_collection_id = -1
 	_goblin_main_stash_id = -1
 	_goblin_save = null
+	_compendium_stash_id = -1
+	_compendium_save = null
 	_stash_register.clear()
 	_character_register.clear()
 	_collection_register.clear()
@@ -45,7 +50,9 @@ func register_save_file(save_file: BasicSaveFile) -> void:
 	elif save_file is PD2SaveFile:
 		register_pd2_shared_save(save_file)
 	elif save_file is D2CharacterSaveFile:
-		register_character_save_file(save_file)
+		register_character_save(save_file)
+	elif save_file is CompendiumSaveFile:
+		register_compendium_save(save_file)
 
 
 func register_goblin_save(save_file: GoblinSaveFile) -> void:
@@ -99,19 +106,7 @@ func unregister_pd2_shared_save() -> void:
 	_pd2_shared_save = null
 
 
-func register_character_save_file(save_file: D2CharacterSaveFile) -> void:
-	_register_character_save_file(save_file)
-
-
-func unregister_character_save_files() -> void:
-	for stash_id: int in get_all_character_stash_ids():
-		_stash_register.erase(stash_id)
-		ItemRegistry.unregister_items_from_stash(stash_id)
-	_character_register.clear()
-	_character_stash_ids.clear()
-
-
-func _register_character_save_file(save_file: D2CharacterSaveFile)  -> void:
+func register_character_save(save_file: D2CharacterSaveFile) -> void:
 	_character_register[save_file.character_id] = {
 		"name": save_file.character_name,
 		"char_stash": save_file.item_list.stash_id,
@@ -139,6 +134,34 @@ func _register_character_save_file(save_file: D2CharacterSaveFile)  -> void:
 			save_file.character_id
 		)
 		_character_stash_ids.append(save_file.merc_item_list.stash_id)
+
+
+func unregister_character_save_files() -> void:
+	for stash_id: int in get_all_character_stash_ids():
+		_stash_register.erase(stash_id)
+		ItemRegistry.unregister_items_from_stash(stash_id)
+	_character_register.clear()
+	_character_stash_ids.clear()
+
+
+func register_compendium_save(save_file: CompendiumSaveFile) -> void:
+	_compendium_save = save_file
+	_compendium_stash_id = save_file.item_list.stash_id
+	_register_stash(
+		_compendium_stash_id,
+		StashType.PD2_COMPENDIUM,
+		save_file.item_list,
+		save_file.item_list.get_itemlist(),
+		save_file,
+		"Compendium"
+	)
+
+
+func unregister_compendium_save() -> void:
+	_stash_register.erase(_compendium_stash_id)
+	ItemRegistry.unregister_items_from_stash(_compendium_stash_id)
+	_compendium_stash_id = -1
+	_compendium_save = null
 
 
 func _register_stash(
@@ -248,6 +271,15 @@ func has_registered_characters() -> bool:
 
 func get_pd2_shared_save_file() -> PD2SaveFile:
 	return _pd2_shared_save
+
+# ===== Compendium getters =====
+
+func get_compendium_stash_id() -> int:
+	return _compendium_stash_id
+
+
+func get_compendium_save_file() -> CompendiumSaveFile:
+	return _compendium_save
 
 # ===== Goblin getters =====
 

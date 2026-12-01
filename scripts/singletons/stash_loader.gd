@@ -37,4 +37,4 @@ static func load_and_register_pd2_folder(dir: String) -> void:
 				continue
 			if pd2_char.is_hardcore != GlobalSettings.hardcore_shared_stash:
 				continue
-			StashRegistry.register_character_save_file(pd2_char)
+			StashRegistry.register_character_save(pd2_char)
