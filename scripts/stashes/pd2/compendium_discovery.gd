@@ -7,9 +7,9 @@ const UNIQUE_BITFIELD_END_OFFSET := 537
 const SET_BITFIELD_START_OFFSET := 732
 const SET_BITFIELD_END_OFFSET := 748
 
+var discovered_unique_ids: Array[int]
+var discovered_set_ids: Array[int]
 var _data: PackedByteArray
-var _discovered_unique_ids: Array[int]
-var _discovered_set_ids: Array[int]
 
 
 func _init(data: PackedByteArray) -> void:
@@ -19,10 +19,10 @@ func _init(data: PackedByteArray) -> void:
 		push_error("Unknown compendium discovery header")
 		return
 	
-	_discovered_unique_ids = _get_discovered_ids(UNIQUE_BITFIELD_START_OFFSET, UNIQUE_BITFIELD_END_OFFSET)
-	_discovered_set_ids = _get_discovered_ids(SET_BITFIELD_START_OFFSET, SET_BITFIELD_END_OFFSET)
-	#var _discovered_unique_names := _discovered_unique_ids.map(func(id: int) -> String: return TxtDB.get_item_unique_name(id))
-	#var _discovered_set_names := _discovered_set_ids.map(func(id: int) -> String: return TxtDB.get_item_set_name(id))
+	discovered_unique_ids = _get_discovered_ids(UNIQUE_BITFIELD_START_OFFSET, UNIQUE_BITFIELD_END_OFFSET)
+	discovered_set_ids = _get_discovered_ids(SET_BITFIELD_START_OFFSET, SET_BITFIELD_END_OFFSET)
+	#var _discovered_unique_names := discovered_unique_ids.map(func(id: int) -> String: return TxtDB.get_item_unique_name(id))
+	#var _discovered_set_names := discovered_set_ids.map(func(id: int) -> String: return TxtDB.get_item_set_name(id))
 
 
 func _get_discovered_ids(start_offset: int, end_offset: int) -> Array[int]:
