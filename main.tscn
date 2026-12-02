@@ -45,6 +45,7 @@
 [ext_resource type="PackedScene" uid="uid://fbg4utw6nya3" path="res://gui/pd2_stash/stash_page/uber_page.tscn" id="25_h8e4i"]
 [ext_resource type="Texture2D" uid="uid://cgekq2wi5bnpn" path="res://assets/icons/save_icon.svg" id="27_seu75"]
 [ext_resource type="Texture2D" uid="uid://cwfuqofq0qy66" path="res://assets/icons/cancel_icon.svg" id="29_htxhm"]
+[ext_resource type="PackedScene" uid="uid://y4y8qyd5oc7f" path="res://gui/goblin_stash/page_controls.tscn" id="45_wnkbs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4k2k6"]
 content_margin_left = 4.0
@@ -2605,45 +2606,9 @@ item_count = 1
 popup/item_0/text = "All"
 popup/item_0/id = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Stash/BottomTableInfo/MarginContainer/HBoxContainer/BottomHBox" unique_id=1978455915]
-layout_mode = 2
-size_flags_horizontal = 10
-
-[node name="PageLabel" type="Label" parent="MarginContainer/Stash/BottomTableInfo/MarginContainer/HBoxContainer/BottomHBox/HBoxContainer" unique_id=1165581972]
+[node name="GoblinPageControls" parent="MarginContainer/Stash/BottomTableInfo/MarginContainer/HBoxContainer/BottomHBox" unique_id=2068818519 instance=ExtResource("45_wnkbs")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Page 1 of 1"
-
-[node name="PagePrev" type="Button" parent="MarginContainer/Stash/BottomTableInfo/MarginContainer/HBoxContainer/BottomHBox/HBoxContainer" unique_id=852968121]
-unique_name_in_owner = true
-layout_mode = 2
-tooltip_text = "Previous page"
-theme_override_styles/normal = SubResource("StyleBoxFlat_xuqvo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_kq58d")
-theme_override_styles/hover = SubResource("StyleBoxFlat_seu75")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_htxhm")
-disabled = true
-text = " < "
-
-[node name="PageNext" type="Button" parent="MarginContainer/Stash/BottomTableInfo/MarginContainer/HBoxContainer/BottomHBox/HBoxContainer" unique_id=635152982]
-unique_name_in_owner = true
-layout_mode = 2
-tooltip_text = "Next page"
-theme_override_styles/normal = SubResource("StyleBoxFlat_qsp4k")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_jq2sk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ok6jj")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_b1qrp")
-disabled = true
-text = " > "
-
-[node name="ItemCount" type="Label" parent="MarginContainer/Stash/BottomTableInfo/MarginContainer/HBoxContainer/BottomHBox" unique_id=1437446822]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 1
-text = "Items: 0"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=136509385]
 visible = false

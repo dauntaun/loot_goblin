@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://y4y8qyd5oc7f"]
+
+[ext_resource type="Script" uid="uid://bsc0gruwt4hes" path="res://gui/goblin_stash/page_controls.gd" id="1_x0inr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuqvo"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kq58d"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_seu75"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htxhm"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsp4k"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2sk"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ok6jj"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1qrp"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+
+[node name="PageControls" type="HBoxContainer" unique_id=2068818519]
+size_flags_horizontal = 10
+script = ExtResource("1_x0inr")
+
+[node name="PageLabel" type="Label" parent="." unique_id=718584823]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Page 1 of 1"
+
+[node name="PagePrev" type="Button" parent="." unique_id=364500273]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Previous page"
+theme_override_styles/normal = SubResource("StyleBoxFlat_xuqvo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kq58d")
+theme_override_styles/hover = SubResource("StyleBoxFlat_seu75")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_htxhm")
+disabled = true
+text = " < "
+
+[node name="PageNext" type="Button" parent="." unique_id=1056322962]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Next page"
+theme_override_styles/normal = SubResource("StyleBoxFlat_qsp4k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jq2sk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ok6jj")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_b1qrp")
+disabled = true
+text = " > "
+
+[node name="ItemCount" type="Label" parent="." unique_id=2095786404]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+text = "Items: 0"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -15,19 +15,12 @@ signal item_selected
 # Left panel
 @onready var _quick_filters: QuickFiltersGUI = %QuickFilters
 # Bottom panel
-@onready var _prev_page_button: Button = %PagePrev
-@onready var _next_page_button: Button = %PageNext
-@onready var _page_label: Label = %PageLabel
-@onready var _item_count_label: Label = %ItemCount
-
+@onready var _page_controls: PageControls = %GoblinPageControls
 @onready var _source_selector: SourceSelector = %StashSelector
 @onready var _auto_destination: Button = %AutoDestination
 
 var _context_menu: StashContextMenu
-
 var _item_searcher: ItemSearcher
-var _current_page: int
-var _items_in_page: Array[D2Item]
 
 var _current_itemlist_controller: BasicItemListController
 var _table_controller: BasicItemListController
@@ -51,9 +44,6 @@ func _ready() -> void:
 	_current_itemlist_controller = _table_controller
 	table_view_button.pressed.connect(_switch_itemlist_controller.bind(_table_controller))
 	tile_view_button.pressed.connect(_switch_itemlist_controller.bind(_tiled_controller))
-	# Setup buttons
-	_next_page_button.pressed.connect(_next_page)
-	_prev_page_button.pressed.connect(_prev_page)
 	# Setup searcher
 	_item_searcher = ItemSearcher.new()
 	_search_bar.query_submitted.connect(_submit_new_query)
@@ -66,6 +56,7 @@ func _ready() -> void:
 	ItemSelection.items_transferred.connect(_on_items_transferred)
 	_source_selector.source_changed.connect(_on_source_changed)
 	_pd2_gui.item_selected.connect(clear_selection)
+	_page_controls.page_changed.connect(_refresh_current_page)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -136,44 +127,25 @@ func _submit_new_query(string_query: String) -> void:
 
 
 func _reset_page_and_refresh_filters() -> void:
-	_current_page = 0
+	_page_controls.reset()
 	_item_searcher.filter_and_sort()
 	_refresh_current_page()
 
 
 func _refresh_current_page() -> void:
 	var items := _item_searcher.get_filtered_items()
-	var start := _current_page * _current_itemlist_controller.get_max_items_per_page()
-	var end: int = min(start + _current_itemlist_controller.get_max_items_per_page(), items.size())
-
-	_items_in_page = items.slice(start, end)
-	_current_itemlist_controller.rebuild_display(_items_in_page)
-	_refresh_buttons()
-
-
-func _next_page() -> void:
-	if _current_page < _get_max_page():
-		_current_page += 1
-		_refresh_current_page()
-
-
-func _prev_page() -> void:
-	if _current_page > 0:
-		_current_page -= 1
-		_refresh_current_page()
-
-
-func _get_max_page() -> int:
-	return maxi(0, (_item_searcher.get_filtered_items().size() - 1) / _current_itemlist_controller.get_max_items_per_page())
-
-
-func _clamp_current_page_index() -> void:
-	_current_page = clamp(_current_page, 0, _get_max_page())
+	
+	var max_items := _current_itemlist_controller.get_max_items_per_page()
+	_page_controls.set_items_per_page(max_items)
+	_page_controls.set_item_count(items.size())
+	
+	var page_items := _page_controls.get_page_items(items)
+	_current_itemlist_controller.rebuild_display(page_items)
 
 
 func _on_items_transferred(to_stash_id: int) -> void:
 	var affects_to := _item_searcher.has_stash_id(to_stash_id)
-
+	
 	if affects_to:
 		_on_items_stored()
 	else:
@@ -181,7 +153,6 @@ func _on_items_transferred(to_stash_id: int) -> void:
 
 
 func _on_items_retrieved() -> void:
-	_clamp_current_page_index()
 	_refresh_current_page()
 
 
@@ -215,21 +186,6 @@ func _on_context_menu_picked(option: StashContextMenu.ContextOption, parameters:
 			elif parameters.has("ascending"):
 				var sort_ascending := not _item_searcher.get_sort_ascending()
 				_on_sort_requested(_item_searcher.get_sort_key(), sort_ascending)
-
-
-func _refresh_buttons() -> void:
-	var max_page := _get_max_page()
-	_page_label.text = "Page %d of %d" % [_current_page + 1, max_page + 1]
-	
-	_prev_page_button.disabled = _current_page == 0
-	_next_page_button.disabled = _current_page >= max_page
-	var item_count := _item_searcher.get_filtered_items().size()
-	var start := _current_page * _current_itemlist_controller.get_max_items_per_page()
-	var end: int = min(start + _current_itemlist_controller.get_max_items_per_page(), item_count)
-	if max_page > 0:
-		_item_count_label.text = "%d items" % item_count
-	else:
-		_item_count_label.text = "%d items" % item_count
 
 
 func _on_items_selected(items: Array[D2Item]) -> void:
