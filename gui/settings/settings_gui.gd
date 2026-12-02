@@ -81,9 +81,7 @@ func _ready() -> void:
 	_choose_auto_retrieve.toggled.connect(GlobalSettings.update_setting.bind("auto_retrieve"))
 	_choose_hardcore.item_selected.connect(GlobalSettings.update_setting.bind("hardcore_shared_stash"))
 	_choose_source.item_selected.connect(GlobalSettings.update_setting.bind("default_source"))
-	_choose_collection.item_selected.connect(func(index: int) -> void:
-		var collection_id: int = _choose_collection.get_item_metadata(index)
-		GlobalSettings.update_setting(collection_id, "default_collection"))
+	_choose_collection.item_selected.connect(GlobalSettings.update_setting.bind("default_collection"))
 	_choose_load_characters.toggled.connect(GlobalSettings.update_setting.bind("load_characters"))
 	_choose_load_shared.toggled.connect(GlobalSettings.update_setting.bind("load_pd2_shared"))
 	
@@ -112,7 +110,6 @@ func _sync_default_collection_options() -> void:
 		var collection_id := StashRegistry.get_collection_id_by_index(i)
 		var collection_name := StashRegistry.get_collection_name(collection_id)
 		_choose_collection.add_item(collection_name)
-		_choose_collection.set_item_metadata(i, collection_id)
 		_choose_collection.selected = GlobalSettings.default_collection
 
 
