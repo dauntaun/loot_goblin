@@ -27,5 +27,13 @@ func load_file() -> void:
 	load_successful = true
 
 
-func save_file(_path: String) -> void:
-	pass
+func save_file(path: String) -> void:
+	item_list.write_item_count()
+	_header.update_file_size()
+	_header.write_checksum()
+	
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_buffer(data)
+	file.close()
+	save_timestamp = FileAccess.get_modified_time(path)
+	load_timestamp = FileAccess.get_access_time(path)
