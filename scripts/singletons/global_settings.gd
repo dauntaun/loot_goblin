@@ -43,6 +43,7 @@ const SETTINGS := {
 	"hardcore_shared_stash": {"section": PD2_SECTION, "default": false},
 	"load_characters": {"section": PD2_SECTION, "default": true},
 	"load_pd2_shared": {"section": PD2_SECTION, "default": true},
+	"load_compendium": {"section": PD2_SECTION, "default": true},
 }
 
 var version: String
@@ -64,6 +65,7 @@ var pd2_folder: String
 var hardcore_shared_stash: bool
 var load_characters: bool
 var load_pd2_shared: bool
+var load_compendium: bool
 var pd2_stash_page: int
 var auto_retrieve: bool
 

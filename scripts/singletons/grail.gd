@@ -30,15 +30,16 @@ func update_grail() -> void:
 		_reset_completion(unique_completion)
 		_reset_completion(set_completion)
 	_initialized = true
-	var compendium_data := StashRegistry.get_stash_data(StashRegistry.get_compendium_stash_id())
-	for item: D2Item in compendium_data.get_items():
-		match item.rarity:
-			D2Item.ItemRarity.UNIQUE:
-				grail_uniques[item.unique_id].owned = true
-				grail_uniques[item.unique_id].item = item
-			D2Item.ItemRarity.SET:
-				grail_sets[item.set_id].owned = true
-				grail_sets[item.set_id].item = item
+	if StashRegistry.is_compendium_registered():
+		var compendium_data := StashRegistry.get_stash_data(StashRegistry.get_compendium_stash_id())
+		for item: D2Item in compendium_data.get_items():
+			match item.rarity:
+				D2Item.ItemRarity.UNIQUE:
+					grail_uniques[item.unique_id].owned = true
+					grail_uniques[item.unique_id].item = item
+				D2Item.ItemRarity.SET:
+					grail_sets[item.set_id].owned = true
+					grail_sets[item.set_id].item = item
 	
 	var discovery := StashRegistry.get_pd2_shared_save_file().discovery
 	for unique_id: int in discovery.discovered_unique_ids:

@@ -557,6 +557,25 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_cegan")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_82xsv")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_getpj")
 
+[node name="Compendium" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/PD2" unique_id=1110162211]
+layout_mode = 2
+tooltip_text = "Load compendium on startup"
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/PD2/Compendium" unique_id=330742615]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Load compendium"
+
+[node name="LoadCompendium" type="CheckBox" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/PD2/Compendium" unique_id=894416262]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme = SubResource("Theme_82xsv")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cegan")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_82xsv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_getpj")
+
 [node name="Characters" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/PD2" unique_id=995249807]
 layout_mode = 2
 tooltip_text = "Load character files on startup"

@@ -39,6 +39,7 @@ const FILE_FONT = preload("uid://cen8snwgwauy1")
 @onready var _choose_source: OptionButton = %SourceSelect
 @onready var _choose_load_characters: CheckBox = %LoadCharacters
 @onready var _choose_load_shared: CheckBox = %LoadShared
+@onready var _choose_load_compendium: CheckBox = %LoadCompendium
 # Update settings
 @onready var _choose_update_check: CheckBox = %ChooseUpdateCheck
 
@@ -85,6 +86,7 @@ func _ready() -> void:
 	_choose_collection.item_selected.connect(GlobalSettings.update_setting.bind("default_collection"))
 	_choose_load_characters.toggled.connect(GlobalSettings.update_setting.bind("load_characters"))
 	_choose_load_shared.toggled.connect(GlobalSettings.update_setting.bind("load_pd2_shared"))
+	_choose_load_compendium.toggled.connect(GlobalSettings.update_setting.bind("load_compendium"))
 	
 	_choose_update_check.toggled.connect(GlobalSettings.update_setting.bind("check_for_updates"))
 	# Connect to StashRegistry
@@ -176,5 +178,6 @@ func sync_controls_with_settings() -> void:
 	_choose_load_characters.button_pressed = GlobalSettings.load_characters
 	_choose_load_shared.button_pressed = GlobalSettings.load_pd2_shared
 	_choose_load_goblin.button_pressed = GlobalSettings.load_goblin
+	_choose_load_compendium.button_pressed = GlobalSettings.load_compendium
 	
 	_choose_update_check.button_pressed = GlobalSettings.check_for_updates
