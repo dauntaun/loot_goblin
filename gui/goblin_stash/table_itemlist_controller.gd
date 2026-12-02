@@ -90,48 +90,10 @@ func _gui_input(event: InputEvent) -> void:
 			if not _selected_rows.has(new_row):
 				_highlight_row(new_row, Highlight.HOVER)
 		_hovered_row = new_row
-		
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-			TooltipHandler.hide_tooltip()
-		elif GlobalSettings.show_goblin_tooltips:
-			var item: D2Item = get_item_at_mouse_pos(event.position)
-			if item:
-				TooltipHandler.show_tooltip_at_pos(item, get_tooltip_position())
-			else:
-				TooltipHandler.hide_tooltip()
-	else:
-		TooltipHandler.hide_tooltip()
 
 
 func get_control() -> Control:
 	return _tree
-
-
-func get_item_at_mouse_pos(pos: Vector2) -> D2Item:
-	var row: TreeItem = _tree.get_item_at_position(pos)
-	if not row:
-		return null
-	return row.get_metadata(0)
-
-
-func get_tooltip_position() -> Vector2:
-	var row: TreeItem = _tree.get_item_at_position(_tree.get_local_mouse_position())
-	if not row:
-		return Vector2.ZERO
-
-	var row_rect: Rect2 = _tree.get_item_area_rect(row)
-	var row_top: Vector2 = _tree.global_position + row_rect.position
-	var row_bottom: Vector2 = row_top + Vector2(0, row_rect.size.y)
-
-	var tooltip_height: float = TooltipHandler._tooltip.size.y
-	var screen_bottom: float = _tree.get_viewport_rect().end.y
-
-	# If the tooltip would extend beyond the bottom of the viewport,
-	# place it entirely above the row instead.
-	if row_bottom.y + tooltip_height > screen_bottom:
-		return row_top - Vector2(0, tooltip_height)
-
-	return row_bottom
 
 
 func _on_column_clicked(col_index: int, _mouse_button: int) -> void:
@@ -143,7 +105,6 @@ func _on_column_clicked(col_index: int, _mouse_button: int) -> void:
 
 
 func _on_mouse_exited() -> void:
-	TooltipHandler.hide_tooltip()
 	if _hovered_row:
 		if _selected_rows.has(_hovered_row):
 			return

@@ -31,6 +31,7 @@
 [ext_resource type="StyleBox" uid="uid://cou8mxx8ie4ac" path="res://gui/resources/custom_theme/panel_stylebox.tres" id="18_0cp0l"]
 [ext_resource type="PackedScene" uid="uid://dfqosv12wxnro" path="res://gui/item_tooltip/item_tooltip.tscn" id="19_d2t1y"]
 [ext_resource type="Script" uid="uid://fut63vcier4j" path="res://gui/pd2_stash/stash_page/materials_page_gui.gd" id="19_h8e4i"]
+[ext_resource type="Script" uid="uid://c1i44eebtrmdq" path="res://gui/goblin_stash/tooltip_tree.gd" id="20_f6a44"]
 [ext_resource type="Script" uid="uid://bdj20u42kbbfv" path="res://gui/settings_shower.gd" id="20_getpj"]
 [ext_resource type="Script" uid="uid://dpqi1rpd66eif" path="res://gui/item_debug.gd" id="20_gngh3"]
 [ext_resource type="FontFile" uid="uid://cen8snwgwauy1" path="res://gui/resources/droid-sans-mono.ttf" id="21_0n3wm"]
@@ -1581,6 +1582,7 @@ allow_search = false
 hide_root = true
 select_mode = 1
 auto_tooltip = false
+script = ExtResource("20_f6a44")
 
 [node name="TiledController" type="ScrollContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/GoblinMiddleColumn/Table/TabContainer" unique_id=1799834401]
 visible = false
