@@ -191,10 +191,11 @@ func _ready() -> void:
 		_build_database()
 		return
 	if ResourceLoader.exists(CACHE_PATH):
-		var cache := ResourceLoader.load(CACHE_PATH) as CachedTxtDB
+		var cache: CachedTxtDB = ResourceLoader.load(CACHE_PATH)
 		if cache and cache.version == GlobalSettings.version:
 			_load_from_cache(cache)
 		else:
+			push_error("Invalid txtdb cache, rebuilding")
 			_build_database()
 	else:
 		_build_database()
