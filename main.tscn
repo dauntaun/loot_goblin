@@ -45,6 +45,8 @@
 [ext_resource type="PackedScene" uid="uid://fbg4utw6nya3" path="res://gui/pd2_stash/stash_page/uber_page.tscn" id="25_h8e4i"]
 [ext_resource type="Texture2D" uid="uid://cgekq2wi5bnpn" path="res://assets/icons/save_icon.svg" id="27_seu75"]
 [ext_resource type="Texture2D" uid="uid://cwfuqofq0qy66" path="res://assets/icons/cancel_icon.svg" id="29_htxhm"]
+[ext_resource type="PackedScene" uid="uid://c8mt6dmm75m0e" path="res://gui/pd2_stash/stash_page/unique_page.tscn" id="32_0n3wm"]
+[ext_resource type="PackedScene" uid="uid://bwwjyfx4od7yn" path="res://gui/pd2_stash/stash_page/set_page.tscn" id="33_qnost"]
 [ext_resource type="PackedScene" uid="uid://y4y8qyd5oc7f" path="res://gui/goblin_stash/page_controls.tscn" id="45_wnkbs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4k2k6"]
@@ -181,11 +183,11 @@ bg_color = Color(0.1, 0.1, 0.1, 0.3)
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_c4sjg"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_gngh3"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_f6a44"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_0n3wm"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_0cbny"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_qnost"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_hrvbo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vivmo"]
 content_margin_left = 4.0
@@ -198,46 +200,6 @@ corner_detail = 5
 [sub_resource type="ButtonGroup" id="ButtonGroup_yfquv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_htxhm"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuqvo"]
-content_margin_left = 4.0
-content_margin_right = 4.0
-bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kq58d"]
-content_margin_left = 4.0
-content_margin_right = 4.0
-bg_color = Color(0, 0, 0, 0.6)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_seu75"]
-content_margin_left = 4.0
-content_margin_right = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 0.6)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htxhm"]
-content_margin_left = 4.0
-content_margin_right = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsp4k"]
-content_margin_left = 4.0
-content_margin_right = 4.0
-bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2sk"]
-content_margin_left = 4.0
-content_margin_right = 4.0
-bg_color = Color(0, 0, 0, 0.6)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ok6jj"]
-content_margin_left = 4.0
-content_margin_right = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 0.6)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1qrp"]
-content_margin_left = 4.0
-content_margin_right = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_getpj"]
 content_margin_left = 0.0
@@ -2052,6 +2014,18 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 5
 
+[node name="UniquePage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=897256637 instance=ExtResource("32_0n3wm")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+metadata/_tab_index = 6
+
+[node name="SetPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=1962430201 instance=ExtResource("33_qnost")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+metadata/_tab_index = 7
+
 [node name="Cube" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI" unique_id=27299840]
 unique_name_in_owner = true
 visible = false
@@ -2213,7 +2187,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Not implemented"
 theme_type_variation = &"ToggleGroupButton"
-disabled = true
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
@@ -2224,7 +2197,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Not implemented"
 theme_type_variation = &"ToggleGroupButton"
-disabled = true
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
@@ -2262,15 +2234,15 @@ script = ExtResource("7_yaehf")
 
 [node name="Button4" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1186643183 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_gngh3")
+button_group = SubResource("ButtonGroup_f6a44")
 
 [node name="Button5" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=564218416 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_0n3wm")
+button_group = SubResource("ButtonGroup_0cbny")
 
 [node name="Button6" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1420966950 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_qnost")
+button_group = SubResource("ButtonGroup_hrvbo")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer" unique_id=880676999]
 visible = false

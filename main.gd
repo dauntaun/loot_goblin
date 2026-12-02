@@ -76,6 +76,7 @@ func _reload_loaded_save_files() -> void:
 	var goblin_save := StashRegistry.get_goblin_save_file()
 	var pd2_save := StashRegistry.get_pd2_shared_save_file()
 	var character_saves := StashRegistry.get_character_files()
+	var compendium_save := StashRegistry.get_compendium_save_file()
 	CommandQueue.undo_queue()
 	ItemSelection.clear_all()
 	StashRegistry.unregister_all_stashes()
@@ -83,6 +84,8 @@ func _reload_loaded_save_files() -> void:
 		StashLoader.load_and_register_save_file(goblin_save.load_path)
 	if pd2_save:
 		StashLoader.load_and_register_save_file(pd2_save.load_path)
+	if compendium_save:
+		StashLoader.load_and_register_save_file(compendium_save.load_path)
 	for character: D2CharacterSaveFile in character_saves:
 		StashLoader.load_and_register_save_file(character.load_path)
 	StashRegistry.complete_registration()

@@ -11,6 +11,8 @@ var _right_clicked_grid: StashPageGUI
 
 @onready var _pd2_stash: PD2StashGUI = %PD2Stash
 @onready var _materials_page: MaterialsPageGUI = %MaterialsPageGUI
+@onready var _unique_page: CompendiumPageGUI = %UniquePage
+@onready var _set_page: CompendiumPageGUI = %SetPage
 @onready var _pd2_character: PD2CharacterGUI = %PD2Character
 @onready var _pd2_character_select: CharacterSelectGUI = %CharacterSelect
 @onready var _stash_tab_container: TabContainer = %StashTabContainer
@@ -136,7 +138,7 @@ func _on_grid_right_clicked(grid: StashPageGUI) -> void:
 
 
 func _toggle_cube_inventory(tab: int) -> void:
-	if tab > 0 and tab < 7:
+	if tab > 0 and tab < 6:
 		_cube.show()
 	else:
 		_cube.hide()
@@ -156,11 +158,14 @@ func _init_shared_pages() -> void:
 		materials_page = StashRegistry.get_pd2_shared_save_file().materials_page
 	_pd2_stash.init_shared_pages(pd2_pages)
 	_materials_page.init_materials(materials_page)
+	# Compendium
+	Grail.update_grail()
+	_unique_page.init_compendium_page()
+	_set_page.init_compendium_page()
 
 
 func _init_characters() -> void:
 	_pd2_character_select.init_character_buttons()
-	
 	var char_view: CharacterStashView
 	var merc_view: CharacterStashView
 	var character_id := -1
