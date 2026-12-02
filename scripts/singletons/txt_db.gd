@@ -235,6 +235,8 @@ func _load_from_cache(cache: CachedTxtDB) -> void:
 	# Grail
 	Grail.grail_uniques = cache.grail_uniques
 	Grail.grail_sets = cache.grail_sets
+	Grail.unique_completion = cache.unique_completion
+	Grail.set_completion = cache.set_completion
 
 
 func _save_database_cache() -> void:
@@ -273,6 +275,8 @@ func _save_database_cache() -> void:
 	# Grail
 	cache.grail_uniques = Grail.grail_uniques
 	cache.grail_sets = Grail.grail_sets
+	cache.unique_completion = Grail.unique_completion
+	cache.set_completion = Grail.set_completion
 	# Version
 	cache.version = GlobalSettings.version
 	# Save
@@ -458,20 +462,22 @@ func _build_database() -> void:
 	for set_id: int in set_items:
 		var row: Dictionary = set_items[set_id]
 		var set_entry := GrailEntry.new()
+		set_entry.req_level = int(row["lvl req"])
 		set_entry.item_rarity = D2Item.ItemRarity.SET
+		# Setup code
 		var code_string: String = row["item"]
-		# Setup tier and subcategory
-		var tier := get_item_tier(code_string)
-		set_entry.item_tier = D2Item.ItemTier.keys()[tier].capitalize()
-		# Setup subcategory
+		set_entry.item_code = code_string
+		# Setup tier
+		set_entry.item_tier = get_item_tier(code_string)
+		# Setup category
 		set_entry.subcategory = localize(row["set"])
-		var main_category: String
+		var main_category: int
 		if set_entry.subcategory in Grail.common_sets:
-			main_category = "Common"
+			main_category = Grail.SetCategory.COMMON
 		elif set_entry.subcategory in Grail.uncommon_sets:
-			main_category = "Uncommon"
+			main_category = Grail.SetCategory.UNCOMMON
 		else:
-			main_category = "Class-Focused"
+			main_category = Grail.SetCategory.CLASS
 		set_entry.main_category = main_category
 		# Setup TC
 		set_entry.item_tc = get_item_tc(code_string)
@@ -490,7 +496,7 @@ func _build_database() -> void:
 				has_indestruct = true
 		var type := get_item_type(code_string)
 		set_entry.item_type = type
-		eth_possible = has_eth or (not has_indestruct) and not type in ["Bow", "Amazon Bow", "Crossbow", "Jewelry"]
+		eth_possible = has_eth or (not has_indestruct) and not type in ["Bow", "Amazon Bow", "Crossbow", "Jewelry", "Charm"]
 		set_entry.eth_possible = eth_possible
 		set_entry.txt_id = set_id
 		set_entry.item_name = localize(row["index"])
@@ -503,65 +509,52 @@ func _build_database() -> void:
 		var row: Dictionary = unique_items[unique_id]
 		if int(row["enabled"]) != 1 or int(row["lvl"]) == 0:
 			continue
-		var unique_entry := GrailEntry.new()
-		unique_entry.item_rarity = D2Item.ItemRarity.UNIQUE
+		# Skip variants
+		if unique_id == 435 or unique_id == 434 or unique_id == 473: # Cyclopean, Akarat, Arm of King Leoric
+			continue
 		var code_string: String = row["code"]
-		# Setup main category
-		var main_category: String
-		var rarity = row["rarity"]
-		if code_string in DCLONE_CODES and rarity == "0":
-			main_category = "Uber"
-		elif code_string in RATHMA_CODES:
-			main_category = "Uber"
-		elif item_is_weapon(row["code"]):
-			main_category = "Weapon"
-		elif item_is_armor(row["code"]):
-			main_category = "Armor"
-		else:
-			main_category = "Misc"
-		unique_entry.main_category = main_category
-		# Setup subcategory
 		var type := get_item_type(code_string)
-		var base := get_item_base_name(code_string)
+		# Skip jewels and maps
+		if type == "Jewel" or type.contains("Map"):
+			continue
+		var unique_entry := GrailEntry.new()
+		unique_entry.req_level = int(row["lvl req"])
 		unique_entry.item_type = type
-		var subcategory := type
-		if code_string in DCLONE_CODES and rarity == "0":
-			subcategory = "DClone"
-		elif code_string in RATHMA_CODES:
-			subcategory = "Rathma"
-		elif base == "Ring":
-			subcategory = "Ring"
-		elif base == "Amulet":
-			subcategory = "Amulet"
-		elif type in ["Mace", "Club", "Hammer"]:
-			if item_is_twohanded(code_string):
-				subcategory = "Mace 2H"
-			else:
-				subcategory = "Mace 1H"
-		elif type == "Sword":
-			if item_is_twohanded(code_string):
-				subcategory = "Sword 2H"
-			else:
-				subcategory = "Sword 1H"
-		elif type == "Axe":
-			if item_is_twohanded(code_string):
-				subcategory = "Axe 2H"
-			else:
-				subcategory = "Axe 1H"
-		elif type in ["Throwing Axe", "Throwing Knife", "Javelin"]:
-			subcategory = "Throwing"
-		elif type in ["Amazon Bow", "Amazon Spear", "Amazon Javelin"]:
-			subcategory = "Amazon"
-		elif type == "Map T5":
-			subcategory = "Map"
-		unique_entry.subcategory = subcategory
+		unique_entry.item_rarity = D2Item.ItemRarity.UNIQUE
+		# Setup code
+		unique_entry.item_code = code_string
+		if (code_string in DCLONE_CODES or code_string in RATHMA_CODES) and row["rarity"] == "0":
+			unique_entry.is_excluded = true
 		# Setup tier
-		var tier := get_item_tier(code_string)
-		unique_entry.item_tier = D2Item.ItemTier.keys()[tier].capitalize()
+		unique_entry.item_tier = get_item_tier(code_string)
 		# Setup TC
 		unique_entry.item_tc = get_item_tc(code_string)
 		# Setup base name
+		var base := get_item_base_name(code_string)
 		unique_entry.item_base_name = get_item_base_name(code_string)
+		# Setup category
+		var main_category: int
+		if type == "Arrows" or type == "Bolts":
+			main_category = Grail.UniqueCategory.QUIVER
+		elif type in ["Helm", "Druid Helm", "Barbarian Helm", "Circlet"]:
+			main_category = Grail.UniqueCategory.HELM
+		elif type in ["Shield", "Necromancer Shield", "Paladin Shield"]:
+			main_category = Grail.UniqueCategory.SHIELD
+		elif type in ["Throwing Axe", "Throwing Knife", "Javelin", "Amazon Javelin"]:
+			main_category = Grail.UniqueCategory.THROWING
+		elif type in ["Mace", "Hammer", "Club", "Scepter"]:
+			main_category = Grail.UniqueCategory.MACE
+		elif type == "Spear" or type == "Amazon Spear":
+			main_category = Grail.UniqueCategory.SPEAR
+		elif type == "Bow" or type == "Amazon Bow":
+			main_category = Grail.UniqueCategory.BOW
+		elif base == "Ring":
+			main_category = Grail.UniqueCategory.RING
+		elif base == "Amulet":
+			main_category = Grail.UniqueCategory.AMULET
+		else:
+			main_category = Grail.UniqueCategory.keys().find(type.to_upper())
+		unique_entry.main_category = main_category
 		# Setup eth
 		var eth_possible: bool
 		var has_eth: bool
@@ -573,53 +566,23 @@ func _build_database() -> void:
 				break
 			elif prop_string == "indestruct":
 				has_indestruct = true
-		eth_possible = has_eth or (not has_indestruct) and main_category != "Misc" and not type in ["Bow", "Amazon Bow", "Crossbow", "Jewelry"]
+		eth_possible = has_eth or (not has_indestruct) and not type in ["Bow", "Amazon Bow", "Crossbow", "Jewelry", "Charm"]
 		unique_entry.eth_possible = eth_possible
 		unique_entry.txt_id = unique_id
 		unique_entry.item_name = localize(row["index"])
-		match unique_id: # Setup variants
-			408: # Cyclopean
-				unique_entry.item_name += " (On-Strike)"
-			435:
-				unique_entry.item_name += " (On-Cast)"
-			426: # Akarat
-				unique_entry.item_name += " (On-Cast)"
-			434:
-				unique_entry.item_name += " (On-Strike)"
-			141: # Arm of King Leoric
-				unique_entry.item_name += " (Warrior)"
-			473:
-				unique_entry.item_name += " (Archer)"
-			392: # Facets
-				unique_entry.item_name += " (Light Die)"
-			393:
-				unique_entry.item_name += " (Cold Die)"
-			394:
-				unique_entry.item_name += " (Fire Die)"
-			395:
-				unique_entry.item_name += " (Poison Die)"
-			396:
-				unique_entry.item_name += " (Light Level-Up)"
-			397:
-				unique_entry.item_name += " (Cold Level-Up)"
-			398:
-				unique_entry.item_name += " (Fire Level-Up)"
-			399:
-				unique_entry.item_name += " (Poison Level-Up)"
 		unique_entry.item_qlvl = int(row["lvl"])
 		unique_entries.append(unique_entry)
 	
 	# Sort entries
-	var tier_order := ["Normal", "Exceptional", "Elite"]
-	var sort_grail_entries := func(a: GrailEntry, b: GrailEntry, main_category_order: Array, subcategory_order: Array) -> bool:
-		if a.main_category != b.main_category:
-			return main_category_order.find(a.main_category) < main_category_order.find(b.main_category)
-		if a.subcategory != b.subcategory:
-			return subcategory_order.find(a.subcategory) < subcategory_order.find(b.subcategory)
-		#if a.item_type != b.item_type:
-			#return a.item_type.naturalnocasecmp_to(b.item_type) < 0
+	var sort_grail_entries := func(a: GrailEntry, b: GrailEntry, sort_by_main := false, sort_by_id := false) -> bool:
+		if sort_by_main and a.main_category != b.main_category:
+			return a.main_category < b.main_category
+		if sort_by_id and a.txt_id != b.txt_id:
+			return a.txt_id < b.txt_id
+		if a.req_level != b.req_level:
+			return a.req_level < b.req_level
 		if a.item_tier != b.item_tier:
-			return tier_order.find(a.item_tier) < tier_order.find(b.item_tier)
+			return a.item_tier < b.item_tier
 		if a.item_tc != b.item_tc:
 			return a.item_tc.naturalnocasecmp_to(b.item_tc) < 0
 		return a.item_qlvl < b.item_qlvl
@@ -629,16 +592,30 @@ func _build_database() -> void:
 		else:
 			return a.rw_name.naturalnocasecmp_to(b.rw_name) < 0
 	# Sort grail entries
-	unique_entries.sort_custom(sort_grail_entries.bind(Grail.unique_main_categories, Grail.unique_subcategories))
+	unique_entries.sort_custom(sort_grail_entries)
 	var grail_uniques: Dictionary[int, GrailEntry]
+	var unique_completion: Dictionary[int, Dictionary]
+	for category: int in Grail.UniqueCategory.values():
+		unique_completion[category] = {"discovered": 0, "owned": 0, "total": 0}
 	for unique_entry: GrailEntry in unique_entries:
 		grail_uniques[unique_entry.txt_id] = unique_entry
+		if not unique_entry.is_excluded:
+			unique_completion[0].total += 1
+			unique_completion[unique_entry.main_category].total += 1
+	Grail.unique_completion = unique_completion
 	Grail.grail_uniques = grail_uniques
 	
-	set_entries.sort_custom(sort_grail_entries.bind(Grail.set_main_categories, Grail.set_subcategories))
+	set_entries.sort_custom(sort_grail_entries.bind(true, true))
+	var set_completion: Dictionary[int, Dictionary]
+	for category: int in Grail.SetCategory.values():
+		set_completion[category] = {"discovered": 0, "owned": 0, "total": 0}
 	var grail_sets: Dictionary[int, GrailEntry]
 	for set_entry: GrailEntry in set_entries:
 		grail_sets[set_entry.txt_id] = set_entry
+		if not set_entry.is_excluded:
+			set_completion[0].total += 1
+			set_completion[set_entry.main_category].total += 1
+	Grail.set_completion = set_completion
 	Grail.grail_sets = grail_sets
 	
 	# Setup damage ranges
@@ -926,27 +903,27 @@ func _load_csv_as_dict(path: String, key_header: String = "", keep_columns: Arra
 	var file := FileAccess.open(path, FileAccess.READ)
 	var headers := file.get_csv_line("\t")
 	var result := {}
-
+	
 	var key_index := 0
 	if key_header != "":
 		key_index = headers.find(key_header)
 		if key_index == -1:
 			key_index = 0
-
+			
 	var row_number := 0
 	var keep_set := {}
 	for col: String in keep_columns:
 		keep_set[col] = true
-
+	
 	while file.get_position() < file.get_length():
 		var values := file.get_csv_line("\t")
 		if values.size() == 0:
 			continue
-
+		
 		if skip_expansion and values.size() > 0:
 			if values[0] == "Expansion":
 				continue
-
+			
 		var key: Variant
 		if key_header != "":
 			if key_index < values.size() and values[key_index] != "":
@@ -955,7 +932,7 @@ func _load_csv_as_dict(path: String, key_header: String = "", keep_columns: Arra
 				key = row_number
 		else:
 			key = row_number
-
+			
 		var row := {}
 		for i: int in headers.size():
 			if keep_columns.size() == 0 or headers[i] in keep_set:
@@ -965,5 +942,5 @@ func _load_csv_as_dict(path: String, key_header: String = "", keep_columns: Arra
 					row[headers[i]] = ""
 		result[key] = row
 		row_number += 1
-
+		
 	return result

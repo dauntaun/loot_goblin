@@ -1,104 +1,96 @@
 # Grail
 extends Node
 
-# ===== Unique =====
-var grail_uniques: Dictionary[int, GrailEntry] # by unique_id
+enum GrailType {UNIQUE, SET}
+enum FilterCondition {ANY, YES, NO}
+enum UniqueCategory {
+	ALL, HELM, CHEST, SHIELD, GLOVES, BOOTS, BELT, QUIVER, AMULET, RING, CHARM, AXE,
+	MACE, SWORD, DAGGER, THROWING, SPEAR, POLEARM, BOW, CROSSBOW, STAFF, WAND, CLAW, ORB}
+enum SetCategory {ALL, COMMON, UNCOMMON, CLASS}
 
-var unique_main_categories := ["Weapon", "Armor", "Misc", "Uber"]
-var unique_subcategories := ["Axe 1H", "Axe 2H", "Mace 1H", "Mace 2H", "Sword 1H", "Sword 2H", "Dagger", "Throwing", "Spear", "Polearm", "Bow", "Crossbow", "Staff", "Wand", "Scepter", "Claw", "Orb", "Amazon", "Helm", "Circlet", "Chest", "Shield", "Gloves", "Boots", "Belt", "Druid Helm", "Barbarian Helm", "Paladin Shield", "Necromancer Shield", "Arrows", "Bolts", "Amulet", "Ring", "Charm", "Jewel", "Map", "DClone", "Rathma"]
+const set_subcategories: Array[String] = ["Civerb's Vestments", "Hsarus' Defense", "Cleglaw's Brace", "Iratha's Finery", "Isenhart's Armory", "Vidala's Rig", "Milabrega's Regalia", "Cathan's Traps", "Tancred's Battlegear", "Sigon's Complete Steel", "Infernal Tools", "Berserker's Arsenal", "Death's Disguise", "Angelic Raiment", "Arctic Gear", "Arcanna's Tricks", "The Disciple", "Heaven's Brethren", "Orphan's Call", "Hwanin's Majesty", "Sazabi's Grand Tribute", "Bul-Kathos' Children", "Cow King's Leathers", "Naj's Ancient Vestige", "Sander's Folly", "Natalya's Odium", "Aldur's Watchtower", "Immortal King", "Tal Rasha's Wrappings", "Griswold's Legacy", "Trang-Oul's Avatar", "M'avina's Battle Hymn"]
+const common_sets: Array[String] = ["Civerb's Vestments", "Hsarus' Defense", "Cleglaw's Brace", "Iratha's Finery", "Isenhart's Armory", "Vidala's Rig", "Milabrega's Regalia", "Cathan's Traps", "Tancred's Battlegear", "Sigon's Complete Steel", "Infernal Tools", "Berserker's Arsenal", "Death's Disguise", "Angelic Raiment", "Arctic Gear", "Arcanna's Tricks"]
+const uncommon_sets: Array[String] = ["The Disciple", "Heaven's Brethren", "Orphan's Call", "Hwanin's Majesty", "Sazabi's Grand Tribute", "Bul-Kathos' Children", "Cow King's Leathers", "Naj's Ancient Vestige", "Sander's Folly"]
+const class_sets: Array[String] = ["Natalya's Odium", "Aldur's Watchtower", "Immortal King", "Tal Rasha's Wrappings", "Griswold's Legacy", "Trang-Oul's Avatar", "M'avina's Battle Hymn"]
 
-var unique_total_completion: Dictionary
-var unique_completion_by_main_category: Dictionary[String, Dictionary]
-var unique_completion_by_subcategory: Dictionary[String, Dictionary]
-
-# ===== Set =====
+var grail_uniques: Dictionary[int, GrailEntry] ## unique_id -> GrailEntry
 var grail_sets: Dictionary[int, GrailEntry]
 
-var set_main_categories := ["Common", "Uncommon", "Class-Focused"]
-var set_subcategories := ["Arctic Gear", "Hsarus' Defense", "Berserker's Arsenal", "Cleglaw's Brace", "Infernal Tools", "Death's Disguise", "Sigon's Complete Steel", "Isenhart's Armory", "Civerb's Vestments", "Cathan's Traps", "Angelic Raiment", "Vidala's Rig", "Arcanna's Tricks", "Iratha's Finery", "Milabrega's Regalia", "Tancred's Battlegear", "Cow King's Leathers", "Sander's Folly", "Hwanin's Majesty", "Orphan's Call", "The Disciple", "Naj's Ancient Vestige", "Sazabi's Grand Tribute", "Heaven's Brethren", "Bul-Kathos' Children", "Aldur's Watchtower", "Griswold's Legacy", "Immortal King", "M'avina's Battle Hymn", "Natalya's Odium", "Tal Rasha's Wrappings", "Trang-Oul's Avatar"]
-var common_sets := ["Arctic Gear", "Hsarus' Defense", "Berserker's Arsenal", "Cleglaw's Brace", "Infernal Tools", "Death's Disguise", "Sigon's Complete Steel", "Isenhart's Armory", "Civerb's Vestments", "Cathan's Traps", "Angelic Raiment", "Vidala's Rig", "Arcanna's Tricks", "Iratha's Finery", "Milabrega's Regalia", "Tancred's Battlegear"]
-var uncommon_sets := ["Cow King's Leathers", "Sander's Folly", "Hwanin's Majesty", "Orphan's Call", "The Disciple", "Naj's Ancient Vestige", "Sazabi's Grand Tribute", "Heaven's Brethren", "Bul-Kathos' Children"]
-var class_focused_sets := ["Aldur's Watchtower", "Griswold's Legacy", "Immortal King", "M'avina's Battle Hymn", "Natalya's Odium", "Tal Rasha's Wrappings", "Trang-Oul's Avatar"]
-
-var set_total_completion: Dictionary
-var set_completion_by_main_category: Dictionary[String, Dictionary]
-var set_completion_by_subcategory: Dictionary[String, Dictionary]
-
-# ==== Runeword ====
-var grail_runewords: Dictionary[String, RunewordEntry]
-var rw_total_completion: Dictionary
+var unique_completion: Dictionary[int, Dictionary] ## category -> {"discovered": int, "owned": int, "total": int}
+var set_completion: Dictionary[int, Dictionary] ## category -> {"discovered": int, "owned": int, "total": int} 
 
 
-func _ready() -> void:
-	return
-	@warning_ignore("unreachable_code")
-	for category: String in unique_subcategories:
-		unique_completion_by_subcategory[category] = {"total": 0, "found": 0, "missing": 0, "missing_eth": 0}
-	for category: String in unique_main_categories:
-		unique_completion_by_main_category[category] = {"total": 0, "found": 0, "missing": 0, "missing_eth": 0}
-	unique_total_completion = {"total": 0, "found": 0, "missing": 0, "missing_eth": 0}
-	
-	for category: String in set_subcategories:
-		set_completion_by_subcategory[category] = {"total": 0, "found": 0, "missing": 0, "missing_eth": 0}
-	for category: String in set_main_categories:
-		set_completion_by_main_category[category] = {"total": 0, "found": 0, "missing": 0, "missing_eth": 0}
-	set_total_completion = {"total": 0, "found": 0, "missing": 0, "missing_eth": 0}
-	
-	rw_total_completion = {"total": 0, "found": 0, "missing": 0}
-
+var _initialized: bool
 
 func update_grail() -> void:
-	return
-	@warning_ignore("unreachable_code")
-	for item: D2Item in ItemRegistry.item_register.values():
-		if item.has_runeword:
-			grail_runewords[item.item_name].found = true
-		else:
-			match item.rarity:
-				D2Item.ItemRarity.UNIQUE:
-					grail_uniques[item.unique_id].found = true
-					grail_uniques[item.unique_id].found_eth = grail_uniques[item.unique_id].found_eth or item.is_ethereal
-				D2Item.ItemRarity.SET:
-					grail_sets[item.set_id].found = true
-					grail_sets[item.set_id].found_eth = grail_sets[item.set_id].found_eth or item.is_ethereal
+	# Reset
+	if _initialized:
+		_reset_grail(grail_uniques.values())
+		_reset_grail(grail_sets.values())
+		_reset_completion(unique_completion)
+		_reset_completion(set_completion)
+	_initialized = true
+	var compendium_data := StashRegistry.get_stash_data(StashRegistry.get_compendium_stash_id())
+	for item: D2Item in compendium_data.get_items():
+		match item.rarity:
+			D2Item.ItemRarity.UNIQUE:
+				grail_uniques[item.unique_id].owned = true
+				grail_uniques[item.unique_id].item = item
+			D2Item.ItemRarity.SET:
+				grail_sets[item.set_id].owned = true
+				grail_sets[item.set_id].item = item
 	
-	for entry: GrailEntry in grail_uniques.values():
-		unique_completion_by_subcategory[entry.subcategory].total += 1
-		unique_completion_by_main_category[entry.main_category].total += 1
-		unique_total_completion.total += 1
-		if entry.found:
-			unique_completion_by_subcategory[entry.subcategory].found += 1
-			unique_completion_by_main_category[entry.main_category].found += 1
-			unique_total_completion.found += 1
-		else:
-			unique_completion_by_subcategory[entry.subcategory].missing += 1
-			unique_completion_by_main_category[entry.main_category].missing += 1
-			unique_total_completion.missing += 1
-		if entry.eth_possible and not entry.found_eth:
-			unique_completion_by_subcategory[entry.subcategory].missing_eth += 1
-			unique_completion_by_main_category[entry.main_category].missing_eth += 1
-			unique_total_completion.missing_eth += 1
-	
-	for entry: GrailEntry in grail_sets.values():
-		set_completion_by_subcategory[entry.subcategory].total += 1
-		set_completion_by_main_category[entry.main_category].total += 1
-		set_total_completion.total += 1
-		if entry.found:
-			set_completion_by_subcategory[entry.subcategory].found += 1
-			set_completion_by_main_category[entry.main_category].found += 1
-			set_total_completion.found += 1
-		else:
-			set_completion_by_subcategory[entry.subcategory].missing += 1
-			set_completion_by_main_category[entry.main_category].missing += 1
-			set_total_completion.missing += 1
-		if entry.eth_possible and not entry.found_eth:
-			set_completion_by_subcategory[entry.subcategory].missing_eth += 1
-			set_completion_by_main_category[entry.main_category].missing_eth += 1
-			set_total_completion.missing_eth += 1
-	
-	for entry: RunewordEntry in grail_runewords.values():
-		rw_total_completion.total += 1
-		if entry.found:
-			rw_total_completion.found += 1
-		else:
-			rw_total_completion.missing += 1
+	var discovery := StashRegistry.get_pd2_shared_save_file().discovery
+	for unique_id: int in discovery.discovered_unique_ids:
+		grail_uniques[unique_id].discovered = true
+		var entry := grail_uniques[unique_id]
+		unique_completion[entry.main_category].discovered += 1
+		unique_completion[0].discovered += 1
+	for set_id: int in discovery.discovered_set_ids:
+		grail_sets[set_id].discovered = true
+		var entry := grail_sets[set_id]
+		set_completion[entry.main_category].discovered += 1
+		set_completion[0].discovered += 1
+
+
+func get_entries(grail: GrailType, category_index := -1, discovered := FilterCondition.ANY, owned := FilterCondition.ANY) -> Array[GrailEntry]:
+	var entries: Array[GrailEntry]
+	var values: Array[GrailEntry] = grail_uniques.values() if grail == GrailType.UNIQUE else grail_sets.values()
+	for entry: GrailEntry in values:
+		if category_index > 0:
+			if not entry.main_category == category_index:
+				continue
+		if discovered == FilterCondition.YES:
+			if not entry.discovered:
+				continue
+		elif discovered == FilterCondition.NO:
+			if entry.discovered:
+				continue
+		if owned == FilterCondition.YES:
+			if not entry.owned:
+				continue
+		elif owned == FilterCondition.NO:
+			if entry.owned:
+				continue
+		entries.append(entry)
+	return entries
+
+
+func get_completion(grail: GrailType, category_index: int) -> Dictionary:
+	if grail == GrailType.UNIQUE:
+		return unique_completion[category_index]
+	else:
+		return set_completion[category_index]
+
+
+func _reset_grail(grail: Array[GrailEntry]) -> void:
+	for entry: GrailEntry in grail:
+		entry.item = null
+		entry.owned = false
+		entry.discovered = false
+
+
+func _reset_completion(completion: Dictionary) -> void:
+	for category: int in completion:
+		completion[category].discovered = 0
+		completion[category].owned = 0

@@ -38,3 +38,5 @@ extends Resource
 # For Grail
 @export var grail_uniques: Dictionary[int, GrailEntry]
 @export var grail_sets: Dictionary[int, GrailEntry]
+@export var unique_completion: Dictionary[int, Dictionary]
+@export var set_completion: Dictionary[int, Dictionary]
