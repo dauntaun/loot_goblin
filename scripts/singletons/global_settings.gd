@@ -1,3 +1,4 @@
+# GlobalSettings
 extends Node
 
 signal setting_changed(setting: String, value: Variant)
