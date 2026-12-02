@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://bwwjyfx4od7yn"]
+
+[ext_resource type="Script" uid="uid://p77q6se35ggj" path="res://gui/pd2_stash/stash_page/compendium_page_gui.gd" id="1_ylicb"]
+[ext_resource type="StyleBox" uid="uid://cbkqi01e5m4wf" path="res://gui/resources/custom_theme/section_title_stylebox.tres" id="2_3xi4e"]
+[ext_resource type="Script" uid="uid://c1i44eebtrmdq" path="res://gui/goblin_stash/tooltip_tree.gd" id="2_shtxq"]
+[ext_resource type="PackedScene" uid="uid://y4y8qyd5oc7f" path="res://gui/goblin_stash/page_controls.tscn" id="3_aik8q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u4iab"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_2ghmr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c4sjg"]
+
+[node name="SetPage" type="PanelContainer" unique_id=897256637 node_paths=PackedStringArray("main_filters")]
+custom_minimum_size = Vector2(400, 631)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -950.0
+offset_bottom = -249.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_u4iab")
+script = ExtResource("1_ylicb")
+type = 1
+main_filters = NodePath("VBoxContainer/GridContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2077277066]
+layout_mode = 2
+
+[node name="GridContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=897486934]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Button" type="Button" parent="VBoxContainer/GridContainer" unique_id=1646959025]
+custom_minimum_size = Vector2(30, 31)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+tooltip_text = "All"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "All"
+
+[node name="Button2" type="Button" parent="VBoxContainer/GridContainer" unique_id=890653267]
+custom_minimum_size = Vector2(30, 31)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+tooltip_text = "Common"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Common"
+
+[node name="Button3" type="Button" parent="VBoxContainer/GridContainer" unique_id=897793230]
+custom_minimum_size = Vector2(30, 31)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+tooltip_text = "Uncommon"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Uncommon"
+
+[node name="Button4" type="Button" parent="VBoxContainer/GridContainer" unique_id=888061966]
+custom_minimum_size = Vector2(30, 31)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+tooltip_text = "Class"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Class"
+
+[node name="Tree" type="Tree" parent="VBoxContainer" unique_id=1390532710]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_force_pass_scroll_events = false
+theme_override_styles/panel = SubResource("StyleBoxEmpty_c4sjg")
+columns = 5
+column_titles_visible = true
+hide_root = true
+select_mode = 1
+auto_tooltip = false
+script = ExtResource("2_shtxq")
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1695749036]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_3xi4e")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=1658394685]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=515774421]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer/HBoxContainer2" unique_id=1837457015]
+layout_mode = 2
+text = " ◇"
+
+[node name="DiscoveredFilter" type="OptionButton" parent="VBoxContainer/PanelContainer/HBoxContainer/HBoxContainer2" unique_id=437888352]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(61, 0)
+layout_mode = 2
+tooltip_text = "Filter discovered"
+text_overrun_behavior = 1
+selected = 0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Any"
+popup/item_0/id = 0
+popup/item_1/text = "Discovered"
+popup/item_1/id = 1
+popup/item_2/text = "Undiscovered"
+popup/item_2/id = 2
+
+[node name="OwnedFilter" type="OptionButton" parent="VBoxContainer/PanelContainer/HBoxContainer/HBoxContainer2" unique_id=1910390922]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(61, 0)
+layout_mode = 2
+tooltip_text = "Filter owned"
+text_overrun_behavior = 1
+selected = 0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Any"
+popup/item_0/id = 0
+popup/item_1/text = "Owned"
+popup/item_1/id = 1
+popup/item_2/text = "Missing"
+popup/item_2/id = 2
+
+[node name="CompletionLabel" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1356131576]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+text = "0% (0/427)"
+
+[node name="PageControls" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=2068818519 instance=ExtResource("3_aik8q")]
+unique_name_in_owner = true
+layout_mode = 2
+display_item_count = false

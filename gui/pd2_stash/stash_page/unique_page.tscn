@@ -1,0 +1,345 @@
+[gd_scene format=3 uid="uid://c8mt6dmm75m0e"]
+
+[ext_resource type="Script" uid="uid://p77q6se35ggj" path="res://gui/pd2_stash/stash_page/compendium_page_gui.gd" id="1_xm31j"]
+[ext_resource type="Script" uid="uid://c1i44eebtrmdq" path="res://gui/goblin_stash/tooltip_tree.gd" id="2_88m1o"]
+[ext_resource type="StyleBox" uid="uid://cbkqi01e5m4wf" path="res://gui/resources/custom_theme/section_title_stylebox.tres" id="2_u4iab"]
+[ext_resource type="PackedScene" uid="uid://y4y8qyd5oc7f" path="res://gui/goblin_stash/page_controls.tscn" id="3_m5e5s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u4iab"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_2ghmr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c4sjg"]
+
+[node name="UniquePage" type="PanelContainer" unique_id=897256637 node_paths=PackedStringArray("main_filters")]
+custom_minimum_size = Vector2(400, 631)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -950.0
+offset_bottom = -249.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_u4iab")
+script = ExtResource("1_xm31j")
+main_filters = NodePath("VBoxContainer/GridContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2077277066]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1923421700]
+layout_mode = 2
+columns = 12
+
+[node name="Button" type="Button" parent="VBoxContainer/GridContainer" unique_id=1646959025]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "All"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "All"
+
+[node name="Button2" type="Button" parent="VBoxContainer/GridContainer" unique_id=890653267]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Helms"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "He"
+
+[node name="Button3" type="Button" parent="VBoxContainer/GridContainer" unique_id=897793230]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Chests"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Ch"
+
+[node name="Button4" type="Button" parent="VBoxContainer/GridContainer" unique_id=888061966]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Shields"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Sh"
+
+[node name="Button5" type="Button" parent="VBoxContainer/GridContainer" unique_id=643463139]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Gloves"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Gl"
+
+[node name="Button6" type="Button" parent="VBoxContainer/GridContainer" unique_id=543071623]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Boots"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Bo"
+
+[node name="Button7" type="Button" parent="VBoxContainer/GridContainer" unique_id=1193219654]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Belts"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Be"
+
+[node name="Button8" type="Button" parent="VBoxContainer/GridContainer" unique_id=2049590735]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Quivers"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Q"
+
+[node name="Button9" type="Button" parent="VBoxContainer/GridContainer" unique_id=1968208851]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Amulets"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "A"
+
+[node name="Button10" type="Button" parent="VBoxContainer/GridContainer" unique_id=191575248]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Rings"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Ri"
+
+[node name="Button11" type="Button" parent="VBoxContainer/GridContainer" unique_id=27938564]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Charms"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Ch"
+
+[node name="Button12" type="Button" parent="VBoxContainer/GridContainer" unique_id=1454427935]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Axes"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Ax"
+
+[node name="Button13" type="Button" parent="VBoxContainer/GridContainer" unique_id=783391080]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Maces"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "M"
+
+[node name="Button14" type="Button" parent="VBoxContainer/GridContainer" unique_id=1710931799]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Swords"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Sw"
+
+[node name="Button15" type="Button" parent="VBoxContainer/GridContainer" unique_id=236268721]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Daggers"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Da"
+
+[node name="Button16" type="Button" parent="VBoxContainer/GridContainer" unique_id=794678526]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Thrown"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Th"
+
+[node name="Button17" type="Button" parent="VBoxContainer/GridContainer" unique_id=138268082]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Spears"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Sp"
+
+[node name="Button18" type="Button" parent="VBoxContainer/GridContainer" unique_id=1594465525]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Polearms"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Po"
+
+[node name="Button19" type="Button" parent="VBoxContainer/GridContainer" unique_id=190088214]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Bows"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Bo"
+
+[node name="Button20" type="Button" parent="VBoxContainer/GridContainer" unique_id=609621999]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Crossbows"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Cr"
+
+[node name="Button21" type="Button" parent="VBoxContainer/GridContainer" unique_id=68356690]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Staves"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "St"
+
+[node name="Button22" type="Button" parent="VBoxContainer/GridContainer" unique_id=978956650]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Wands"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "W"
+
+[node name="Button23" type="Button" parent="VBoxContainer/GridContainer" unique_id=269087117]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Claws"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Cl"
+
+[node name="Button24" type="Button" parent="VBoxContainer/GridContainer" unique_id=1261990569]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Orbs"
+theme_type_variation = &"ToggleGroupButton"
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_2ghmr")
+text = "Or"
+
+[node name="Tree" type="Tree" parent="VBoxContainer" unique_id=1390532710]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_force_pass_scroll_events = false
+theme_override_styles/panel = SubResource("StyleBoxEmpty_c4sjg")
+columns = 5
+column_titles_visible = true
+hide_root = true
+select_mode = 1
+auto_tooltip = false
+script = ExtResource("2_88m1o")
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1156010397]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_u4iab")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=97227984]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=159465376]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer/HBoxContainer2" unique_id=1404896970]
+layout_mode = 2
+text = " ◇"
+
+[node name="DiscoveredFilter" type="OptionButton" parent="VBoxContainer/PanelContainer/HBoxContainer/HBoxContainer2" unique_id=2047244323]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(61, 0)
+layout_mode = 2
+tooltip_text = "Filter discovered"
+text_overrun_behavior = 1
+selected = 0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Any"
+popup/item_0/id = 0
+popup/item_1/text = "Discovered"
+popup/item_1/id = 1
+popup/item_2/text = "Undiscovered"
+popup/item_2/id = 2
+
+[node name="OwnedFilter" type="OptionButton" parent="VBoxContainer/PanelContainer/HBoxContainer/HBoxContainer2" unique_id=59343751]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(61, 0)
+layout_mode = 2
+tooltip_text = "Filter owned"
+text_overrun_behavior = 1
+selected = 0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Any"
+popup/item_0/id = 0
+popup/item_1/text = "Owned"
+popup/item_1/id = 1
+popup/item_2/text = "Missing"
+popup/item_2/id = 2
+
+[node name="CompletionLabel" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=511444445]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
+text = "0% (0/427)"
+
+[node name="PageControls" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=2068818519 instance=ExtResource("3_m5e5s")]
+unique_name_in_owner = true
+layout_mode = 2
+display_item_count = false
