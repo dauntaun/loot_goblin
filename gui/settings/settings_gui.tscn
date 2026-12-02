@@ -447,6 +447,22 @@ size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_6lqv6")
 editable = false
 
+[node name="GoblinDebug5" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global" unique_id=1436040066]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/GoblinDebug5" unique_id=1356205842]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Loaded PD2 compendium file"
+
+[node name="LoadedCompendiumLabel" type="LineEdit" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/GoblinDebug5" unique_id=2105853880]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_6lqv6")
+editable = false
+
 [node name="PD2FileShower" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global" unique_id=852445263]
 layout_mode = 2
 size_flags_vertical = 3

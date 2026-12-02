@@ -274,6 +274,10 @@ func get_pd2_shared_save_file() -> PD2SaveFile:
 
 # ===== Compendium getters =====
 
+func is_compendium_registered() -> bool:
+	return _compendium_save != null
+
+
 func get_compendium_stash_id() -> int:
 	return _compendium_stash_id
 

@@ -42,9 +42,10 @@ const FILE_FONT = preload("uid://cen8snwgwauy1")
 # Update settings
 @onready var _choose_update_check: CheckBox = %ChooseUpdateCheck
 
-# Updated via signals
+# Updated from StashRegistry
 @onready var _loaded_goblin_save_file_label: LineEdit = %LoadedGoblinLabel
 @onready var _loaded_pd2_save_file_label: LineEdit = %LoadedPD2Label
+@onready var _loaded_compendium_save_file_label: LineEdit = %LoadedCompendiumLabel
 
 
 func _ready() -> void:
@@ -99,6 +100,13 @@ func _ready() -> void:
 			save_pd2_button.disabled = false
 		else:
 			_loaded_pd2_save_file_label.text = ""
+			save_pd2_button.disabled = true)
+	StashRegistry.registration_completed.connect(func() -> void:
+		if StashRegistry.is_compendium_registered():
+			_loaded_compendium_save_file_label.text = StashRegistry.get_compendium_save_file().load_path.get_file()
+			save_pd2_button.disabled = false
+		else:
+			_loaded_compendium_save_file_label.text = ""
 			save_pd2_button.disabled = true)
 	StashRegistry.registration_completed.connect(_sync_character_file_labels)
 	StashRegistry.collections_changed.connect(_sync_default_collection_options)
