@@ -47,3 +47,4 @@ func file_has_changed_since_load() -> bool:
 
 @abstract func load_file() -> void
 @abstract func save_file(path: String) -> void
+@abstract func verify_headers() -> bool

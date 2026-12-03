@@ -35,6 +35,10 @@ func _init(cursor: BitCursor) -> void:
 		init_successful = true
 
 
+func verify_header() -> bool:
+	return _data.decode_u16(_start_byte) == ItemParser.ITEM_SIGNATURE
+
+
 func get_items() -> Array[D2Item]:
 	return _items
 

@@ -51,6 +51,7 @@ var item_list: D2ItemList
 var merc_item_list: D2ItemList
 var corpse_item_list: D2ItemList
 var has_mercenary: bool
+var has_corpse: bool
 
 var character_name: String
 var character_class_code: int
@@ -100,6 +101,16 @@ func save_file(path: String) -> void:
 	load_timestamp = FileAccess.get_access_time(path)
 
 
+func verify_headers() -> bool:
+	if not item_list.verify_header():
+		return false
+	if has_mercenary and not merc_item_list.verify_header():
+		return false
+	if has_corpse and not corpse_item_list.verify_header():
+		return false
+	return true
+
+
 func read_item_lists() -> void:
 	var cursor := BitCursor.new(data, ATTRIBUTES_BYTE_OFFSET << 3)
 	# Skip identifier "gf"
@@ -135,9 +146,9 @@ func read_item_lists() -> void:
 		load_successful = false
 		return
 	cursor.discard_bits(2 << 3)
-	var corpse_items_present: bool = data.decode_u16(cursor._bit_pos>>3) == 1
+	has_corpse = data.decode_u16(cursor._bit_pos>>3) == 1
 	cursor.discard_bits(2 << 3)
-	if corpse_items_present:
+	if has_corpse:
 		cursor.discard_bits(12 << 3)
 		corpse_item_list = D2ItemList.new(cursor)
 		if not corpse_item_list.init_successful:

@@ -59,6 +59,13 @@ func save_file(path: String) -> void:
 	load_timestamp = FileAccess.get_access_time(path)
 
 
+func verify_headers() -> bool:
+	var result: bool
+	for collection: GoblinCollection in collections:
+		result = collection.verify_headers()
+	return result
+
+
 func write_header() -> void:
 	data.resize(124)
 	# Main header
@@ -212,6 +219,10 @@ class GoblinCollection: # 74 bytes
 		_data.encode_u16(_start_byte, COLLECTION_HEADER) # Collection header
 		write_name()
 		_data.encode_u16(_start_byte + ITEM_LIST_BYTE_OFFSET, ItemParser.ITEM_SIGNATURE) # Item list header
+	
+	
+	func verify_headers() -> bool:
+		return _data.decode_u16(_start_byte) == COLLECTION_HEADER and item_list.verify_header()
 	
 	
 	func init_item_list() -> void:

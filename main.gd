@@ -109,7 +109,13 @@ func _save_all_transfers() -> void:
 		_backup_save(save)
 	# Commit data and check integrity
 	CommandQueue.commit_queue()
+	var result := true
 	if not CommandQueue.is_command_queue_clear():
+		result = false
+	for save: BasicSaveFile in saves:
+		if not save.verify_headers():
+			result = false
+	if not result:
 		_save_transfers_button.show_warning()
 		OS.alert("Something went wrong when transferring items. Reload Loot Goblin", "Error")
 		return

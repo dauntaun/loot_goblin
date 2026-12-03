@@ -49,6 +49,10 @@ func save_file(_path: String) -> void:
 	return
 
 
+func verify_headers() -> bool:
+	return true
+
+
 func get_total_item_count() -> int:
 	var total_count: int = 0
 	for page: PlugyStashPage in stash_pages:

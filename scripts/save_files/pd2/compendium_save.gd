@@ -37,3 +37,7 @@ func save_file(path: String) -> void:
 	file.close()
 	save_timestamp = FileAccess.get_modified_time(path)
 	load_timestamp = FileAccess.get_access_time(path)
+
+
+func verify_headers() -> bool:
+	return item_list.verify_header()
