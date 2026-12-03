@@ -17,10 +17,10 @@ var grail_uniques: Dictionary[int, GrailEntry] ## unique_id -> GrailEntry
 var grail_sets: Dictionary[int, GrailEntry]
 
 var unique_completion: Dictionary[int, Dictionary] ## category -> {"discovered": int, "owned": int, "total": int}
-var set_completion: Dictionary[int, Dictionary] ## category -> {"discovered": int, "owned": int, "total": int} 
-
+var set_completion: Dictionary[int, Dictionary] ## category -> {"discovered": int, "total": int} 
 
 var _initialized: bool
+
 
 func update_grail() -> void:
 	# Reset
@@ -57,23 +57,37 @@ func update_grail() -> void:
 func get_entries(grail: GrailType, category_index := -1, discovered := FilterCondition.ANY, owned := FilterCondition.ANY) -> Array[GrailEntry]:
 	var entries: Array[GrailEntry]
 	var values: Array[GrailEntry] = grail_uniques.values() if grail == GrailType.UNIQUE else grail_sets.values()
+	
 	for entry: GrailEntry in values:
-		if category_index > 0:
-			if not entry.main_category == category_index:
-				continue
-		if discovered == FilterCondition.YES:
-			if not entry.discovered:
-				continue
-		elif discovered == FilterCondition.NO:
-			if entry.discovered:
-				continue
-		if owned == FilterCondition.YES:
-			if not entry.owned:
-				continue
-		elif owned == FilterCondition.NO:
-			if entry.owned:
-				continue
+		var is_discovered := entry.discovered
+		var is_owned := entry.owned
+		
+		if grail == GrailType.UNIQUE:
+			var paired := _get_paired_entry(entry)
+			if paired:
+				if entry.txt_id > paired.txt_id:
+					continue
+					
+				is_discovered = entry.discovered or paired.discovered
+				is_owned = entry.owned or paired.owned
+				
+				if paired.owned or (paired.discovered and not entry.discovered):
+					entry = paired
+					
+		if category_index > 0 and entry.main_category != category_index:
+			continue
+		
+		if discovered == FilterCondition.YES and not is_discovered:
+			continue
+		elif discovered == FilterCondition.NO and is_discovered:
+			continue
+		
+		if owned == FilterCondition.YES and not is_owned:
+			continue
+		elif owned == FilterCondition.NO and is_owned:
+			continue
 		entries.append(entry)
+		
 	return entries
 
 
@@ -89,6 +103,10 @@ func _reset_grail(grail: Array[GrailEntry]) -> void:
 		entry.item = null
 		entry.owned = false
 		entry.discovered = false
+
+
+func _get_paired_entry(entry: GrailEntry) -> GrailEntry:
+	return grail_uniques.get(entry.paired_id)
 
 
 func _reset_completion(completion: Dictionary) -> void:

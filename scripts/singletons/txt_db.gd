@@ -522,9 +522,6 @@ func _build_database() -> void:
 		var row: Dictionary = unique_items[unique_id]
 		if int(row["enabled"]) != 1 or int(row["lvl"]) == 0:
 			continue
-		# Skip variants
-		if unique_id == 435 or unique_id == 434 or unique_id == 473: # Cyclopean, Akarat, Arm of King Leoric
-			continue
 		var code_string: String = row["code"]
 		var type := get_item_type(code_string)
 		# Skip jewels and maps
@@ -536,8 +533,25 @@ func _build_database() -> void:
 		unique_entry.item_rarity = D2Item.ItemRarity.UNIQUE
 		# Setup code
 		unique_entry.item_code = code_string
+		# Setup exclusions from completion count
 		if (code_string in DCLONE_CODES or code_string in RATHMA_CODES) and row["rarity"] == "0":
 			unique_entry.is_excluded = true
+		match unique_id: # Paired uniques: Arm of King Leoric, Cyclopean, Akarat
+			473:
+				unique_entry.is_excluded = true
+				unique_entry.paired_id = 141
+			141:
+				unique_entry.paired_id = 473
+			435:
+				unique_entry.is_excluded = true
+				unique_entry.paired_id = 408
+			408:
+				unique_entry.paired_id = 435
+			434:
+				unique_entry.is_excluded = true
+				unique_entry.paired_id = 426
+			426:
+				unique_entry.paired_id = 434
 		# Setup tier
 		unique_entry.item_tier = get_item_tier(code_string)
 		# Setup TC

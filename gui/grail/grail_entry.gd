@@ -3,6 +3,7 @@ extends Resource
 
 # Grail
 @export var txt_id: int ## unique/set_id
+@export var paired_id := -1
 @export var main_category: int
 @export var subcategory: String
 @export var discovered: bool
