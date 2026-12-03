@@ -46,17 +46,18 @@ func update_grail() -> void:
 					grail_sets[item.set_id].owned = true
 					grail_sets[item.set_id].item = item
 	
-	var discovery := StashRegistry.get_pd2_shared_save_file().discovery
-	for unique_id: int in discovery.discovered_unique_ids:
-		grail_uniques[unique_id].discovered = true
-		var entry := grail_uniques[unique_id]
-		unique_completion[entry.main_category].discovered += 1
-		unique_completion[0].discovered += 1
-	for set_id: int in discovery.discovered_set_ids:
-		grail_sets[set_id].discovered = true
-		var entry := grail_sets[set_id]
-		set_completion[entry.main_category].discovered += 1
-		set_completion[0].discovered += 1
+	if StashRegistry.is_pd2_shared_registered():
+		var discovery := StashRegistry.get_pd2_shared_save_file().discovery
+		for unique_id: int in discovery.discovered_unique_ids:
+			grail_uniques[unique_id].discovered = true
+			var entry := grail_uniques[unique_id]
+			unique_completion[entry.main_category].discovered += 1
+			unique_completion[0].discovered += 1
+		for set_id: int in discovery.discovered_set_ids:
+			grail_sets[set_id].discovered = true
+			var entry := grail_sets[set_id]
+			set_completion[entry.main_category].discovered += 1
+			set_completion[0].discovered += 1
 
 
 func get_entries(grail: GrailType, category_index := -1, discovered := FilterCondition.ANY, owned := FilterCondition.ANY) -> Array[GrailEntry]:
