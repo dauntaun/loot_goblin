@@ -183,11 +183,11 @@ bg_color = Color(0.1, 0.1, 0.1, 0.3)
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_c4sjg"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_f6a44"]
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_0cbny"]
-
 [sub_resource type="ButtonGroup" id="ButtonGroup_hrvbo"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_uypp3"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_blkrb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vivmo"]
 content_margin_left = 4.0
@@ -2256,15 +2256,15 @@ script = ExtResource("7_yaehf")
 
 [node name="Button4" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1186643183 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_f6a44")
+button_group = SubResource("ButtonGroup_hrvbo")
 
 [node name="Button5" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=564218416 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_0cbny")
+button_group = SubResource("ButtonGroup_uypp3")
 
 [node name="Button6" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1420966950 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_hrvbo")
+button_group = SubResource("ButtonGroup_blkrb")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer" unique_id=880676999]
 visible = false
