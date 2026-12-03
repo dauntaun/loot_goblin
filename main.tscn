@@ -256,6 +256,21 @@ favorites_enabled = false
 recent_list_enabled = false
 layout_toggle_enabled = false
 
+[node name="StashSaverCompendium" type="FileDialog" parent="." unique_id=1698678541]
+unique_name_in_owner = true
+oversampling_override = 1.0
+display_mode = 1
+access = 2
+filters = PackedStringArray("*.compendium")
+use_native_dialog = true
+hidden_files_toggle_enabled = false
+file_filter_toggle_enabled = false
+file_sort_options_enabled = false
+folder_creation_enabled = false
+favorites_enabled = false
+recent_list_enabled = false
+layout_toggle_enabled = false
+
 [node name="StashSaverGoblin" type="FileDialog" parent="." unique_id=613873201]
 unique_name_in_owner = true
 oversampling_override = 1.0

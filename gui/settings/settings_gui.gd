@@ -6,8 +6,9 @@ const FILE_FONT = preload("uid://cen8snwgwauy1")
 # Exposed for main
 @onready var plugy_importer: PlugyImporter = %PlugyImporter
 @onready var load_stash_button: Button = %LoadStashButton
-@onready var save_pd2_button: Button = %SavePD2Button
 @onready var save_goblin_button: Button = %SaveGoblinButton
+@onready var save_pd2_button: Button = %SavePD2Button
+@onready var save_compendium_button: Button = %SaveCompendiumButton
 @onready var reset_goblin_button: Button = %ResetStashButton
 @onready var open_backups_button: Button = %OpenBackups
 
@@ -90,27 +91,32 @@ func _ready() -> void:
 	
 	_choose_update_check.toggled.connect(GlobalSettings.update_setting.bind("check_for_updates"))
 	# Connect to StashRegistry
-	StashRegistry.registration_completed.connect(func() -> void:
+	StashRegistry.registration_completed.connect(
+		func() -> void:
+		# Goblin
 		if StashRegistry.is_goblin_registered():
 			_loaded_goblin_save_file_label.text = StashRegistry.get_goblin_save_file().load_path.get_file()
 			save_goblin_button.disabled = false
 		else:
 			_loaded_goblin_save_file_label.text = ""
 			save_goblin_button.disabled = true
-		_sync_default_collection_options())
-	StashRegistry.registration_completed.connect(func() -> void:
+		_sync_default_collection_options()
+		# PD2 Shared
 		if StashRegistry.is_pd2_shared_registered():
 			_loaded_pd2_save_file_label.text = StashRegistry.get_pd2_shared_save_file().load_path.get_file()
 			save_pd2_button.disabled = false
 		else:
 			_loaded_pd2_save_file_label.text = ""
-			save_pd2_button.disabled = true)
-	StashRegistry.registration_completed.connect(func() -> void:
+			save_pd2_button.disabled = true
+		# Compendium
 		if StashRegistry.is_compendium_registered():
 			_loaded_compendium_save_file_label.text = StashRegistry.get_compendium_save_file().load_path.get_file()
+			save_compendium_button.disabled = false
 		else:
-			_loaded_compendium_save_file_label.text = "")
-	StashRegistry.registration_completed.connect(_sync_character_file_labels)
+			_loaded_compendium_save_file_label.text = ""
+			save_compendium_button.disabled = true
+		# Characters
+		_sync_character_file_labels())
 	StashRegistry.collections_changed.connect(_sync_default_collection_options)
 
 
@@ -133,6 +139,7 @@ func _disable_option_buttons() -> void:
 	reset_goblin_button.disabled = true
 	save_goblin_button.disabled = true
 	save_pd2_button.disabled = true
+	save_compendium_button.disabled = true
 	load_stash_button.disabled = true
 
 
@@ -141,6 +148,7 @@ func _enable_option_buttons() -> void:
 	reset_goblin_button.disabled = false
 	save_goblin_button.disabled = false
 	save_pd2_button.disabled = false
+	save_compendium_button.disabled = false
 	load_stash_button.disabled = false
 
 

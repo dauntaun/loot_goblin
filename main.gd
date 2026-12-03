@@ -14,6 +14,7 @@ extends Control
 @onready var _stash_loader: FileDialog = %StashLoader
 @onready var _pd2_stash_saver: FileDialog = %StashSaverPD2
 @onready var _goblin_stash_saver: FileDialog = %StashSaverGoblin
+@onready var _compendium_stash_saver: FileDialog = %StashSaverCompendium
 
 
 func _ready():
@@ -60,6 +61,9 @@ func _ready():
 	_settings_gui.save_pd2_button.pressed.connect(func() -> void:
 		_pd2_stash_saver.get_line_edit().text = "pd2_shared.stash"
 		_pd2_stash_saver.popup())
+	_settings_gui.save_compendium_button.pressed.connect(func() -> void:
+		_compendium_stash_saver.get_line_edit().text = "pd2_shared.compendium"
+		_compendium_stash_saver.popup())
 	_settings_gui.save_goblin_button.pressed.connect(func() -> void:
 		_goblin_stash_saver.get_line_edit().text = "goblin_stash.gstash"
 		_goblin_stash_saver.popup())
