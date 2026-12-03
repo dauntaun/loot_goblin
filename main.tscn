@@ -2471,6 +2471,7 @@ text = "dest_page:"
 text_overrun_behavior = 3
 
 [node name="VBoxContainer2" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI" unique_id=261650881 node_paths=PackedStringArray("switch_buttons", "tab_container")]
+visible = false
 layout_mode = 2
 script = ExtResource("22_1u8w0")
 switch_buttons = [NodePath("Button"), NodePath("Button2")]
