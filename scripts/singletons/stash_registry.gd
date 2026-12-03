@@ -151,7 +151,7 @@ func register_compendium_save(save_file: CompendiumSaveFile) -> void:
 		_compendium_stash_id,
 		StashType.PD2_COMPENDIUM,
 		save_file.item_list,
-		save_file.item_list.get_itemlist(),
+		save_file.item_list.get_compendium_view(),
 		save_file,
 		"Compendium"
 	)

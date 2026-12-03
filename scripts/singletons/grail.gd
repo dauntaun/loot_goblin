@@ -16,7 +16,7 @@ const class_sets: Array[String] = ["Natalya's Odium", "Aldur's Watchtower", "Imm
 var grail_uniques: Dictionary[int, GrailEntry] ## unique_id -> GrailEntry
 var grail_sets: Dictionary[int, GrailEntry]
 
-var unique_completion: Dictionary[int, Dictionary] ## category -> {"discovered": int, "owned": int, "total": int}
+var unique_completion: Dictionary[int, Dictionary] ## category -> {"discovered": int, "total": int}
 var set_completion: Dictionary[int, Dictionary] ## category -> {"discovered": int, "total": int} 
 
 var _initialized: bool
@@ -31,8 +31,11 @@ func update_grail() -> void:
 		_reset_completion(set_completion)
 	_initialized = true
 	if StashRegistry.is_compendium_registered():
-		var compendium_data := StashRegistry.get_stash_data(StashRegistry.get_compendium_stash_id())
-		for item: D2Item in compendium_data.get_items():
+		var stash_id := StashRegistry.get_compendium_stash_id()
+		var compendium_view := StashRegistry.get_stash_view(stash_id)
+		compendium_view.item_added.connect(_on_item_added_to_compendium)
+		compendium_view.item_removed.connect(_on_item_removed_from_compendium)
+		for item: D2Item in compendium_view.get_items():
 			match item.rarity:
 				D2Item.ItemRarity.UNIQUE:
 					grail_uniques[item.unique_id].owned = true
@@ -89,6 +92,26 @@ func get_entries(grail: GrailType, category_index := -1, discovered := FilterCon
 		entries.append(entry)
 		
 	return entries
+
+
+func can_accept_unique(unique_id: int) -> bool:
+	if not grail_uniques.has(unique_id):
+		return false
+	
+	var entry := grail_uniques[unique_id]
+	if entry.owned:
+		return false
+	
+	var paired := _get_paired_entry(entry)
+	return not paired or not paired.owned
+
+
+func are_uniques_mutually_exclusive(a_id: int, b_id: int) -> bool:
+	return grail_uniques[a_id].paired_id == b_id and grail_uniques[b_id].paired_id == a_id
+
+
+func can_accept_set(set_id: int) -> bool:
+	return grail_sets.has(set_id) and not grail_sets[set_id].owned
 
 
 func get_completion(grail: GrailType, category_index: int) -> Dictionary:

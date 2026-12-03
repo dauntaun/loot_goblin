@@ -51,6 +51,10 @@ func get_char_view() -> CharacterStashView:
 	return CharacterStashView.new(_items.duplicate(), stash_id)
 
 
+func get_compendium_view() -> CompendiumStashView:
+	return CompendiumStashView.new(_items.duplicate(), stash_id)
+
+
 func get_parsed_item_count() -> int:
 	return _parsed_item_count
 
