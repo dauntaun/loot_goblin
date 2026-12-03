@@ -93,8 +93,10 @@ func _ready() -> void:
 	StashRegistry.registration_completed.connect(func() -> void:
 		if StashRegistry.is_goblin_registered():
 			_loaded_goblin_save_file_label.text = StashRegistry.get_goblin_save_file().load_path.get_file()
+			save_goblin_button.disabled = false
 		else:
 			_loaded_goblin_save_file_label.text = ""
+			save_goblin_button.disabled = true
 		_sync_default_collection_options())
 	StashRegistry.registration_completed.connect(func() -> void:
 		if StashRegistry.is_pd2_shared_registered():
@@ -106,10 +108,8 @@ func _ready() -> void:
 	StashRegistry.registration_completed.connect(func() -> void:
 		if StashRegistry.is_compendium_registered():
 			_loaded_compendium_save_file_label.text = StashRegistry.get_compendium_save_file().load_path.get_file()
-			save_pd2_button.disabled = false
 		else:
-			_loaded_compendium_save_file_label.text = ""
-			save_pd2_button.disabled = true)
+			_loaded_compendium_save_file_label.text = "")
 	StashRegistry.registration_completed.connect(_sync_character_file_labels)
 	StashRegistry.collections_changed.connect(_sync_default_collection_options)
 
