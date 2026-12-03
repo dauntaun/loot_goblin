@@ -457,6 +457,19 @@ func _build_database() -> void:
 		"save_add_109": int(raw.get("1.09-Save Add", 0))
 		}
 	
+	# Setup runewords
+	for row_num: int in runewords:
+		var row: Dictionary = runewords[row_num]
+		if row["complete"] != "1":
+			continue
+		var rw_name: String = localize(row["Name"])
+		var runes: Array[String]
+		for i: int in range(1, 7):
+			var key: String = "Rune%d" % i
+			if row[key] != "":
+				runes.append(row[key])
+		runewords_parsed[runes] = rw_name
+	
 	# Setup grail sets
 	var set_entries: Array[GrailEntry]
 	for set_id: int in set_items:
@@ -586,11 +599,6 @@ func _build_database() -> void:
 		if a.item_tc != b.item_tc:
 			return a.item_tc.naturalnocasecmp_to(b.item_tc) < 0
 		return a.item_qlvl < b.item_qlvl
-	var sort_rw_entries := func(a: RunewordEntry, b: RunewordEntry) -> bool:
-		if a.req_level != b.req_level:
-			return a.req_level < b.req_level
-		else:
-			return a.rw_name.naturalnocasecmp_to(b.rw_name) < 0
 	# Sort grail entries
 	unique_entries.sort_custom(sort_grail_entries)
 	var grail_uniques: Dictionary[int, GrailEntry]
