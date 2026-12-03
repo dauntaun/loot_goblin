@@ -143,16 +143,8 @@ func _on_item_removed_from_personal_stash(item: D2Item) -> void:
 		_personal_page.remove_item(item)
 
 
-func _on_tab_changed(tab: int) -> void:
-	if tab > 0:
-		if %AutoDestination.button_pressed:
-			ItemSelection.set_destination(StashRegistry.StashType.PD2_SHARED)
-			ItemSelection.set_destination_page_index(tab - 1)
-		_unloaded_label.visible = not _initialized_shared
-	else:
-		if %AutoDestination.button_pressed:
-			ItemSelection.set_destination(StashRegistry.StashType.PD2_PERSONAL)
-		_unloaded_label.visible = not _initialized_personal
+func _on_tab_changed(_tab: int) -> void:
+	_unloaded_label.visible = not _initialized_personal
 
 
 func _relay_item_rect_clicked(item_rect: ItemRect, double_click: bool) -> void:

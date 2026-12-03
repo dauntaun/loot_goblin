@@ -192,7 +192,7 @@ func _on_context_menu_picked(option: StashContextMenu.ContextOption, parameters:
 
 func _on_items_selected(items: Array[D2Item]) -> void:
 	ItemSelection.set_selection(items)
-	_pd2_gui.set_destination_with_current_page()
+	_pd2_gui.set_destination_with_current_source()
 	item_selected.emit()
 	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, not ItemSelection.can_transfer_selection())
 

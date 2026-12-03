@@ -27,11 +27,12 @@ func _ready() -> void:
 	_context_menu.option_picked.connect(_on_context_menu_picked)
 	# Setup connections
 	_goblin_gui.item_selected.connect(clear_selection)
+	_pd2_stash.tab_changed.connect(set_destination_with_current_source.unbind(1))
 	_pd2_stash.item_rect_clicked.connect(_on_item_rect_clicked)
 	_pd2_stash.grid_right_clicked.connect(_on_grid_right_clicked)
 	_pd2_character.item_rect_clicked.connect(_on_item_rect_clicked)
 	_pd2_character.grid_right_clicked.connect(_on_grid_right_clicked)
-	_stash_tab_container.tab_changed.connect(_toggle_cube_inventory)
+	_stash_tab_container.tab_changed.connect(_on_stash_tab_changed)
 	_pd2_character_select.character_selected.connect(_init_character)
 	ItemSelection.selection_cleared.connect(clear_selection)
 	StashRegistry.registration_completed.connect(_init_pd2_gui)
@@ -83,30 +84,36 @@ func clear_selection() -> void:
 	_selected_item_rects.clear()
 
 
-func set_destination_with_current_page() -> void:
+func set_destination_with_current_source() -> void:
 	if not _auto_destination.button_pressed:
 		return
+	
+	if _stash_tab_container.current_tab > 5:
+		ItemSelection.set_destination(StashRegistry.StashType.PD2_COMPENDIUM)
+		return
+		
 	if _pd2_stash.current_tab == 0:
 		ItemSelection.set_destination(StashRegistry.StashType.PD2_PERSONAL)
 		ItemSelection.set_destination_character(_pd2_character_select.get_selected_character_id())
 	else:
 		ItemSelection.set_destination(StashRegistry.StashType.PD2_SHARED)
+		ItemSelection.set_destination_page_index(_pd2_stash.current_tab - 1)
 
 
 func _on_selected_item_tree_exited(item_rect: ItemRect) -> void:
 	if item_rect:
 		_selected_item_rects.erase(item_rect)
-
+		
 	_update_selection()
 
 
 func _update_selection() -> void:
 	var selected_items: Array[D2Item] = []
-
+	
 	for item_rect: ItemRect in _selected_item_rects:
 		if is_instance_valid(item_rect):
 			selected_items.append(item_rect._item)
-
+			
 	ItemSelection.set_selection(selected_items)
 	_goblin_gui.set_destination_with_current_source()
 	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, selected_items.is_empty())
@@ -137,7 +144,8 @@ func _on_grid_right_clicked(grid: StashPageGUI) -> void:
 	_context_menu.popup()
 
 
-func _toggle_cube_inventory(tab: int) -> void:
+func _on_stash_tab_changed(tab: int) -> void:
+	set_destination_with_current_source()
 	if tab > 0 and tab < 6:
 		_cube.show()
 	else:
