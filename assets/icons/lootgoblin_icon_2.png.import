@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgnbh12g5vo77"
-path="res://.godot/imported/lootgoblin_icon_2.svg-0af4875f67fd8a59ef3ef41ca8dde7eb.ctex"
+uid="uid://bjhh8kuw5nerm"
+path="res://.godot/imported/lootgoblin_icon_2.png-99f4127ed14cdca7e75769e6e60f87c2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://lootgoblin_icon_2.svg"
-dest_files=["res://.godot/imported/lootgoblin_icon_2.svg-0af4875f67fd8a59ef3ef41ca8dde7eb.ctex"]
+source_file="res://assets/icons/lootgoblin_icon_2.png"
+dest_files=["res://.godot/imported/lootgoblin_icon_2.png-99f4127ed14cdca7e75769e6e60f87c2.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
