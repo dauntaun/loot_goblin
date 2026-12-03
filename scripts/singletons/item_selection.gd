@@ -218,5 +218,7 @@ func _update_destination_stash_id() -> void:
 				_destination_stash_id = StashRegistry.get_pd2_shared_stash_id()
 			StashRegistry.StashType.PD2_PERSONAL:
 				_destination_stash_id = StashRegistry.get_character_stash_id(_destination_character_id)
+			StashRegistry.StashType.PD2_COMPENDIUM:
+				_destination_stash_id = StashRegistry.get_compendium_stash_id()
 			_:
 				_destination_stash_id = -1

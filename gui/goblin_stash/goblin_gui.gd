@@ -90,6 +90,8 @@ func set_destination_with_current_source() -> void:
 			ItemSelection.set_destination_collection(_source_selector._selected_collection_id)
 		StashRegistry.StashType.PD2_SHARED:
 			ItemSelection.set_destination(StashRegistry.StashType.PD2_SHARED)
+		StashRegistry.StashType.PD2_COMPENDIUM:
+			ItemSelection.set_destination(StashRegistry.StashType.PD2_COMPENDIUM)
 		StashRegistry.StashType.PD2_PERSONAL:
 			ItemSelection.set_destination(StashRegistry.StashType.PD2_PERSONAL)
 			ItemSelection.set_destination_character(_source_selector._selected_character_id)

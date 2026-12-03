@@ -132,9 +132,12 @@ func _update_destination_labels(new_stash_type: StashRegistry.StashType) -> void
 		StashRegistry.StashType.PD2_SHARED:
 			destination_stash_option.select(1)
 			destination_option_tabs.current_tab = 1
-		StashRegistry.StashType.PD2_PERSONAL:
+		StashRegistry.StashType.PD2_COMPENDIUM:
 			destination_stash_option.select(2)
 			destination_option_tabs.current_tab = 2
+		StashRegistry.StashType.PD2_PERSONAL:
+			destination_stash_option.select(3)
+			destination_option_tabs.current_tab = 3
 	_update_transfer_button()
 
 
@@ -145,6 +148,8 @@ func _change_destination(option_index: int) -> void:
 		1:
 			ItemSelection.set_destination(StashRegistry.StashType.PD2_SHARED)
 		2:
+			ItemSelection.set_destination(StashRegistry.StashType.PD2_COMPENDIUM)
+		3:
 			ItemSelection.set_destination(StashRegistry.StashType.PD2_PERSONAL)
 
 

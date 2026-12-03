@@ -180,5 +180,7 @@ func _get_stash_name(stash_id: int) -> String:
 			return "PD2"
 		StashRegistry.StashType.PD2_PERSONAL:
 			return "Char"
+		StashRegistry.StashType.PD2_COMPENDIUM:
+			return "Comp"
 		_:
 			return "PlugY"

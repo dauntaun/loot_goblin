@@ -8,6 +8,8 @@ enum UniqueCategory {
 	MACE, SWORD, DAGGER, THROWING, SPEAR, POLEARM, BOW, CROSSBOW, STAFF, WAND, CLAW, ORB}
 enum SetCategory {ALL, COMMON, UNCOMMON, CLASS}
 
+signal compendium_changed
+
 const set_subcategories: Array[String] = ["Civerb's Vestments", "Hsarus' Defense", "Cleglaw's Brace", "Iratha's Finery", "Isenhart's Armory", "Vidala's Rig", "Milabrega's Regalia", "Cathan's Traps", "Tancred's Battlegear", "Sigon's Complete Steel", "Infernal Tools", "Berserker's Arsenal", "Death's Disguise", "Angelic Raiment", "Arctic Gear", "Arcanna's Tricks", "The Disciple", "Heaven's Brethren", "Orphan's Call", "Hwanin's Majesty", "Sazabi's Grand Tribute", "Bul-Kathos' Children", "Cow King's Leathers", "Naj's Ancient Vestige", "Sander's Folly", "Natalya's Odium", "Aldur's Watchtower", "Immortal King", "Tal Rasha's Wrappings", "Griswold's Legacy", "Trang-Oul's Avatar", "M'avina's Battle Hymn"]
 const common_sets: Array[String] = ["Civerb's Vestments", "Hsarus' Defense", "Cleglaw's Brace", "Iratha's Finery", "Isenhart's Armory", "Vidala's Rig", "Milabrega's Regalia", "Cathan's Traps", "Tancred's Battlegear", "Sigon's Complete Steel", "Infernal Tools", "Berserker's Arsenal", "Death's Disguise", "Angelic Raiment", "Arctic Gear", "Arcanna's Tricks"]
 const uncommon_sets: Array[String] = ["The Disciple", "Heaven's Brethren", "Orphan's Call", "Hwanin's Majesty", "Sazabi's Grand Tribute", "Bul-Kathos' Children", "Cow King's Leathers", "Naj's Ancient Vestige", "Sander's Folly"]
@@ -136,3 +138,23 @@ func _reset_completion(completion: Dictionary) -> void:
 	for category: int in completion:
 		completion[category].discovered = 0
 		completion[category].owned = 0
+
+
+func _on_item_added_to_compendium(item: D2Item) -> void:
+	if item.rarity == D2Item.ItemRarity.UNIQUE:
+		grail_uniques[item.unique_id].owned = true
+		grail_uniques[item.unique_id].item = item
+	elif item.rarity == D2Item.ItemRarity.SET:
+		grail_sets[item.set_id].owned = true
+		grail_sets[item.set_id].item = item
+	compendium_changed.emit()
+
+
+func _on_item_removed_from_compendium(item: D2Item) -> void:
+	if item.rarity == D2Item.ItemRarity.UNIQUE:
+		grail_uniques[item.unique_id].owned = false
+		grail_uniques[item.unique_id].item = null
+	elif item.rarity == D2Item.ItemRarity.SET:
+		grail_sets[item.set_id].owned = false
+		grail_sets[item.set_id].item = null
+	compendium_changed.emit()

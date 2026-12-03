@@ -5,7 +5,7 @@ signal source_changed(new_source: Source, new_id: int)
 
 enum Source {ALL, GOBLIN, PD2}
 enum GoblinSource {ALL, COLLECTION}
-enum PD2Source {ALL, SHARED, CHARACTER}
+enum PD2Source {ALL, SHARED, COMPENDIUM, CHARACTER}
 
 var _selected_source := Source.GOBLIN
 var _selected_goblin_source := GoblinSource.COLLECTION
@@ -31,15 +31,19 @@ func _update_stash_select_options() -> void:
 	var pd2_shared_stash_id := StashRegistry.get_pd2_shared_stash_id()
 	var character_names := StashRegistry.get_character_names()
 	var character_ids := StashRegistry.get_character_ids()
+	var compendium_stash_id := StashRegistry.get_compendium_stash_id()
 	
 	_pd2_select_option.add_item("All")
 	_pd2_select_option.add_item("PD2 Shared")
+	_pd2_select_option.add_item("Compendium")
+	_pd2_select_option.add_separator()
 	for i: int in character_ids.size():
 		_pd2_select_option.add_item(character_names[i])
 		_pd2_select_option.set_item_metadata(-1, character_ids[i])
 	
 	_collection_select_option.clear()
 	_collection_select_option.add_item("All")
+	_collection_select_option.add_separator()
 	var collection_ids := StashRegistry.get_goblin_collection_ids()
 	for i: int in collection_ids.size():
 		var collection_id := collection_ids[i]
@@ -62,6 +66,8 @@ func _sync_selected_options() -> void:
 			_pd2_select_option.selected = 0
 		PD2Source.SHARED:
 			_pd2_select_option.selected = 1
+		PD2Source.COMPENDIUM:
+			_pd2_select_option.selected = 2
 		PD2Source.CHARACTER:
 			for i: int in _pd2_select_option.item_count:
 				if _pd2_select_option.get_item_metadata(i) == _selected_character_id:
@@ -84,13 +90,16 @@ func _on_source_selected(option_index: int) -> void:
 
 
 func _on_pd2_option_selected(option_index: int) -> void:
-	if option_index == 0:
-		_selected_pd2_source = PD2Source.ALL
-	elif option_index == 1:
-		_selected_pd2_source = PD2Source.SHARED
-	else:
-		_selected_pd2_source = PD2Source.CHARACTER
-		_selected_character_id = _pd2_select_option.get_item_metadata(option_index)
+	match option_index:
+		0:
+			_selected_pd2_source = PD2Source.ALL
+		1:
+			_selected_pd2_source = PD2Source.SHARED
+		2:
+			_selected_pd2_source = PD2Source.COMPENDIUM
+		_:
+			_selected_pd2_source = PD2Source.CHARACTER
+			_selected_character_id = _pd2_select_option.get_item_metadata(option_index)
 	source_changed.emit()
 
 
@@ -109,6 +118,7 @@ func get_source_stash_ids() -> Array[int]:
 		SourceSelector.Source.ALL:
 			stash_ids.append_array(StashRegistry.get_all_collection_stash_ids())
 			stash_ids.append(StashRegistry.get_pd2_shared_stash_id())
+			stash_ids.append(StashRegistry.get_compendium_stash_id())
 			stash_ids.append_array(StashRegistry.get_all_character_stash_ids())
 		SourceSelector.Source.GOBLIN:
 			match _selected_goblin_source:
@@ -120,9 +130,12 @@ func get_source_stash_ids() -> Array[int]:
 			match _selected_pd2_source:
 				SourceSelector.PD2Source.ALL:
 					stash_ids.append(StashRegistry.get_pd2_shared_stash_id())
+					stash_ids.append(StashRegistry.get_compendium_stash_id())
 					stash_ids.append_array(StashRegistry.get_all_character_stash_ids())
 				SourceSelector.PD2Source.SHARED:
 					stash_ids.append(StashRegistry.get_pd2_shared_stash_id())
+				SourceSelector.PD2Source.COMPENDIUM:
+					stash_ids.append(StashRegistry.get_compendium_stash_id())
 				SourceSelector.PD2Source.CHARACTER:
 					stash_ids.append(StashRegistry.get_character_stash_id(_selected_character_id))
 	return stash_ids
@@ -136,6 +149,8 @@ func get_source_stash_type() -> StashRegistry.StashType:
 			return StashRegistry.StashType.PD2_PERSONAL
 		elif _selected_pd2_source == PD2Source.SHARED:
 			return StashRegistry.StashType.PD2_SHARED
+		elif _selected_pd2_source == PD2Source.COMPENDIUM:
+			return StashRegistry.StashType.PD2_COMPENDIUM
 	return StashRegistry.StashType.UNKNOWN
 
 
@@ -159,12 +174,8 @@ func is_source_virtual() -> bool:
 			match _selected_goblin_source:
 				SourceSelector.GoblinSource.ALL:
 					return true
-				SourceSelector.GoblinSource.COLLECTION:
-					return false
 		SourceSelector.Source.PD2:
 			match _selected_pd2_source:
 				SourceSelector.PD2Source.ALL:
 					return true
-				SourceSelector.PD2Source.SHARED, SourceSelector.PD2Source.CHARACTER:
-					return false
 	return false

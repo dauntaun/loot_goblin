@@ -20,6 +20,7 @@ func _ready() -> void:
 		button.pressed.connect(_apply_grail_filters)
 	_owned_filter.item_selected.connect(_apply_grail_filters.unbind(1))
 	_discovered_filter.item_selected.connect(_apply_grail_filters.unbind(1))
+	Grail.compendium_changed.connect(_apply_grail_filters)
 	# Setup tree
 	_tree.set_column_title(0, "◇") # ⯁ ◇ ⟡ ❖ ⬦
 	_tree.set_column_title(1, "Item")
