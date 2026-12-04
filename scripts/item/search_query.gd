@@ -146,19 +146,19 @@ class CompiledQuickFilterQuery:
 	
 	
 	func _item_matches_armor(item: D2Item, type: ArmorFilter) -> bool:
-			match type:
-				ArmorFilter.HELM: return item.item_type == "Helm"
-				ArmorFilter.CIRCLET: return item.item_type == "Circlet"
-				ArmorFilter.CHEST: return item.item_type == "Chest"
-				ArmorFilter.SHIELD: return item.item_type == "Shield"
-				ArmorFilter.GLOVES: return item.item_type == "Gloves"
-				ArmorFilter.BOOTS: return item.item_type == "Boots"
-				ArmorFilter.BELT: return item.item_type == "Belt"
-				ArmorFilter.DRUID_HELM: return item.item_type == "Druid Helm"
-				ArmorFilter.BARBARIAN_HELM: return item.item_type == "Barbarian Helm"
-				ArmorFilter.PALADIN_SHIELD: return item.item_type == "Paladin Shield"
-				ArmorFilter.NECROMANCER_SHIELD: return item.item_type == "Necromancer Shield"
-			return false
+		match type:
+			ArmorFilter.HELM: return item.item_type == "Helm"
+			ArmorFilter.CIRCLET: return item.item_type == "Circlet"
+			ArmorFilter.CHEST: return item.item_type == "Chest"
+			ArmorFilter.SHIELD: return item.item_type == "Shield"
+			ArmorFilter.GLOVES: return item.item_type == "Gloves"
+			ArmorFilter.BOOTS: return item.item_type == "Boots"
+			ArmorFilter.BELT: return item.item_type == "Belt"
+			ArmorFilter.DRUID_HELM: return item.item_type == "Druid Helm"
+			ArmorFilter.BARBARIAN_HELM: return item.item_type == "Barbarian Helm"
+			ArmorFilter.PALADIN_SHIELD: return item.item_type == "Paladin Shield"
+			ArmorFilter.NECROMANCER_SHIELD: return item.item_type == "Necromancer Shield"
+		return false
 	
 	
 	func _item_matches_misc(item: D2Item, type: MiscFilter) -> bool:
@@ -296,8 +296,12 @@ class CompiledStringQuery:
 				term = term.substr(1).strip_edges()
 				if term.is_empty():
 					continue
+			
+			var conditional := term.begins_with("?")
+			if conditional:
+				term = term.substr(1).strip_edges()
 
-			var compiled_term := _compile_single_term(term, negated)
+			var compiled_term := _compile_single_term(term, negated, conditional)
 			if compiled_term == null:
 				continue
 				
@@ -662,10 +666,10 @@ class CompiledStringQuery:
 			return found
 		return NumericExpression.matches(numeric_expression, value_sum)
 	
-	func _compile_single_term(term: String, negated: bool) -> Dictionary:
+	func _compile_single_term(term: String, negated: bool, conditional: bool) -> Dictionary:
 		var numeric_expression := NumericExpression.parse(term)
 		if numeric_expression.is_valid:
-			return { "kind": TermKind.NUMERIC, "numeric_expression": numeric_expression, "negated": negated, "complete": true}
+			return { "kind": TermKind.NUMERIC, "numeric_expression": numeric_expression, "negated": negated, "conditional": conditional, "complete": true}
 		elif term.begins_with("t:") or term.begins_with("type:"):
 			var term_complete := term.split(":", false).size() > 1
 			return { "kind": TermKind.TYPE, "value": term, "negated": negated, "complete": term_complete}
@@ -698,11 +702,20 @@ class CompiledStringQuery:
 			TermKind.TIER:
 				result = _matches_tier_filter(item, compiled_term.value)
 			TermKind.NUMERIC:
-				result = _matches_numeric_filter(item, compiled_term.numeric_expression)
+				if compiled_term.conditional and not _numeric_property_exists(item, compiled_term.numeric_expression):
+					result = true
+				else:
+					result = _matches_numeric_filter(item, compiled_term.numeric_expression)
 			
 		if compiled_term["negated"]: result = not result
 		return result
 	
+	func _numeric_property_exists(item: D2Item, expression: NumericExpression) -> bool:
+		var existence_check := NumericExpression.new()
+		existence_check.key = expression.key
+		existence_check.operator = NumericExpression.Operator.EXISTS
+
+		return _matches_numeric_filter(item, existence_check)
 	
 	func continues(previous: CompiledStringQuery) -> bool:
 		if _compiled_terms.size() != previous._compiled_terms.size():
@@ -728,6 +741,8 @@ class CompiledStringQuery:
 				if a.numeric_expression.min_value != b.numeric_expression.min_value:
 					return false
 				if a.numeric_expression.max_value != b.numeric_expression.max_value:
+					return false
+				if a.conditional != b.conditional:
 					return false
 			if not _raw_query.begins_with(previous._raw_query):
 				return false

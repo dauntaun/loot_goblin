@@ -99,7 +99,7 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer18" unique_id=1891232374]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Negate term"
+text = "Negated term"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer18" unique_id=1175377025]
 layout_mode = 2
@@ -116,6 +116,30 @@ layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_gngh3")
 text = "[term]"
+
+[node name="HBoxContainer19" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16" unique_id=1721608724]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer19" unique_id=1593891891]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Conditional term"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer19" unique_id=38102257]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 0
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer19/HBoxContainer" unique_id=1486486743]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "?"
+
+[node name="Keyword2" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer19/HBoxContainer" unique_id=1546066017]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_gngh3")
+text = "[numerical term]"
 
 [node name="HBoxContainer12" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16" unique_id=747098715]
 layout_mode = 2
