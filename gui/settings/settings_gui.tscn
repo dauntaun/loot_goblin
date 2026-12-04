@@ -150,11 +150,10 @@ size_flags_horizontal = 3
 focus_behavior_recursive = 2
 theme = SubResource("Theme_82xsv")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_1u8w0")
-current_tab = 3
+current_tab = 0
 tabs_visible = false
 
 [node name="Global" type="ScrollContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs" unique_id=465583009]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -172,7 +171,7 @@ tooltip_text = "Switch between softcore/hardcore stashes. Cannot be changed if t
 [node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Hardcore" unique_id=2012712482]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Default stash version"
+text = "Default game mode"
 
 [node name="HardcoreSelect" type="OptionButton" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Hardcore" unique_id=1457260485]
 unique_name_in_owner = true
@@ -812,6 +811,7 @@ size_flags_horizontal = 8
 text = "Cancel"
 
 [node name="Debug" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs" unique_id=1141565208]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 8
 metadata/_tab_index = 3
