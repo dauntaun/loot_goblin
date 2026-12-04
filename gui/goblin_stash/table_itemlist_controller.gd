@@ -1,7 +1,7 @@
 class_name TableItemListController
 extends BasicItemListController
 
-enum ColType {ITEM = 0, TYPE = 4, ETH = 1, CORRUPT = 2, SOCKETS = 3, BASE = 5, DMG = 6, DEF = 7, RES = 8, ILVL = 9, STASH = 10}
+enum ColType {ITEM = 0, TYPE = 5, ETH = 1, CORRUPT = 2, SOCKETS = 3, BASE = 6, DMG = 7, DEF = 8, RES = 9, ILVL = 10, STASH = 4}
 enum Highlight {NONE, HOVER, SELECTED}
 
 const COL_NAME_MAP: Dictionary[ColType, Dictionary] = {
@@ -52,8 +52,7 @@ func _init(tree: Tree) -> void:
 	_tree.set_column_expand(ColType.TYPE, true)
 	_tree.set_column_expand(ColType.BASE, true)
 	_tree.set_column_expand(ColType.STASH, true)
-	_tree.set_column_expand_ratio(ColType.ITEM, 8)
-	#_tree.set_column_expand_ratio(ColType.STASH, 0)
+	_tree.set_column_expand_ratio(ColType.ITEM, 1)
 	_tree.set_column_custom_minimum_width(ColType.ITEM, 330)
 	_tree.set_column_custom_minimum_width(ColType.TYPE, 150)
 	_tree.set_column_custom_minimum_width(ColType.BASE, 150)
