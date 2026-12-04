@@ -83,4 +83,32 @@ Example: `b: ring & r: rare & fcr & !corrupt` will match uncorrupted rare rings 
 | 20 | 50 | Name (null-terminated). First collection is always "Main"
 | 70 | ... | Beginning of contiguous item data: JM (`0x4D4A`)
 
+## **PD2 Shared (`*.stash`)**
+| Byte Offset | Size | Description |
+| --- | --- | --- |
+| 0 | 4 | Header: `0xBB55BB55`
+| 4 | 2 | File Version: `3` in S14, `2` in S13
+| 8 | 2 | File size
+| 12 | 4 | Checksum
+| 308 | 4 | Shared gold
+| 82-472 | - | Materials byte layout
+| 474 | 2 | Discovery header: gh (`0x6867`)
+| 476-537 | - | Unique discovery bitfield representing `uniqueID`
+| 732-748 | - | Set discovery bitfield representing `setID`
+| 860 | ... | Beginning of contiguous item data: JM (`0x4D4A`). Legacy files begin at 302
+
+**Note**: Items need to have their `d2location` set to `6` and `equippedID` to their stage page.
+
+
+## **PD2 Compendium (`*.compendium`)**
+| Byte Offset | Size | Description |
+| --- | --- | --- |
+| 0 | 4 | Header: `0xBC55BC55`
+| 4 | 2 | File Version: `1`
+| 8 | 2 | File size
+| 12 | 4 | Checksum
+| 16 | ... | Beginning of contiguous item data: JM (`0x4D4A`)
+
+**Note**: Items need to have their `d2location` set to `7` and `equippedID` to `0`.
+
 See [d2itemreader](https://squeek502.github.io/d2itemreader/formats/d2.html) for general info on parsing D2 save files
