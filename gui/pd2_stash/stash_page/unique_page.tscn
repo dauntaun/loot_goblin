@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8mt6dmm75m0e"]
 
 [ext_resource type="Script" uid="uid://p77q6se35ggj" path="res://gui/pd2_stash/stash_page/compendium_page_gui.gd" id="1_xm31j"]
-[ext_resource type="Script" uid="uid://c1i44eebtrmdq" path="res://gui/goblin_stash/tooltip_tree.gd" id="2_88m1o"]
+[ext_resource type="Script" uid="uid://c1i44eebtrmdq" path="res://gui/goblin_stash/item_tree.gd" id="2_88m1o"]
 [ext_resource type="StyleBox" uid="uid://cbkqi01e5m4wf" path="res://gui/resources/custom_theme/section_title_stylebox.tres" id="2_u4iab"]
 [ext_resource type="PackedScene" uid="uid://y4y8qyd5oc7f" path="res://gui/goblin_stash/page_controls.tscn" id="3_m5e5s"]
 
@@ -13,7 +13,6 @@
 
 [node name="UniquePage" type="PanelContainer" unique_id=897256637 node_paths=PackedStringArray("main_filters")]
 custom_minimum_size = Vector2(400, 631)
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -950.0
