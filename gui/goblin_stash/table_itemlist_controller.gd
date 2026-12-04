@@ -28,7 +28,7 @@ var _sort_column: ColType = ColType.ITEM
 var _sort_ascending: bool = true
 var _item_map: Dictionary[D2Item, TreeItem]
 
-var _tree: Tree
+var _tree: ItemTree
 var _hovered_row: TreeItem
 
 var _selection_anchor: TreeItem
@@ -120,6 +120,7 @@ func accept_sort(sort_key: ItemSorter.SortKey, sort_ascending: bool) -> void:
 
 
 func rebuild_display(items: Array[D2Item]) -> void:
+	_tree.clear_row_outlines()
 	_selected_rows.clear()
 	_selection_anchor = null
 	_hovered_row = null
@@ -182,6 +183,8 @@ func _create_row(item: D2Item) -> void:
 	row.set_text_alignment(ColType.ILVL, HORIZONTAL_ALIGNMENT_CENTER)
 
 	_apply_sort_column_highlight(row)
+	if ItemRegistry.is_item_transfer_pending(item.item_id):
+		_tree.add_row_outline(row)
 	
 	for socketed_item: D2Item in item.socketed_items:
 		var child: TreeItem = row.create_child()

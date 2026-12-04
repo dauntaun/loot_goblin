@@ -112,7 +112,7 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.8, 0.33600003, 0.33600003, 1)
+border_color = Color(0.8, 0.3372549, 0.3372549, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhbqt"]
 content_margin_left = 4.0

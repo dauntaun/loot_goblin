@@ -1,9 +1,20 @@
+class_name ItemTree
 extends Tree
+
+const ROW_OUTLINE_COLOR := Color(0.8, 0.337, 0.337)
+
+var _pending_rows: Array[TreeItem]
 
 
 func _ready() -> void:
 	mouse_exited.connect(TooltipHandler.hide_tooltip)
 	focus_exited.connect(TooltipHandler.hide_tooltip)
+
+
+func _draw() -> void:
+	for row: TreeItem in _pending_rows:
+		var rect := get_item_area_rect(row, 4)
+		draw_rect(rect, ROW_OUTLINE_COLOR, false, 2.0)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -18,6 +29,16 @@ func _gui_input(event: InputEvent) -> void:
 				TooltipHandler.hide_tooltip()
 	else:
 		TooltipHandler.hide_tooltip()
+
+
+func add_row_outline(row: TreeItem) -> void:
+	if not _pending_rows.has(row):
+		_pending_rows.append(row)
+	queue_redraw()
+
+
+func clear_row_outlines() -> void:
+	_pending_rows.clear()
 
 
 func get_item_at_mouse_pos(pos: Vector2) -> D2Item:
