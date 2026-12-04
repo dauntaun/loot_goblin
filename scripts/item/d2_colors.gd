@@ -33,8 +33,6 @@ static func get_item_color(item: D2Item) -> Color:
 			elif item.is_ethereal or item.total_sockets > 0:
 				return COLOR_GRAY
 			elif item.is_misc:
-				if item.is_rune:
-					return COLOR_CRAFTED
 				var item_code := item.code_string
 				if item_code in orange_item_codes:
 					return COLOR_CRAFTED

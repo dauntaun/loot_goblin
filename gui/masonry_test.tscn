@@ -9,16 +9,18 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -466.0
+offset_bottom = -251.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1516573929]
 layout_mode = 0
-offset_right = 587.0
-offset_bottom = 402.0
+offset_right = 628.0
+offset_bottom = 373.0
 
 [node name="MosaicContainer" type="Container" parent="PanelContainer" unique_id=1692589411]
-custom_minimum_size = Vector2(0, 398)
+custom_minimum_size = Vector2(0, 244)
 layout_mode = 2
 script = ExtResource("1_uecua")
 metadata/_custom_type_script = "uid://2jh0bl5elah8"

@@ -1580,6 +1580,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("8_1u8w0")
+column_mode = 1
 minimum_column_width = 300
 metadata/_custom_type_script = "uid://2jh0bl5elah8"
 
