@@ -651,12 +651,16 @@ class CompiledStringQuery:
 					return NumericExpression.matches(numeric_expression, prop.params[1])
 		return false
 	
-	func _matches_property_pseudo(item: D2Item, numeirc_expression: NumericExpression, stat_ids: Array[int]) -> bool:
+	func _matches_property_pseudo(item: D2Item, numeric_expression: NumericExpression, stat_ids: Array[int]) -> bool:
 		var value_sum := 0
+		var found: bool
 		for prop: Dictionary in item.all_properties:
 			if prop.stat_id in stat_ids:
+				found = true
 				value_sum += prop.params[0]
-		return NumericExpression.matches(numeirc_expression, value_sum)
+		if numeric_expression.operator == NumericExpression.Operator.EXISTS:
+			return found
+		return NumericExpression.matches(numeric_expression, value_sum)
 	
 	func _compile_single_term(term: String, negated: bool) -> Dictionary:
 		var numeric_expression := NumericExpression.parse(term)
