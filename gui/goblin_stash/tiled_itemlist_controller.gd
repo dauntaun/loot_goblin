@@ -68,6 +68,25 @@ func _create_item_panel(item: D2Item) -> void:
 	tooltip.custom_minimum_size.y = 100
 	tooltip.mouse_filter = Control.MOUSE_FILTER_PASS
 	button.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_ENABLED
+	if item.is_transfer_pending:
+		var new_stylebox_normal := StyleBoxFlat.new()
+		new_stylebox_normal.bg_color = Color.TRANSPARENT
+		new_stylebox_normal.border_width_top = 2
+		new_stylebox_normal.border_width_bottom = 2
+		new_stylebox_normal.border_width_left = 2
+		new_stylebox_normal.border_width_right = 2
+		new_stylebox_normal.content_margin_bottom = 2
+		new_stylebox_normal.content_margin_top = 2
+		new_stylebox_normal.content_margin_left = 2
+		new_stylebox_normal.content_margin_right = 2
+		new_stylebox_normal.border_color = ItemTree.ROW_OUTLINE_COLOR
+		tooltip.add_theme_stylebox_override("panel", new_stylebox_normal)
+
+
+func clear_custom_draw() -> void:
+	var empty := StyleBoxEmpty.new()
+	for tooltip: ItemTooltip in _container.get_children():
+		tooltip.add_theme_stylebox_override("panel", empty)
 
 
 func _monitor_double_click(event: InputEvent) -> void:

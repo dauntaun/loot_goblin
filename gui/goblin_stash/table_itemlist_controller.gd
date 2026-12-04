@@ -127,6 +127,10 @@ func rebuild_display(items: Array[D2Item]) -> void:
 		_create_row(item)
 
 
+func clear_custom_draw() -> void:
+	_tree.clear_custom_draw()
+
+
 func clear_selection() -> void:
 	_clear_manual_selection()
 	_selection_anchor = null

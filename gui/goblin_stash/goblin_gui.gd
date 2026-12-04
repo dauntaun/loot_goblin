@@ -51,7 +51,7 @@ func _ready() -> void:
 	_quick_filters.quick_filter_reset.connect(_on_quick_filters_reset)
 	# Setup remaining
 	CommandQueue.queue_undone.connect(_reset_page_and_refresh_filters)
-	CommandQueue.queue_committed.connect(func(): _table_controller._tree.clear_custom_draw())
+	CommandQueue.queue_committed.connect(func(): _current_itemlist_controller.clear_custom_draw())
 	StashRegistry.registration_completed.connect(_init_stash)
 	StashRegistry.collections_changed.connect(_source_selector.select_default_source)
 	ItemSelection.items_transferred.connect(_on_items_transferred)
