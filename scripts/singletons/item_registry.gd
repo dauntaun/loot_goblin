@@ -14,7 +14,7 @@ func get_item_view_stash_id(item_id: int) -> int:
 	return item_view_register[item_id]
 
 
-func is_item_transfer_pending(item_id: int) -> bool:
+func is_stash_transfer_pending(item_id: int) -> bool:
 	return item_data_register[item_id] != item_view_register[item_id]
 
 

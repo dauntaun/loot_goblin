@@ -117,6 +117,7 @@ var item_name: String
 
 var start_offset: int
 var length: int
+var is_transfer_pending: bool
 
 
 func get_runes_string() -> String:

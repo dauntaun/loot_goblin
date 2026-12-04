@@ -176,7 +176,7 @@ func _create_row(item: D2Item) -> void:
 	row.set_text_alignment(ColType.DEF, HORIZONTAL_ALIGNMENT_CENTER)
 	row.set_text_alignment(ColType.RES, HORIZONTAL_ALIGNMENT_CENTER)
 	row.set_text_alignment(ColType.ILVL, HORIZONTAL_ALIGNMENT_CENTER)
-	if ItemRegistry.is_item_transfer_pending(item.item_id):
+	if item.is_transfer_pending:
 		_tree.add_row_outline(row)
 	
 	for socketed_item: D2Item in item.socketed_items:

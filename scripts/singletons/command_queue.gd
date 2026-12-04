@@ -483,6 +483,7 @@ class ItemTransferCommand extends BasicCommand:
 		if destination_placement:
 			destination_placement.apply_to_item(item)
 		destination_view.add_item(item)
+		item.is_transfer_pending = true
 	
 	
 	func undo_move_view() -> void:
@@ -491,6 +492,7 @@ class ItemTransferCommand extends BasicCommand:
 		# Restore position
 		source_placement.apply_to_item(item)
 		source_view.add_item(item)
+		item.is_transfer_pending = false
 	
 	
 	func execute_move_data() -> void:
@@ -499,6 +501,7 @@ class ItemTransferCommand extends BasicCommand:
 			destination_data.add_item_bytes(item, item_bytes)
 		if not source_placement.matches_item(item):
 			destination_data.write_current_item_position(item)
+		item.is_transfer_pending = false
 	
 	
 	func validate_move_data() -> bool:
