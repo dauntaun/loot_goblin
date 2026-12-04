@@ -1,9 +1,17 @@
 class_name ItemTree
 extends Tree
 
+enum Highlight { NONE, HOVER, SELECTED }
+
 const ROW_OUTLINE_COLOR := Color(0.8, 0.337, 0.337)
 
-var _pending_rows: Array[TreeItem]
+const SORT_COLUMN_HIGHLIGHT: Color = Color(0.808, 0.847, 0.922, 0.027)
+const SELECTED_ROW_COLOR := Color("71717198")
+const HOVERED_ROW_COLOR := Color("ffffff12")
+
+var sort_column: int
+var _row_outlines: Array[TreeItem]
+var _row_highlights: Dictionary[TreeItem, Highlight]
 
 
 func _ready() -> void:
@@ -12,9 +20,34 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	for row: TreeItem in _pending_rows:
+	# Row outline
+	for row: TreeItem in _row_outlines:
 		var rect := get_item_area_rect(row, 4)
 		draw_rect(rect, ROW_OUTLINE_COLOR, false, 2.0)
+	
+	# Sort column accent
+	var x := -get_scroll().x
+	for col: int in range(sort_column):
+		x += get_column_width(col)
+	var sort_width := get_column_width(sort_column)
+	var visible_rect := Rect2(
+		Vector2(x, 0),
+		Vector2(sort_width, size.y))
+	draw_rect(visible_rect, SORT_COLUMN_HIGHLIGHT)
+	
+	# Row highlights
+	for row: TreeItem in _row_highlights:
+		if not row or not row.is_visible():
+			continue
+		var color: Color
+		match _row_highlights[row]:
+			Highlight.HOVER:
+				color = HOVERED_ROW_COLOR
+			Highlight.SELECTED:
+				color = SELECTED_ROW_COLOR
+			_:
+				continue
+		draw_rect(get_item_area_rect(row), color)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -32,13 +65,23 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func add_row_outline(row: TreeItem) -> void:
-	if not _pending_rows.has(row):
-		_pending_rows.append(row)
+	if not _row_outlines.has(row):
+		_row_outlines.append(row)
 	queue_redraw()
 
 
-func clear_row_outlines() -> void:
-	_pending_rows.clear()
+func clear_custom_draw() -> void:
+	_row_outlines.clear()
+	_row_highlights.clear()
+	queue_redraw()
+
+
+func set_row_highlight(row: TreeItem, highlight: Highlight) -> void:
+	if highlight == Highlight.NONE:
+		_row_highlights.erase(row)
+	else:
+		_row_highlights[row] = highlight
+	queue_redraw()
 
 
 func get_item_at_mouse_pos(pos: Vector2) -> D2Item:

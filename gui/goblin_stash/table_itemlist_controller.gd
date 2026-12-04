@@ -2,7 +2,6 @@ class_name TableItemListController
 extends BasicItemListController
 
 enum ColType {ITEM = 0, TYPE = 5, ETH = 1, CORRUPT = 2, SOCKETS = 3, BASE = 6, DMG = 7, DEF = 8, RES = 9, ILVL = 10, STASH = 4}
-enum Highlight {NONE, HOVER, SELECTED}
 
 const COL_NAME_MAP: Dictionary[ColType, Dictionary] = {
 	ColType.ITEM: {"col_name": "Item", "sort_key": ItemSorter.SortKey.NAME},
@@ -17,14 +16,10 @@ const COL_NAME_MAP: Dictionary[ColType, Dictionary] = {
 	ColType.ILVL: {"col_name": "iLvl", "sort_key": ItemSorter.SortKey.ILVL},
 	ColType.STASH: {"col_name": "Stash", "sort_key": ItemSorter.SortKey.STASH},
 }
-const SORT_COLUMN_HIGHLIGHT: Color = Color(0.808, 0.847, 0.922, 0.027)
 
-const SELECTED_ROW_COLOR := Color("71717198")
-const HOVERED_ROW_COLOR := Color("ffffff12")
 const NORMAL_FONT_COLOR := Color("#b3b3b3")
 const SELECTED_FONT_COLOR := Color("dfdfdf")
 
-var _sort_column: ColType = ColType.ITEM
 var _sort_ascending: bool = true
 var _item_map: Dictionary[D2Item, TreeItem]
 
@@ -82,12 +77,12 @@ func _gui_input(event: InputEvent) -> void:
 		if _hovered_row != new_row:
 			if _hovered_row:
 				if _selected_rows.has(_hovered_row):
-					_highlight_row(_hovered_row, Highlight.SELECTED)
+					_highlight_row(_hovered_row, ItemTree.Highlight.SELECTED)
 				else:
-					_highlight_row(_hovered_row, Highlight.NONE)
+					_highlight_row(_hovered_row, ItemTree.Highlight.NONE)
 		if new_row:
 			if not _selected_rows.has(new_row):
-				_highlight_row(new_row, Highlight.HOVER)
+				_highlight_row(new_row, ItemTree.Highlight.HOVER)
 		_hovered_row = new_row
 
 
@@ -98,7 +93,7 @@ func get_control() -> Control:
 func _on_column_clicked(col_index: int, _mouse_button: int) -> void:
 	var sort_key: ItemSorter.SortKey = COL_NAME_MAP[col_index]["sort_key"]
 	var sort_ascending := true
-	if col_index == _sort_column:
+	if col_index == _tree.sort_column:
 		sort_ascending = not _sort_ascending
 	sort_requested.emit(sort_key, sort_ascending)
 
@@ -108,19 +103,19 @@ func _on_mouse_exited() -> void:
 		if _selected_rows.has(_hovered_row):
 			return
 		else:
-			_highlight_row(_hovered_row, Highlight.NONE)
+			_highlight_row(_hovered_row, ItemTree.Highlight.NONE)
 
 
 func accept_sort(sort_key: ItemSorter.SortKey, sort_ascending: bool) -> void:
 	_sort_ascending = sort_ascending
 	for col: ColType in COL_NAME_MAP:
 		if COL_NAME_MAP[col].sort_key == sort_key:
-			_sort_column = col
+			_tree.sort_column = col
 	_update_column_titles()
 
 
 func rebuild_display(items: Array[D2Item]) -> void:
-	_tree.clear_row_outlines()
+	_tree.clear_custom_draw()
 	_selected_rows.clear()
 	_selection_anchor = null
 	_hovered_row = null
@@ -181,8 +176,6 @@ func _create_row(item: D2Item) -> void:
 	row.set_text_alignment(ColType.DEF, HORIZONTAL_ALIGNMENT_CENTER)
 	row.set_text_alignment(ColType.RES, HORIZONTAL_ALIGNMENT_CENTER)
 	row.set_text_alignment(ColType.ILVL, HORIZONTAL_ALIGNMENT_CENTER)
-
-	_apply_sort_column_highlight(row)
 	if ItemRegistry.is_item_transfer_pending(item.item_id):
 		_tree.add_row_outline(row)
 	
@@ -197,38 +190,17 @@ func _create_row(item: D2Item) -> void:
 func _update_column_titles() -> void:
 	for col: int in ColType.values():
 		var col_name: String = COL_NAME_MAP[col]["col_name"]
-		if col == _sort_column:
+		if col == _tree.sort_column:
 			col_name += " ▲" if _sort_ascending else " ▼"
 		_tree.set_column_title(col, col_name)
 
 
-func _apply_sort_column_highlight(row: TreeItem) -> void:
-	for col: int in ColType.values():
-		if col == _sort_column:
-			row.set_custom_bg_color(col, SORT_COLUMN_HIGHLIGHT)
-		else:
-			row.clear_custom_bg_color(col)
-
-
-func _highlight_row(row: TreeItem, highlight: Highlight) -> void:
-	var row_color: Color
-	match highlight:
-		Highlight.NONE:
-			row_color = Color.TRANSPARENT
-		Highlight.HOVER:
-			row_color = HOVERED_ROW_COLOR
-		Highlight.SELECTED:
-			row_color = SELECTED_ROW_COLOR
+func _highlight_row(row: TreeItem, highlight: ItemTree.Highlight) -> void:
+	_tree.set_row_highlight(row, highlight)
 	var row_font_color: Color = SELECTED_FONT_COLOR if highlight else NORMAL_FONT_COLOR
-	
 	for col: int in ColType.values():
-		if col == _sort_column:
-			row.set_custom_bg_color(col, row_color.blend(SORT_COLUMN_HIGHLIGHT))
-		else:
-			row.set_custom_bg_color(col, row_color)
 		if col != ColType.ITEM and col != ColType.CORRUPT:
 			row.set_custom_color(col, row_font_color)
-
 
 
 func _handle_row_selection(row: TreeItem, event: InputEventMouseButton) -> void:
@@ -254,11 +226,11 @@ func _toggle_row_selection(row: TreeItem) -> void:
 
 func _set_row_selected(row: TreeItem, selected: bool) -> void:
 	if selected:
-		_highlight_row(row, Highlight.SELECTED)
+		_highlight_row(row, ItemTree.Highlight.SELECTED)
 		if not _selected_rows.has(row):
 			_selected_rows.append(row)
 	else:
-		_highlight_row(row, Highlight.NONE)
+		_highlight_row(row, ItemTree.Highlight.NONE)
 		_selected_rows.erase(row)
 
 
