@@ -1,66 +1,86 @@
 # Loot Goblin
-Item muler designed to work with PD2 singleplayer. Provides an infinite and filterable storage for items.
+**Updated to work with Season 14**
 
-## **Warning experimental software**
-Always keep a separate backup of your PD2 data:
-- `pd2_shared.stash` and/or `pd2_hc_shared.stash`
-- Any character files `.d2s`
-- Any PlugY files `.d2x`, `.sss`
-- Easiest is to copy the entire `Save` folder
+Stash manager for Project Diablo II singleplayer. Main features:
+- Store an infinite amount of items offline
+- View, search and filter items across all saves files
+- Transfer items between save files
+- Import items from PlugY
 
-Loot Goblin only writes to `pd2_shared.stash` and keeps the 5 most recent backups by default in:
-
-`%Appdata%/Roaming/Godot/app_userdata/Loot Goblin/backups/`
-
-Always confirm ingame that items have been moved correctly when retrieving them from the stash.
-If you find that an item:
-- Didnt move at all
-- Moved to a different stash page or position than intended
-  
-You should restore both `goblin_stash.gstash` and `pd2_shared.stash` from a previous backup (these can be imported into Loot Goblin for preview). 
+Supported save files:
+- Read/Write:
+   - Goblin: `*.gstash)`
+   - PD2 shared (shared pages 1-9): `*.stash`
+   - PD2 compendium (unique and set pages): `.compendium`
+   - D2 character (personal page, character and mercenary): `*.d2s`
+- Read-only:
+   - PlugY personal: `*.d2x`
+   - PlugY shared: `*.sss`
 
 ## Setup
-When starting for the first time, choose the PD2 save file location (the `Save` folder in the Diablo II installation containing `pd2_shared.stash`). The last shared stash page will be used by default for importing/exporting items. You can choose to automatically store the items from this page to the main stash whenever Loot Goblin is started or reloaded.
 
-## Important
-Loot Goblin is designed to mule items out of game with Diablo II closed. Logging into a character in Diablo II with Loot Goblin open leads to desync as the save file gets read/written by the game. You will be prompted to reload if this occurs. If you want to have Loot Goblin running with the game you should **always** reload after entering/exiting a game with a character.
+**!!! Important !!!**
 
-Its always safe to transfer items when:
-- Out of game (Diablo II closed, Loot Goblin open)
+```
+Diablo II needs to be closed or in the main menu / character select for save files to stay in sync in Loot Goblin
 
-When both Diablo II and Loot Goblin are running:
-- In D2 main menu*
-- In D2 character select screen*
-- *Save files must be reloaded in Loot Goblin if a character enters/exits a game
+Diablo II reads save files into memory when entering a game and re-writes them when exiting
 
-Its never safe to transfer items when:
-- In game / in town with a character
-- After exiting a game and not reloading/restarting Loot Goblin
+Outside changes made in Loot Goblin will be overwritten by Diablo II while the game is running
+
+When Loot Goblin detects outside changes to loaded save files, exit the game and reload Loot Goblin
+
+```
+
+Choose the PD2 save folder location in settings (`Save` folder in the Diablo II installation containing `pd2_shared.stash`). Choose which stash page should be selected by default and whether to automatically store items from this page on startup.
+
+Softcore/Hardcore is toggled in the settings to load the appropriate save files. Loot Goblin also keeps a separate file per game mode.
+
+Goblin save files are stored in:
+`%Appdata%/Roaming/Godot/app_userdata/Loot Goblin`
+
+Automatic backups are stored in:
+`%Appdata%/Roaming/Godot/app_userdata/Loot Goblin/backups`
+
 
 # Filtering
-Typing in the search bar will by default match:
+Sidebar filters can be combined with the search bar. Search queries will by default string match
 - Item name (e.g "The Vile Husk")
 - Item base name (e.g "Balrog Sword")
 - Item base type (e.g "Sword")
 - Any magical properties (e.g "Enhanced Damage")
 
-Additionally you can search with the following tags:
-- `sockets:` or `s:` will match the number of sockets. Ranges can be provided: `s: 3-5` will match between 3 and 5 sockets
-- `type:` or `t:` will only match the base type
-- `rarity:` or `r:` will only match the rarity (e.g. "Unique")
+Loot Goblin uses a simple query language for more control:
 
-Its possible to combine and negate terms with `&` and `!`. 
+- Terms can be combined with `&`, and negated with `!`
+- `sock:` or `s:` will match the number of sockets. `s: 3-5` will match between 3 and 5 sockets
+- `type:` or `t:` will string match the item type
+- `base:` or `b:` will string match the item base
+- `rarity:` or `r:` will string match the item rarity (e.g. "Unique")
+- `tier:` will match the item tier (e.g "Exceptional")
+- Properties can be matched with specific keywords (`Ctrl+H` shortcut brings up more info)
+  - Example: `ed>100` will match any item with more than 100% Enhanced Damage
 
-For example: `t: ring & r: rare & faster cast rate & !corrupt` will match all uncorrupted rare rings with FCR.
+Combining multiple terms allows filtering for specific items
 
-# PlugY import
-Its possible to import personal/shared pages from PlugY using the importer under settings. However, items cannot be exported back to PlugY currently. You must save the stash after performing an import.
+Example: `b: ring & r: rare & fcr & !corrupt` will match uncorrupted rare rings with faster cast rate
 
-# Read only stashes
-Character files are currently read only. The items are displayed, but can not be selected or moved. This includes:
-- The character personal page (P)
-- The PD2 materials page (M)
-- The character inventory, equipment, cube and mercenary items
+# File Format
 
-# Softcore / Hardcore
-Loot Goblin maintains separate save files for the two gamemodes. Switching to hardcore will attempt to load `pd2_hc_shared.stash` instead of `pd2_shared.stash` in the PD2 folder.
+## **Goblin (`*.gstash`)**
+
+| Byte Offset | Size | Description |
+| --- | --- | --- |
+| 0 | 4 | Header: GOB (`0x00424F47`)
+| 4 | 2 | File Version: `1`
+| 48 | 2 | Collection count
+| 50 | ... | Beginning of collection data
+
+## Collection (offsets relative to start)
+| Byte Offset | Size | Description
+| --- | --- | --- |
+| 0 | 2 | Header: CG (`0x4743`)
+| 20 | 50 | Name (null-terminated). First collection is always "Main"
+| 70 | ... | Beginning of contiguous item data: JM (`0x4D4A`)
+
+See [d2itemreader](https://squeek502.github.io/d2itemreader/formats/d2.html) for general info on parsing D2 save files
