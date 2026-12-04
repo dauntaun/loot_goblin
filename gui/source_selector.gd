@@ -142,15 +142,18 @@ func get_source_stash_ids() -> Array[int]:
 
 
 func get_source_stash_type() -> StashRegistry.StashType:
-	if _selected_source == Source.GOBLIN and _selected_goblin_source == GoblinSource.COLLECTION:
-		return StashRegistry.StashType.GOBLIN
-	elif _selected_source == Source.PD2:
-		if _selected_pd2_source == PD2Source.CHARACTER:
-			return StashRegistry.StashType.PD2_PERSONAL
-		elif _selected_pd2_source == PD2Source.SHARED:
-			return StashRegistry.StashType.PD2_SHARED
-		elif _selected_pd2_source == PD2Source.COMPENDIUM:
-			return StashRegistry.StashType.PD2_COMPENDIUM
+	match _selected_source:
+		Source.ALL, Source.GOBLIN:
+			return StashRegistry.StashType.GOBLIN
+		Source.PD2:
+			match _selected_pd2_source:
+				PD2Source.ALL, PD2Source.SHARED:
+					return StashRegistry.StashType.PD2_SHARED
+				PD2Source.CHARACTER:
+					return StashRegistry.StashType.PD2_PERSONAL
+				PD2Source.COMPENDIUM:
+					return StashRegistry.StashType.PD2_COMPENDIUM
+					
 	return StashRegistry.StashType.UNKNOWN
 
 
