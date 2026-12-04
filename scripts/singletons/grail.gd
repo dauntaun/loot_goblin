@@ -35,8 +35,10 @@ func update_grail() -> void:
 	if StashRegistry.is_compendium_registered():
 		var stash_id := StashRegistry.get_compendium_stash_id()
 		var compendium_view := StashRegistry.get_stash_view(stash_id)
-		compendium_view.item_added.connect(_on_item_added_to_compendium)
-		compendium_view.item_removed.connect(_on_item_removed_from_compendium)
+		if not compendium_view.item_added.is_connected(_on_item_added_to_compendium):
+			compendium_view.item_added.connect(_on_item_added_to_compendium)
+		if not compendium_view.item_removed.is_connected(_on_item_removed_from_compendium):
+			compendium_view.item_removed.connect(_on_item_removed_from_compendium)
 		for item: D2Item in compendium_view.get_items():
 			match item.rarity:
 				D2Item.ItemRarity.UNIQUE:
