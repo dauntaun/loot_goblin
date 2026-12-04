@@ -37,6 +37,7 @@ const FILE_FONT = preload("uid://cen8snwgwauy1")
 @onready var _choose_auto_retrieve: CheckBox = %AutoRetrieve
 @onready var _choose_hardcore: OptionButton = %HardcoreSelect
 @onready var _choose_collection: OptionButton = %CollectionSelect
+@onready var _choose_goblin_source: OptionButton = %GoblinSourceSelect
 @onready var _choose_source: OptionButton = %SourceSelect
 @onready var _choose_load_characters: CheckBox = %LoadCharacters
 @onready var _choose_load_shared: CheckBox = %LoadShared
@@ -85,6 +86,7 @@ func _ready() -> void:
 	_choose_hardcore.item_selected.connect(GlobalSettings.update_setting.bind("hardcore_shared_stash"))
 	_choose_source.item_selected.connect(GlobalSettings.update_setting.bind("default_source"))
 	_choose_collection.item_selected.connect(GlobalSettings.update_setting.bind("default_collection"))
+	_choose_goblin_source.item_selected.connect(GlobalSettings.update_setting.bind("default_goblin_source"))
 	_choose_load_characters.toggled.connect(GlobalSettings.update_setting.bind("load_characters"))
 	_choose_load_shared.toggled.connect(GlobalSettings.update_setting.bind("load_pd2_shared"))
 	_choose_load_compendium.toggled.connect(GlobalSettings.update_setting.bind("load_compendium"))
@@ -171,6 +173,7 @@ func _sync_character_file_labels() -> void:
 func sync_controls_with_settings() -> void:
 	_choose_source.selected = GlobalSettings.default_source
 	_choose_collection.selected = GlobalSettings.default_collection
+	_choose_goblin_source.selected = GlobalSettings.default_goblin_source
 	_choose_instant_search.button_pressed = GlobalSettings.instant_search
 	_choose_goblin_tooltips.button_pressed = GlobalSettings.show_goblin_tooltips
 	_choose_pd2_tooltips.button_pressed = GlobalSettings.show_pd2_tooltips

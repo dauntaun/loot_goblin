@@ -158,7 +158,8 @@ func get_source_stash_type() -> StashRegistry.StashType:
 
 
 func select_default_source() -> void:
-	_selected_source = GlobalSettings.default_source as SourceSelector.Source
+	_selected_source = GlobalSettings.default_source as Source
+	_selected_goblin_source = GlobalSettings.default_goblin_source as GoblinSource
 	var collection_ids := StashRegistry.get_goblin_collection_ids()
 	if collection_ids.size() - 1 >= GlobalSettings.default_collection:
 		_selected_collection_id = collection_ids[GlobalSettings.default_collection]

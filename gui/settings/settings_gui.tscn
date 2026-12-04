@@ -241,6 +241,32 @@ item_count = 1
 popup/item_0/text = "Main"
 popup/item_0/id = 0
 
+[node name="Collection2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global" unique_id=1666222592]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+tooltip_text = "Which Goblin source is selected at startup"
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Collection2" unique_id=1867851908]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Default Goblin source"
+
+[node name="GoblinSourceSelect" type="OptionButton" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Collection2" unique_id=454389283]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme = SubResource("Theme_82xsv")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cegan")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_82xsv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_getpj")
+selected = 1
+item_count = 2
+popup/item_0/text = "All"
+popup/item_0/id = 0
+popup/item_1/text = "Collection"
+popup/item_1/id = 1
+
 [node name="LoadGoblin" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global" unique_id=705526044]
 layout_mode = 2
 tooltip_text = "Load Goblin stash on startup"

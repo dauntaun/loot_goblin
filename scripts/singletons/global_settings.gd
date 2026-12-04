@@ -25,7 +25,8 @@ const DEFAULT_BACKGROUND_COLOR := Color("#4f4770")
 const SETTINGS := {
 	# Global
 	"default_collection": {"section": GLOBAL_SECTION, "default": 0},
-	"default_source": {"section": GLOBAL_SECTION, "default": 1},
+	"default_source": {"section": GLOBAL_SECTION, "default": 1, "min": 0, "max": 2},
+	"default_goblin_source": {"section": GLOBAL_SECTION, "default": 1, "min": 0, "max": 1},
 	"load_goblin": {"section": GLOBAL_SECTION, "default": true},
 	"instant_search": {"section": GLOBAL_SECTION, "default": true},
 	"show_goblin_tooltips": {"section": GLOBAL_SECTION, "default": true},
@@ -52,6 +53,7 @@ var force_update_cache := false
 # Setting vars
 var default_source: int
 var default_collection: int
+var default_goblin_source: int
 var load_goblin: bool
 var max_backups: int
 var instant_search: bool
