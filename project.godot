@@ -20,7 +20,7 @@ run/main_scene="uid://ckmt0c6qmydh5"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/low_processor_mode=true
 boot_splash/show_image=false
-config/icon="uid://bjhh8kuw5nerm"
+config/icon="uid://dj8o6ueryax07"
 
 [audio]
 
