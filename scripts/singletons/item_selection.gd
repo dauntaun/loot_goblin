@@ -14,7 +14,7 @@ signal items_transferred(to_stash_id: int)
 signal stash_cleared
 signal plugy_imported
 
-enum SelectionTransferOutcome {NOT_ALLOWED, ALLOWED, QUEUE_BLOCKED, NO_ITEMS, NO_SPACE, SAME_DESTINATION, NO_DESTINATION, VIRTUAL_STASH}
+enum SelectionTransferOutcome {NOT_ALLOWED, ALLOWED, QUEUE_BLOCKED, NO_ITEMS, NO_SPACE, SAME_DESTINATION, NO_DESTINATION}
 
 # Source state
 var _virtual_stash: bool
@@ -162,8 +162,6 @@ func can_transfer_selection() -> bool:
 
 func get_transfer_selection_outcome() -> SelectionTransferOutcome:
 	# Generic checks
-	if _virtual_stash:
-		return SelectionTransferOutcome.VIRTUAL_STASH
 	if not StashRegistry.has_stash(_destination_stash_id):
 		return SelectionTransferOutcome.NO_DESTINATION
 	if CommandQueue.is_command_queue_blocked():

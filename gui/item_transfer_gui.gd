@@ -111,10 +111,6 @@ func _update_transfer_button() -> void:
 		ItemSelection.SelectionTransferOutcome.SAME_DESTINATION:
 			transfer_button.tooltip_text = "Cannot send to same stash"
 			transfer_button.disabled = true
-		ItemSelection.SelectionTransferOutcome.VIRTUAL_STASH:
-			transfer_button.text = "Disabled"
-			transfer_button.tooltip_text = "Cannot send to/from virtual source"
-			transfer_button.disabled = true
 		_:
 			transfer_button.tooltip_text = "Cannot send"
 			transfer_button.disabled = true
