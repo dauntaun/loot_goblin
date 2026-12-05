@@ -143,9 +143,9 @@ const RENAME_TYPES: Dictionary[String, String] = {
 	"Small Charm": "Charm",
 	"Large Charm": "Charm",
 	"Medium Charm": "Charm",
-	"Ring": "Jewelry",
-	"Amulet": "Jewelry",
-	"Amulet [S]": "Jewelry",
+	"Ring": "Ring",
+	"Amulet": "Amulet",
+	"Amulet [S]": "Amulet",
 	"Belt [S]": "Belt",
 	"Crossbow Quiver": "Bolts",
 	"Bow Quiver": "Arrows",
@@ -509,7 +509,7 @@ func _build_database() -> void:
 				has_indestruct = true
 		var type := get_item_type(code_string)
 		set_entry.item_type = type
-		eth_possible = has_eth or (not has_indestruct) and not type in ["Bow", "Amazon Bow", "Crossbow", "Jewelry", "Charm"]
+		eth_possible = has_eth or (not has_indestruct) and not type in ["Bow", "Amazon Bow", "Crossbow", "Ring", "Amulet", "Charm"]
 		set_entry.eth_possible = eth_possible
 		set_entry.txt_id = set_id
 		set_entry.item_name = localize(row["index"])
@@ -593,7 +593,7 @@ func _build_database() -> void:
 				break
 			elif prop_string == "indestruct":
 				has_indestruct = true
-		eth_possible = has_eth or (not has_indestruct) and not type in ["Bow", "Amazon Bow", "Crossbow", "Jewelry", "Charm"]
+		eth_possible = has_eth or (not has_indestruct) and not type in ["Bow", "Amazon Bow", "Crossbow", "Ring", "Amulet", "Charm"]
 		unique_entry.eth_possible = eth_possible
 		unique_entry.txt_id = unique_id
 		unique_entry.item_name = localize(row["index"])
