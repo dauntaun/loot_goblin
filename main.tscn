@@ -987,16 +987,18 @@ text = "Grand Charm"
 text_overrun_behavior = 1
 
 [node name="Requirements" type="FoldableContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer" unique_id=1204193967]
-visible = false
 layout_mode = 2
+folded = true
 title = "Requirements"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Requirements" unique_id=296600081]
+visible = false
 layout_mode = 2
 
 [node name="Strength" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Requirements/VBoxContainer" unique_id=377972111]
 layout_mode = 2
 script = ExtResource("17_d2t1y")
+keyword = "reqstr"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Requirements/VBoxContainer/Strength" unique_id=1421334044]
 layout_mode = 2
@@ -1027,6 +1029,8 @@ alignment = 1
 
 [node name="Dexterity" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Requirements/VBoxContainer" unique_id=147874904]
 layout_mode = 2
+script = ExtResource("17_d2t1y")
+keyword = "reqdex"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Requirements/VBoxContainer/Dexterity" unique_id=457810217]
 layout_mode = 2
@@ -1057,6 +1061,8 @@ alignment = 1
 
 [node name="Level" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Requirements/VBoxContainer" unique_id=1791386957]
 layout_mode = 2
+script = ExtResource("17_d2t1y")
+keyword = "reqlvl"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Requirements/VBoxContainer/Level" unique_id=56129938]
 layout_mode = 2
@@ -1088,13 +1094,17 @@ alignment = 1
 [node name="Resists" type="FoldableContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer" unique_id=1879964604]
 visible = false
 layout_mode = 2
+folded = true
 title = "Resists"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists" unique_id=1515898613]
+visible = false
 layout_mode = 2
 
 [node name="Strength" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer" unique_id=1978192738]
 layout_mode = 2
+script = ExtResource("17_d2t1y")
+keyword = "ares"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Strength" unique_id=995549763]
 layout_mode = 2
@@ -1103,8 +1113,7 @@ size_flags_horizontal = 3
 [node name="Label" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Strength/PanelContainer" unique_id=1395810884]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
-text = "Fire"
+text = "All"
 horizontal_alignment = 1
 text_overrun_behavior = 1
 
@@ -1124,8 +1133,43 @@ size_flags_horizontal = 3
 placeholder_text = "Max"
 alignment = 1
 
+[node name="Strength2" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer" unique_id=2108015903]
+layout_mode = 2
+script = ExtResource("17_d2t1y")
+keyword = "fres"
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Strength2" unique_id=2135631354]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Strength2/PanelContainer" unique_id=1950841772]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.54901963, 0, 1)
+text = "Fire"
+horizontal_alignment = 1
+text_overrun_behavior = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Strength2" unique_id=2050496742]
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+
+[node name="MinEdit" type="LineEdit" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Strength2/HBoxContainer" unique_id=556192899]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Min"
+alignment = 1
+
+[node name="MaxEdit" type="LineEdit" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Strength2/HBoxContainer" unique_id=843568391]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Max"
+alignment = 1
+
 [node name="Dexterity" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer" unique_id=1842933688]
 layout_mode = 2
+script = ExtResource("17_d2t1y")
+keyword = "cres"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Dexterity" unique_id=1604235304]
 layout_mode = 2
@@ -1157,6 +1201,8 @@ alignment = 1
 
 [node name="Level" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer" unique_id=1856568580]
 layout_mode = 2
+script = ExtResource("17_d2t1y")
+keyword = "lres"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Level" unique_id=585157906]
 layout_mode = 2
@@ -1188,6 +1234,8 @@ alignment = 1
 
 [node name="Level2" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer" unique_id=1153965715]
 layout_mode = 2
+script = ExtResource("17_d2t1y")
+keyword = "pres"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Level2" unique_id=17687581]
 layout_mode = 2
@@ -1212,37 +1260,6 @@ placeholder_text = "Min"
 alignment = 1
 
 [node name="MaxEdit" type="LineEdit" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Level2/HBoxContainer" unique_id=1519928317]
-layout_mode = 2
-size_flags_horizontal = 3
-placeholder_text = "Max"
-alignment = 1
-
-[node name="Level3" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer" unique_id=1421704717]
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Level3" unique_id=1848920900]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Level3/PanelContainer" unique_id=1541903762]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
-text = "Phys"
-horizontal_alignment = 1
-text_overrun_behavior = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Level3" unique_id=386126178]
-custom_minimum_size = Vector2(105, 0)
-layout_mode = 2
-
-[node name="MinEdit" type="LineEdit" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Level3/HBoxContainer" unique_id=1801115444]
-layout_mode = 2
-size_flags_horizontal = 3
-placeholder_text = "Min"
-alignment = 1
-
-[node name="MaxEdit" type="LineEdit" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Resists/VBoxContainer/Level3/HBoxContainer" unique_id=2117544600]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Max"

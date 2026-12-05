@@ -12,6 +12,9 @@ bg_color = Color(0.28957725, 0.22416165, 0.59861827, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0n3wm"]
 bg_color = Color(0.3822566, 0.24846745, 0.36893916, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tmf38"]
+bg_color = Color(0.4067594, 0.27142733, 0.01593951, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnost"]
 bg_color = Color(0.33346128, 0.3050326, 0.14921242, 1)
 
@@ -26,6 +29,9 @@ bg_color = Color(0.16593763, 0.33759126, 0.31547642, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tqbgu"]
 bg_color = Color(0.33346128, 0.3050326, 0.14921242, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r0db3"]
+bg_color = Color(0.4067594, 0.27142733, 0.01593951, 1)
 
 [node name="Keywords" type="ScrollContainer" unique_id=1841315748]
 unique_name_in_owner = true
@@ -123,7 +129,7 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer19" unique_id=1593891891]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Conditional term"
+text = "Conditional numerical term"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer19" unique_id=38102257]
 layout_mode = 2
@@ -139,7 +145,7 @@ text = "?"
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_gngh3")
-text = "[numerical term]"
+text = "[term]"
 
 [node name="HBoxContainer12" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16" unique_id=747098715]
 layout_mode = 2
@@ -147,7 +153,7 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer12" unique_id=1112854418]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Item type"
+text = "Search type"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer12" unique_id=1695259847]
 layout_mode = 2
@@ -157,7 +163,7 @@ theme_override_constants/separation = 0
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer12/HBoxContainer" unique_id=996522932]
 layout_mode = 2
 size_flags_horizontal = 10
-text = ":type/:t "
+text = "type:/t: "
 
 [node name="Keyword2" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer12/HBoxContainer" unique_id=1259585122]
 layout_mode = 2
@@ -171,7 +177,7 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer13" unique_id=1634064928]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Item base"
+text = "Search base"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer13" unique_id=179505728]
 layout_mode = 2
@@ -181,33 +187,9 @@ theme_override_constants/separation = 0
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer13/HBoxContainer" unique_id=538864529]
 layout_mode = 2
 size_flags_horizontal = 10
-text = ":base/:b "
+text = "base:/b:"
 
 [node name="Keyword2" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer13/HBoxContainer" unique_id=1081825365]
-layout_mode = 2
-size_flags_horizontal = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_0n3wm")
-text = "[string]"
-
-[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16" unique_id=165156875]
-layout_mode = 2
-
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer14" unique_id=360246601]
-layout_mode = 2
-size_flags_horizontal = 8
-text = "Item rarity"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer14" unique_id=1061567720]
-layout_mode = 2
-size_flags_horizontal = 10
-theme_override_constants/separation = 0
-
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer14/HBoxContainer" unique_id=576629483]
-layout_mode = 2
-size_flags_horizontal = 10
-text = ":rarity/:r "
-
-[node name="Keyword2" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer14/HBoxContainer" unique_id=1926290930]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_0n3wm")
@@ -219,7 +201,7 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer15" unique_id=1965899257]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Item tier"
+text = "Search property"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer15" unique_id=39190221]
 layout_mode = 2
@@ -229,13 +211,32 @@ theme_override_constants/separation = 0
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer15/HBoxContainer" unique_id=141893523]
 layout_mode = 2
 size_flags_horizontal = 10
-text = ":tier "
+text = "prop:/p:"
 
 [node name="Keyword2" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer15/HBoxContainer" unique_id=1012759041]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_0n3wm")
 text = "[string]"
+
+[node name="HBoxContainer20" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16" unique_id=1716378847]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer20" unique_id=327479769]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Reserved term"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer20" unique_id=1325150529]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 0
+
+[node name="Keyword2" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer20/HBoxContainer" unique_id=1826211252]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_tmf38")
+text = "[key]"
 
 [node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer16" unique_id=1085161670]
 layout_mode = 2
@@ -452,7 +453,7 @@ theme_override_styles/panel = ExtResource("1_tmf38")
 
 [node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/PanelContainer" unique_id=1887581668]
 layout_mode = 2
-text = "Misc"
+text = "Reserved Keywords"
 horizontal_alignment = 1
 
 [node name="HBoxContainer12" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer14" unique_id=121905139]
@@ -461,13 +462,27 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer12" unique_id=1314475862]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Item level"
+text = "Ethereal"
 
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer12" unique_id=1197871567]
 layout_mode = 2
 size_flags_horizontal = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
-text = "ilvl"
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "eth"
+
+[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer14" unique_id=1361953383]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer14" unique_id=926263249]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Runeword"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer14" unique_id=1370400549]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "runeword"
 
 [node name="HBoxContainer13" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer14" unique_id=713166122]
 layout_mode = 2
@@ -475,13 +490,13 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer13" unique_id=844047035]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Sockets"
+text = "Normal tier"
 
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer13" unique_id=163852526]
 layout_mode = 2
 size_flags_horizontal = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
-text = "sock"
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "normal"
 
 [node name="HBoxContainer18" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer14" unique_id=1045675543]
 layout_mode = 2
@@ -489,13 +504,13 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer18" unique_id=175098994]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Ethereal"
+text = "Exceptional tier"
 
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer18" unique_id=246964871]
 layout_mode = 2
 size_flags_horizontal = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
-text = "eth"
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "exceptional"
 
 [node name="HBoxContainer15" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer14" unique_id=841955116]
 layout_mode = 2
@@ -503,13 +518,13 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer15" unique_id=1979253299]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Magic Find"
+text = "Elite tier"
 
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer15" unique_id=2053353387]
 layout_mode = 2
 size_flags_horizontal = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
-text = "mf"
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "elite"
 
 [node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer14" unique_id=98778428]
 layout_mode = 2
@@ -517,37 +532,235 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer16" unique_id=1580673969]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Gold Find"
+text = "Class specific"
 
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer16" unique_id=1604576734]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "class"
+
+[node name="VBoxContainer32" type="VBoxContainer" parent="PanelContainer/GridContainer" unique_id=1513854609]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/GridContainer/VBoxContainer32" unique_id=381452392]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_tmf38")
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/PanelContainer" unique_id=2128244624]
+layout_mode = 2
+text = "Equipment Categories"
+horizontal_alignment = 1
+
+[node name="HBoxContainer22" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer32" unique_id=320726330]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer22" unique_id=201887033]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Weapon"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer22" unique_id=356941817]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "weapon"
+
+[node name="HBoxContainer21" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer32" unique_id=1765493597]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer21" unique_id=1415001071]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Armor"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer21" unique_id=427135111]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "armor"
+
+[node name="HBoxContainer27" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer32" unique_id=734766549]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer27" unique_id=294483552]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Misc"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer27" unique_id=249244546]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "misc"
+
+[node name="HBoxContainer26" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer32" unique_id=42215183]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer26" unique_id=599235430]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Ranged"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer26" unique_id=411249455]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "ranged"
+
+[node name="HBoxContainer23" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer32" unique_id=293616975]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer23" unique_id=1070280750]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Throwing"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer23" unique_id=1069152259]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "throwing"
+
+[node name="HBoxContainer24" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer32" unique_id=209516775]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer24" unique_id=77463908]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "One-handed"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer24" unique_id=245855199]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "1h"
+
+[node name="HBoxContainer25" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer32" unique_id=253434923]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer25" unique_id=957428395]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Two-handed"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer32/HBoxContainer25" unique_id=372291806]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_r0db3")
+text = "2h"
+
+[node name="VBoxContainer31" type="VBoxContainer" parent="PanelContainer/GridContainer" unique_id=1587597314]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=1131522765]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_tmf38")
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/PanelContainer" unique_id=1386638332]
+layout_mode = 2
+text = "Misc"
+horizontal_alignment = 1
+
+[node name="HBoxContainer12" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=593796014]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer12" unique_id=385022839]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Item level"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer12" unique_id=79252701]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "ilvl"
+
+[node name="HBoxContainer13" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=135868249]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer13" unique_id=255559137]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Sockets"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer13" unique_id=514660058]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "sock"
+
+[node name="HBoxContainer18" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=185269161]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer18" unique_id=1169310195]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Ethereal"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer18" unique_id=472381938]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "eth"
+
+[node name="HBoxContainer15" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=168972268]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer15" unique_id=1823006314]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Magic Find"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer15" unique_id=1022827289]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "mf"
+
+[node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=916525107]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer16" unique_id=316524060]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Gold Find"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer16" unique_id=1611588404]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "gf"
 
-[node name="HBoxContainer17" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer14" unique_id=1581508486]
+[node name="HBoxContainer17" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=1173392902]
 layout_mode = 2
 
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer17" unique_id=2102394722]
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer17" unique_id=1186493630]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Experience Gained"
 
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer17" unique_id=1058626938]
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer17" unique_id=1378171521]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "xp"
 
-[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer14" unique_id=259683735]
+[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=1383922548]
 layout_mode = 2
 
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer14" unique_id=603883311]
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer14" unique_id=91376966]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "All Skills"
 
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer14/HBoxContainer14" unique_id=1524815400]
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer14" unique_id=1491809900]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
@@ -1379,22 +1592,8 @@ theme_override_styles/panel = ExtResource("1_tmf38")
 
 [node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/PanelContainer" unique_id=1400783731]
 layout_mode = 2
-text = "Physical Damage"
+text = "Weapon Properties"
 horizontal_alignment = 1
-
-[node name="HBoxContainer12" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=1078238937]
-layout_mode = 2
-
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer12" unique_id=1424996829]
-layout_mode = 2
-size_flags_horizontal = 8
-text = "Enhanced Damage"
-
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer12" unique_id=1483313352]
-layout_mode = 2
-size_flags_horizontal = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
-text = "ed"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=2046439721]
 layout_mode = 2
@@ -1420,81 +1619,152 @@ size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "dmg"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=1799153637]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=721983859]
 layout_mode = 2
 
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer2" unique_id=733733024]
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer2" unique_id=422712057]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Minimum Damage"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer2" unique_id=1706933591]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "mindmg"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=197608607]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer3" unique_id=160112582]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Maximum Damage"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer3" unique_id=1570116075]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "maxdmg"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=1135185947]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer4" unique_id=504244407]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Weapon Speed Modifier"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer4" unique_id=906509899]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "wsm"
+
+[node name="VBoxContainer33" type="VBoxContainer" parent="PanelContainer/GridContainer" unique_id=313702769]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/GridContainer/VBoxContainer33" unique_id=1046041600]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_tmf38")
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/PanelContainer" unique_id=663881886]
+layout_mode = 2
+text = "Physical Damage"
+horizontal_alignment = 1
+
+[node name="HBoxContainer12" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer33" unique_id=706603210]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer12" unique_id=1687677651]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Enhanced Damage"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer12" unique_id=1947030522]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "ed"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer33" unique_id=472655764]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer2" unique_id=494092967]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "+Damage"
 
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer2" unique_id=520731798]
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer2" unique_id=861364198]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "dam"
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=282594152]
+[node name="HBoxContainer5" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer33" unique_id=1347347046]
 layout_mode = 2
 
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer5" unique_id=1222705484]
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer5" unique_id=1056113310]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Minimum"
 
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer5" unique_id=114347948]
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer5" unique_id=348244386]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "min"
 
-[node name="HBoxContainer8" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=38339030]
+[node name="HBoxContainer8" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer33" unique_id=930324328]
 layout_mode = 2
 
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer8" unique_id=538521296]
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer8" unique_id=1744360681]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Maximum"
 
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer8" unique_id=957590230]
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer8" unique_id=1921491277]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "max"
 
-[node name="HBoxContainer10" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=1563037669]
+[node name="HBoxContainer10" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer33" unique_id=1407191166]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer10" unique_id=307145262]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer10" unique_id=404106364]
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer10/HBoxContainer" unique_id=1625161213]
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer10/HBoxContainer" unique_id=1888975651]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Summed Physical"
 
-[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer10/HBoxContainer" unique_id=1531673969]
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer10/HBoxContainer" unique_id=944795671]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8396248, 0.873257, 0.96903044, 1)
 theme_override_fonts/font = ExtResource("2_r0db3")
 text = "[Pseudo]"
 
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer10" unique_id=733425697]
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer10" unique_id=418764486]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "minmax"
 
-[node name="HBoxContainer15" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer2" unique_id=1975657112]
+[node name="HBoxContainer15" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer33" unique_id=16749683]
 layout_mode = 2
 
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer15" unique_id=830025950]
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer15" unique_id=1882578813]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Enemy Physical Resistance"
 
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer2/HBoxContainer15" unique_id=1388329500]
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer33/HBoxContainer15" unique_id=1452519847]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")

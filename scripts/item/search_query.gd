@@ -291,11 +291,27 @@ class CompiledStringQuery:
 		TEXT,
 		TYPE,
 		BASE,
-		RARITY,
-		TIER,
+		PROPERTY,
 		NUMERIC,
+		RESERVED,
 	}
-
+	
+	const RESERVED_TERMS: Array[String] = [
+		"eth",
+		"runeword",
+		"weapon",
+		"armor",
+		"misc",
+		"1h",
+		"2h",
+		"ranged",
+		"throwing",
+		"normal",
+		"exceptional",
+		"elite",
+		"class",
+	]
+	
 	var _raw_query: String
 	var _compiled_terms: Array
 	
@@ -350,24 +366,47 @@ class CompiledStringQuery:
 		var item_base: String = item.base_name.to_lower()
 		var value: String = parts[1].strip_edges()
 		return item_base.contains(value)
-
-	func _matches_rarity_filter(item: D2Item, term: String) -> bool:
-		var parts: PackedStringArray = term.split(":", false)
-		var item_rarity: String = D2Item.ItemRarity.find_key(item.rarity).to_lower()
-		if item.has_runeword:
-			item_rarity = "runeword"
-		elif item.rarity in [D2Item.ItemRarity.INFERIOR, D2Item.ItemRarity.SUPERIOR]:
-			item_rarity += " normal"
-		var value: String = parts[1].strip_edges()
-		return item_rarity.contains(value)
 	
-	func _matches_tier_filter(item: D2Item, term: String) -> bool:
+	func _matches_property_filter(item: D2Item, term: String) -> bool:
 		var parts: PackedStringArray = term.split(":", false)
-		var item_tier: String = D2Item.ItemTier.find_key(item.item_tier).to_lower()
 		var value: String = parts[1].strip_edges()
-		return item_tier.contains(value)
+		for prop: String in item.all_properties_formatted:
+			if prop.to_lower().contains(value):
+				return true
+		return false
+	
+	func _matches_reserved_term(item: D2Item, term: String) -> bool:
+		match term:
+			"eth":
+				return item.is_ethereal
+			"runeword":
+				return item.has_runeword
+			"weapon":
+				return item.is_weapon
+			"armor":
+				return item.is_armor
+			"misc":
+				return item.is_misc
+			"1h":
+				return item.is_weapon and not TxtDB.item_is_twohanded(item.code_string)
+			"2h":
+				return TxtDB.item_is_twohanded(item.code_string)
+			"ranged":
+				return TxtDB.item_is_ranged(item.code_string)
+			"throwing":
+				return TxtDB.item_is_throwing(item.code_string)
+			"normal":
+				return item.item_tier == D2Item.ItemTier.NORMAL
+			"exceptional":
+				return item.item_tier == D2Item.ItemTier.EXCEPTIONAL
+			"elite":
+				return item.item_tier == D2Item.ItemTier.ELITE
+			"class":
+				return item.item_class != D2Item.ClassSpecific.ANY
+				
+		return false
 
-	func _matches_numeric_filter(item: D2Item, numeric_expression: NumericExpression) -> bool:
+	static func matches_numeric_filter(item: D2Item, numeric_expression: NumericExpression) -> bool:
 		match numeric_expression.key:
 			"reqlvl":
 				return NumericExpression.matches(numeric_expression, item.required_level)
@@ -385,6 +424,15 @@ class CompiledStringQuery:
 				return NumericExpression.matches(numeric_expression, item.average_damage)
 			"res":
 				return NumericExpression.matches(numeric_expression, item.total_res)
+			"wsm":
+				if item.is_weapon:
+					return NumericExpression.matches(numeric_expression, TxtDB.get_weapon_speed(item.code_string))
+				else:
+					return false
+			"mindmg":
+				return NumericExpression.matches(numeric_expression, item.min_damage)
+			"maxdmg":
+				return NumericExpression.matches(numeric_expression, item.max_damage)
 			"fres":
 				return _matches_property(item, numeric_expression, 39)
 			"lres":
@@ -584,8 +632,6 @@ class CompiledStringQuery:
 				return _matches_property(item, numeric_expression, 115)
 			"req":
 				return _matches_property(item, numeric_expression, 91)
-			"eth":
-				return item.is_ethereal
 			"minmax":
 				return _matches_property_pseudo(item, numeric_expression, [21, 22])
 			"fminmax":
@@ -665,20 +711,20 @@ class CompiledStringQuery:
 			_:
 				return false
 	
-	func _matches_property(item: D2Item, numeric_expression: NumericExpression, stat_id: int) -> bool:
+	static func _matches_property(item: D2Item, numeric_expression: NumericExpression, stat_id: int) -> bool:
 		for prop: Dictionary in item.all_properties:
 			if prop.stat_id == stat_id:
 				return NumericExpression.matches(numeric_expression, prop.params[0])
 		return false
 	
-	func _matches_multi_param_property(item: D2Item, numeric_expression: NumericExpression, stat_id: int, param_one: int) -> bool:
+	static func _matches_multi_param_property(item: D2Item, numeric_expression: NumericExpression, stat_id: int, param_one: int) -> bool:
 		for prop: Dictionary in item.all_properties:
 			if prop.stat_id == stat_id:
 				if prop.params[0] == param_one:
 					return NumericExpression.matches(numeric_expression, prop.params[1])
 		return false
 	
-	func _matches_property_pseudo(item: D2Item, numeric_expression: NumericExpression, stat_ids: Array[int]) -> bool:
+	static func _matches_property_pseudo(item: D2Item, numeric_expression: NumericExpression, stat_ids: Array[int]) -> bool:
 		var value_sum := 0
 		var found: bool
 		for prop: Dictionary in item.all_properties:
@@ -693,18 +739,17 @@ class CompiledStringQuery:
 		var numeric_expression := NumericExpression.parse(term)
 		if numeric_expression.is_valid:
 			return { "kind": TermKind.NUMERIC, "numeric_expression": numeric_expression, "negated": negated, "conditional": conditional, "complete": true}
+		elif CompiledStringQuery.RESERVED_TERMS.has(term):
+			return { "kind": TermKind.RESERVED, "value": term, "negated": negated, "complete": true}
 		elif term.begins_with("t:") or term.begins_with("type:"):
 			var term_complete := term.split(":", false).size() > 1
 			return { "kind": TermKind.TYPE, "value": term, "negated": negated, "complete": term_complete}
 		elif term.begins_with("b:") or term.begins_with("base:"):
 			var term_complete := term.split(":", false).size() > 1
 			return { "kind": TermKind.BASE, "value": term, "negated": negated, "complete": term_complete}
-		elif term.begins_with("r:") or term.begins_with("rarity:"):
+		elif term.begins_with("p:") or term.begins_with("prop:"):
 			var term_complete := term.split(":", false).size() > 1
-			return { "kind": TermKind.RARITY, "value": term, "negated": negated, "complete": term_complete }
-		elif term.begins_with("tier:"):
-			var term_complete := term.split(":", false).size() > 1
-			return { "kind": TermKind.TIER, "value": term, "negated": negated, "complete": term_complete }
+			return { "kind": TermKind.PROPERTY, "value": term, "negated": negated, "complete": term_complete }
 		# Text fallback
 		return { "kind": TermKind.TEXT, "value": term, "negated": negated, "complete": true}
 
@@ -720,15 +765,15 @@ class CompiledStringQuery:
 				result = _matches_type_filter(item, compiled_term.value)
 			TermKind.BASE:
 				result = _matches_base_filter(item, compiled_term.value)
-			TermKind.RARITY:
-				result = _matches_rarity_filter(item, compiled_term.value)
-			TermKind.TIER:
-				result = _matches_tier_filter(item, compiled_term.value)
+			TermKind.PROPERTY:
+				result = _matches_property_filter(item, compiled_term.value)
+			TermKind.RESERVED:
+				result = _matches_reserved_term(item, compiled_term.value)
 			TermKind.NUMERIC:
 				if compiled_term.conditional and not _numeric_property_exists(item, compiled_term.numeric_expression):
 					result = true
 				else:
-					result = _matches_numeric_filter(item, compiled_term.numeric_expression)
+					result = matches_numeric_filter(item, compiled_term.numeric_expression)
 			
 		if compiled_term["negated"]: result = not result
 		return result
@@ -738,7 +783,7 @@ class CompiledStringQuery:
 		existence_check.key = expression.key
 		existence_check.operator = NumericExpression.Operator.EXISTS
 
-		return _matches_numeric_filter(item, existence_check)
+		return matches_numeric_filter(item, existence_check)
 	
 	func continues(previous: CompiledStringQuery) -> bool:
 		if _compiled_terms.size() != previous._compiled_terms.size():
@@ -881,7 +926,6 @@ class NumericExpression:
 		"hfd": true,
 		"cbf": true,
 		"itd": true,
-		"eth": true,
 		"minmax": true,
 		"stats": true,
 		"fminmax": true,
@@ -921,6 +965,9 @@ class NumericExpression:
 		"asstab1": true,
 		"asstab2": true,
 		"asstab3": true,
+		"wsm": true,
+		"mindmg": true,
+		"maxdmg": true,
 	}
 	
 	var key: String
