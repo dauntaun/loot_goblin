@@ -341,11 +341,17 @@ static func _parse_item_at_cursor(cursor: BitCursor, list_start_byte: int) -> D2
 				item.total_res += property.params[0]
 		# Average damage
 		if item.weapon_damage.has("twohand"):
-			item.average_damage = (item.weapon_damage["twohand"]["min"] + item.weapon_damage["twohand"]["max"]) / 2
+			item.min_damage = item.weapon_damage["twohand"]["min"]
+			item.max_damage = item.weapon_damage["twohand"]["max"]
+			item.average_damage = (item.min_damage + item.max_damage) / 2
 		elif item.weapon_damage.has("throw"):
-			item.average_damage = (item.weapon_damage["throw"]["min"] + item.weapon_damage["throw"]["max"]) / 2
+			item.min_damage = item.weapon_damage["throw"]["min"]
+			item.max_damage = item.weapon_damage["throw"]["max"]
+			item.average_damage = (item.min_damage + item.max_damage) / 2
 		else:
-			item.average_damage = (item.weapon_damage["onehand"]["min"] + item.weapon_damage["onehand"]["max"]) / 2
+			item.min_damage = item.weapon_damage["onehand"]["min"]
+			item.max_damage = item.weapon_damage["onehand"]["max"]
+			item.average_damage = (item.min_damage + item.max_damage) / 2
 	elif item.is_misc:
 		for property: Dictionary in item.all_properties:
 			if property.stat_id == 39 or property.stat_id == 41 or property.stat_id == 43 or property.stat_id == 45: # Resists
