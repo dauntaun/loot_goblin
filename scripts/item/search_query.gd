@@ -729,6 +729,8 @@ class CompiledStringQuery:
 				return false
 			if a.negated != b.negated:
 				return false
+			if a.negated or b.negated:
+				return false
 			if a.complete != b.complete:
 				return false
 			if a.kind == TermKind.NUMERIC and b.kind == TermKind.NUMERIC:
