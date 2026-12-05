@@ -696,6 +696,20 @@ size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "sock"
 
+[node name="HBoxContainer19" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=712821309]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer19" unique_id=1711618144]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Max sockets"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer19" unique_id=230109242]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "maxsock"
+
 [node name="HBoxContainer18" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=185269161]
 layout_mode = 2
 

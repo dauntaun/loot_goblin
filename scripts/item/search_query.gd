@@ -418,6 +418,8 @@ class CompiledStringQuery:
 				return NumericExpression.matches(numeric_expression, item.item_level)
 			"sock":
 				return NumericExpression.matches(numeric_expression, item.total_sockets)
+			"maxsock":
+				return NumericExpression.matches(numeric_expression, TxtDB.get_item_max_sockets(item.code_string))
 			"def":
 				return NumericExpression.matches(numeric_expression, item.defense)
 			"dmg":
@@ -829,6 +831,7 @@ class NumericExpression:
 		"reqstr": true,
 		"ilvl": true,
 		"sock": true,
+		"maxsock": true,
 		"def": true,
 		"dmg": true,
 		"res": true,
