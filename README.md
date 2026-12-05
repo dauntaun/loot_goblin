@@ -53,11 +53,9 @@ Sidebar filters can be combined with the search bar. Search queries will by defa
 Loot Goblin uses a simple query language for more control:
 
 - Terms can be combined with `&`, and negated with `!`
-- `sock:` or `s:` will match the number of sockets. `s: 3-5` will match between 3 and 5 sockets
+- `prop` or `p` will string match any property
 - `type:` or `t:` will string match the item type
 - `base:` or `b:` will string match the item base
-- `rarity:` or `r:` will string match the item rarity (e.g. "Unique")
-- `tier:` will match the item tier (e.g "Exceptional")
 - Properties can be matched with specific keywords (`Ctrl+H` shortcut brings up more info)
   - Example: `ed>100` will match any item with more than 100% Enhanced Damage
 
