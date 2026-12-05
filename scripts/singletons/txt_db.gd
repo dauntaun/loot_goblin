@@ -287,7 +287,7 @@ func _build_database() -> void:
 	# -----------------------------
 	# Load Item Codes
 	# -----------------------------
-	weapon_codes = _load_csv_as_dict("txt/Weapons.txt", "code", ["name", "type", "normcode", "ubercode", "ultracode", "stackable", "invwidth", "invheight", "reqstr", "reqdex", "levelreq", "mindam", "maxdam", "2handmindam", "2handmaxdam", "minmisdam", "maxmisdam", "namestr", "2handed", "invfile", "uniqueinvfile", "setinvfile"], true)
+	weapon_codes = _load_csv_as_dict("txt/Weapons.txt", "code", ["name", "type", "normcode", "ubercode", "ultracode", "stackable", "invwidth", "invheight", "reqstr", "reqdex", "levelreq", "mindam", "maxdam", "2handmindam", "2handmaxdam", "minmisdam", "maxmisdam", "namestr", "2handed", "invfile", "uniqueinvfile", "setinvfile", "speed"], true)
 	armor_codes = _load_csv_as_dict("txt/Armor.txt", "code", ["name", "type", "normcode", "ubercode", "ultracode", "stackable", "invwidth", "invheight", "reqstr", "reqdex", "levelreq", "namestr", "invfile", "uniqueinvfile", "setinvfile"], true)
 	misc_codes = _load_csv_as_dict("txt/Misc.txt", "code", ["name", "type", "normcode", "ubercode", "ultracode", "stackable", "invwidth", "invheight", "reqstr", "reqdex", "levelreq", "namestr", "invfile", "uniqueinvfile", "setinvfile"], true)
 	item_types = _load_csv_as_dict("txt/ItemTypes.txt", "Code", ["ItemType", "Equiv1", "Equiv2", "Class", "InvGfx1", "InvGfx2", "InvGfx3", "InvGfx4", "InvGfx5", "InvGfx6"], true)
@@ -695,6 +695,16 @@ func item_is_twohanded(code_string: String) -> bool:
 		return weapon_codes[code_string]["2handed"] == "1"
 	return false
 
+func item_is_ranged(code_string: String) -> bool:
+	if weapon_codes.has(code_string):
+		return weapon_codes[code_string]["type"] in ["bow", "abow", "xbow"]
+	return false
+
+func item_is_throwing(code_string: String) -> bool:
+	if weapon_codes.has(code_string):
+		return weapon_codes[code_string]["type"] in ["jave", "ajav", "tkni", "taxe"]
+	return false
+
 func item_is_armor(code_string: String) -> bool:
 	return armor_codes.has(code_string)
 
@@ -749,6 +759,11 @@ func get_weapon_damage_range(code_string: String, eth: bool) -> Dictionary:
 		return damage_ranges[code_string]["regular"]
 	else:
 		return damage_ranges[code_string]["eth"]
+
+func get_weapon_speed(code_string: String) -> int:
+	if weapon_codes.has(code_string):
+		return int(weapon_codes[code_string]["speed"])
+	return 0
 
 # ============================================================
 # NAME GETTERS
