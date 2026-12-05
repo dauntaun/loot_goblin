@@ -48,6 +48,7 @@ func _ready() -> void:
 	_item_searcher = ItemSearcher.new()
 	_search_bar.query_submitted.connect(_submit_new_query)
 	_quick_filters.quick_filter_changed.connect(_on_quick_filters_changed)
+	_quick_filters.numeric_filter_changed.connect(_on_numeric_filters_changed)
 	_quick_filters.quick_filter_reset.connect(_on_quick_filters_reset)
 	# Setup remaining
 	CommandQueue.queue_undone.connect(_reset_page_and_refresh_filters)
@@ -114,8 +115,13 @@ func _on_source_changed() -> void:
 
 
 func _on_quick_filters_changed(quick_filter: String, values: Array[int]) -> void:
-	var key = ItemSearchQuery.QuickFilter[quick_filter.to_upper()]
+	var key: ItemSearchQuery.QuickFilter = ItemSearchQuery.QuickFilter[quick_filter.to_upper()]
 	_item_searcher.set_quick_filters(key, values)
+	_reset_page_and_refresh_filters()
+
+
+func _on_numeric_filters_changed(keyword: String, min_valid: bool, max_valid: bool, min_value: int, max_value: int) -> void:
+	_item_searcher.set_numeric_filters(keyword, min_valid, max_valid, min_value, max_value)
 	_reset_page_and_refresh_filters()
 
 

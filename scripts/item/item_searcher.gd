@@ -54,6 +54,10 @@ func set_quick_filters(quick_filter: ItemSearchQuery.QuickFilter, values: Array[
 	_search_query.set_quick_filter(quick_filter, values)
 
 
+func set_numeric_filters(keyword: String, min_valid: bool, max_valid: bool, min_value: int, max_value: int) -> void:
+	_search_query.set_numeric_filter(keyword, min_valid, max_valid, min_value, max_value)
+
+
 func reset_quick_filters() -> void:
 	_search_query.reset_quick_filters()
 

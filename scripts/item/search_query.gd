@@ -4,6 +4,8 @@ enum QuickFilter {TYPE, WEAPON, ARMOR, MISC, WEAPON_SIZE, WEAPON_TYPE, CLASS, RA
 
 # Quick filter query
 var _quickfilter_query := CompiledQuickFilterQuery.new()
+# Quick numeric queries
+var _numeric_queries: Dictionary[String, NumericExpression]
 # Searchbar query
 var _string_query := CompiledStringQuery.new()
 # Incremental build
@@ -16,8 +18,26 @@ func set_quick_filter(quick_filter: QuickFilter, values: Array[int]) -> void:
 	_incremental_invalidated = true
 
 
+func set_numeric_filter(keyword: String, min_valid: bool, max_valid: bool, min_value: int, max_value: int) -> void:
+	if not min_valid and not max_valid:
+		_numeric_queries.erase(keyword)
+		_incremental_invalidated = true
+		return
+	var input := keyword
+	if min_valid and max_valid:
+		input += "~%d-%d" % [min_value, max_value]
+	elif min_valid:
+		input += ">=%d" % min_value
+	elif max_valid:
+		input += "<=%d" % max_value
+	var expression := NumericExpression.parse(input)
+	_numeric_queries[keyword] = expression
+	_incremental_invalidated = true
+
+
 func reset_quick_filters() -> void:
 	_quickfilter_query = CompiledQuickFilterQuery.new()
+	_numeric_queries.clear()
 	_incremental_invalidated = true
 
 
@@ -31,6 +51,9 @@ func matches(item: D2Item) -> bool:
 		
 	if not _string_query.matches(item):
 		return false
+	for expression: NumericExpression in _numeric_queries.values():
+		if not CompiledStringQuery.matches_numeric_filter(item, expression):
+			return false
 		
 	return true
 
