@@ -53,7 +53,7 @@ Sidebar filters can be combined with the search bar. Search queries will by defa
 Loot Goblin uses a simple query language for more control:
 
 - Terms can be combined with `&`, and negated with `!`
-- `prop` or `p` will string match any property
+- `prop:` or `p:` will string match any property
 - `type:` or `t:` will string match the item type
 - `base:` or `b:` will string match the item base
 - Properties can be matched with specific keywords (`Ctrl+H` shortcut brings up more info)
@@ -61,7 +61,7 @@ Loot Goblin uses a simple query language for more control:
 
 Combining multiple terms allows filtering for specific items
 
-Example: `b: ring & r: rare & fcr & !corrupt` will match uncorrupted rare rings with faster cast rate
+Example: `t: ring & r: rare & fcr & !corrupt` will match uncorrupted rare rings with faster cast rate
 
 # File Format
 
