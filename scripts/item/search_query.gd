@@ -307,7 +307,7 @@ class CompiledStringQuery:
 		"ranged",
 		"throwing",
 		"normal",
-		"exceptional",
+		"exc",
 		"elite",
 		"class",
 	]
@@ -397,7 +397,7 @@ class CompiledStringQuery:
 				return TxtDB.item_is_throwing(item.code_string)
 			"normal":
 				return item.item_tier == D2Item.ItemTier.NORMAL
-			"exceptional":
+			"exc":
 				return item.item_tier == D2Item.ItemTier.EXCEPTIONAL
 			"elite":
 				return item.item_tier == D2Item.ItemTier.ELITE

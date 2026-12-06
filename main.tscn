@@ -1353,7 +1353,7 @@ tooltip_text = "Magic"
 theme_override_colors/font_color = Color(0.25490198, 0.4117647, 0.88235295, 1)
 theme_override_colors/font_pressed_color = Color(0.25490198, 0.4117647, 0.88235295, 1)
 toggle_mode = true
-text = "Magic"
+text = "Mag"
 text_overrun_behavior = 1
 
 [node name="Rare" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Rarity/QuickRarity" unique_id=1566293851]
@@ -1384,7 +1384,7 @@ focus_behavior_recursive = 2
 theme_override_colors/font_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
 theme_override_colors/font_pressed_color = Color(0.78039217, 0.7019608, 0.46666667, 1)
 toggle_mode = true
-text = "Unique"
+text = "Uni"
 text_overrun_behavior = 1
 
 [node name="Set" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Rarity/QuickRarity" unique_id=1253271930]
@@ -1420,7 +1420,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Exceptional"
 toggle_mode = true
-text = "Exceptional"
+text = "Exc"
 text_overrun_behavior = 1
 
 [node name="Elite" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/VBoxContainer/ViewSelector/GoblinStash/HBoxContainer/QuickFilterColumn/QuickFilterBody/LeftBar/QuickFilters/VBoxContainer/Tier/QuickTier" unique_id=98879382]

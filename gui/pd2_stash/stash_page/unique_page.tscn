@@ -41,6 +41,7 @@ button_pressed = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "All"
+text_overrun_behavior = 1
 
 [node name="Button2" type="Button" parent="VBoxContainer/GridContainer" unique_id=890653267]
 layout_mode = 2
@@ -51,6 +52,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "He"
+text_overrun_behavior = 1
 
 [node name="Button3" type="Button" parent="VBoxContainer/GridContainer" unique_id=897793230]
 layout_mode = 2
@@ -61,6 +63,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "Ch"
+text_overrun_behavior = 1
 
 [node name="Button4" type="Button" parent="VBoxContainer/GridContainer" unique_id=888061966]
 layout_mode = 2
@@ -70,7 +73,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "Sh"
+text = "Shield"
+text_overrun_behavior = 1
 
 [node name="Button5" type="Button" parent="VBoxContainer/GridContainer" unique_id=643463139]
 layout_mode = 2
@@ -80,7 +84,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "Gl"
+text = "Glove"
+text_overrun_behavior = 1
 
 [node name="Button6" type="Button" parent="VBoxContainer/GridContainer" unique_id=543071623]
 layout_mode = 2
@@ -90,7 +95,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "Bo"
+text = "Boots"
+text_overrun_behavior = 1
 
 [node name="Button7" type="Button" parent="VBoxContainer/GridContainer" unique_id=1193219654]
 layout_mode = 2
@@ -100,7 +106,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "Be"
+text = "Belt"
+text_overrun_behavior = 1
 
 [node name="Button8" type="Button" parent="VBoxContainer/GridContainer" unique_id=2049590735]
 layout_mode = 2
@@ -110,7 +117,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "Q"
+text = "Quiver"
+text_overrun_behavior = 1
 
 [node name="Button9" type="Button" parent="VBoxContainer/GridContainer" unique_id=1968208851]
 layout_mode = 2
@@ -120,7 +128,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "A"
+text = "Amulet"
+text_overrun_behavior = 1
 
 [node name="Button10" type="Button" parent="VBoxContainer/GridContainer" unique_id=191575248]
 layout_mode = 2
@@ -130,7 +139,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "Ri"
+text = "Ring"
+text_overrun_behavior = 1
 
 [node name="Button11" type="Button" parent="VBoxContainer/GridContainer" unique_id=27938564]
 layout_mode = 2
@@ -140,7 +150,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "Ch"
+text = "Char"
+text_overrun_behavior = 1
 
 [node name="Button12" type="Button" parent="VBoxContainer/GridContainer" unique_id=1454427935]
 layout_mode = 2
@@ -150,7 +161,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "Ax"
+text = "Axe"
+text_overrun_behavior = 1
 
 [node name="Button13" type="Button" parent="VBoxContainer/GridContainer" unique_id=783391080]
 layout_mode = 2
@@ -160,7 +172,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "M"
+text = "Mace"
+text_overrun_behavior = 1
 
 [node name="Button14" type="Button" parent="VBoxContainer/GridContainer" unique_id=1710931799]
 layout_mode = 2
@@ -170,7 +183,8 @@ theme_type_variation = &"ToggleGroupButton"
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
-text = "Sw"
+text = "Swor"
+text_overrun_behavior = 1
 
 [node name="Button15" type="Button" parent="VBoxContainer/GridContainer" unique_id=236268721]
 layout_mode = 2
@@ -181,6 +195,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "Da"
+text_overrun_behavior = 1
 
 [node name="Button16" type="Button" parent="VBoxContainer/GridContainer" unique_id=794678526]
 layout_mode = 2
@@ -191,6 +206,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "Th"
+text_overrun_behavior = 1
 
 [node name="Button17" type="Button" parent="VBoxContainer/GridContainer" unique_id=138268082]
 layout_mode = 2
@@ -201,6 +217,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "Sp"
+text_overrun_behavior = 1
 
 [node name="Button18" type="Button" parent="VBoxContainer/GridContainer" unique_id=1594465525]
 layout_mode = 2
@@ -211,6 +228,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "Po"
+text_overrun_behavior = 1
 
 [node name="Button19" type="Button" parent="VBoxContainer/GridContainer" unique_id=190088214]
 layout_mode = 2
@@ -221,6 +239,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "Bo"
+text_overrun_behavior = 1
 
 [node name="Button20" type="Button" parent="VBoxContainer/GridContainer" unique_id=609621999]
 layout_mode = 2
@@ -231,6 +250,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "Cr"
+text_overrun_behavior = 1
 
 [node name="Button21" type="Button" parent="VBoxContainer/GridContainer" unique_id=68356690]
 layout_mode = 2
@@ -241,6 +261,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "St"
+text_overrun_behavior = 1
 
 [node name="Button22" type="Button" parent="VBoxContainer/GridContainer" unique_id=978956650]
 layout_mode = 2
@@ -251,6 +272,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "W"
+text_overrun_behavior = 1
 
 [node name="Button23" type="Button" parent="VBoxContainer/GridContainer" unique_id=269087117]
 layout_mode = 2
@@ -261,6 +283,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "Cl"
+text_overrun_behavior = 1
 
 [node name="Button24" type="Button" parent="VBoxContainer/GridContainer" unique_id=1261990569]
 layout_mode = 2
@@ -271,6 +294,7 @@ toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_2ghmr")
 text = "Or"
+text_overrun_behavior = 1
 
 [node name="Tree" type="Tree" parent="VBoxContainer" unique_id=1390532710]
 unique_name_in_owner = true
