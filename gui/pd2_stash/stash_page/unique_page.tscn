@@ -13,6 +13,7 @@
 
 [node name="UniquePage" type="PanelContainer" unique_id=897256637 node_paths=PackedStringArray("main_filters")]
 custom_minimum_size = Vector2(400, 631)
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -950.0
