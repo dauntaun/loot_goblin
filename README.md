@@ -1,6 +1,8 @@
 # Loot Goblin
 **Updated to work with Season 14**
 
+![test](https://github.com/dauntaun/loot_goblin/blob/main/assets/screenshot/screenshot1.png "test")
+
 Stash manager for Project Diablo II singleplayer. Main features:
 - Store an infinite amount of items offline
 - View, search and filter items across all saves files
