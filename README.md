@@ -1,5 +1,5 @@
 # Loot Goblin
-**Updated to work with Season 14**
+**Work with PD2 Season 14**
 
 ![test](https://github.com/dauntaun/loot_goblin/blob/main/assets/screenshot/screenshot1.png "test")
 
