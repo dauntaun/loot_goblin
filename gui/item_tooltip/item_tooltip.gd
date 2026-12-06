@@ -34,7 +34,7 @@ const PROPERTY_REGEX_PATTERN_BY_CORRUPT_VALUE := {
 	31: "Faster Cast Rate|Poison Skill Damage",
 	32: "Socketed",
 	33: "Enhanced Defense",
-	34: "Half Freeze Duration",
+	34: "Half Freeze Duration|Replenish Life",
 	35: "Faster Hit Recovery",
 	36: r"Fire Resist \+\d+%",
 	37: r"Cold Resist \+\d+%",
