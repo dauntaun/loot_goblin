@@ -32,6 +32,9 @@ var _initialized := false
 
 
 func _ready() -> void:
+	CommandQueue.queue_committed.connect(func() -> void:
+		for item_rect: ItemRect in _item_rect_mapping.values():
+			item_rect.add_theme_stylebox_override("panel", StyleBoxEmpty.new()))
 	pass
 	#var test_item := D2Item.new()
 	#test_item.x_coord = 9
@@ -150,6 +153,16 @@ func add_item_rect(item: D2Item) -> void:
 	item_rect.size = Vector2(item.inv_width, item.inv_height) * _get_cell_size()
 	item_rect.init_rect(item)
 	_item_rect_mapping[item] = item_rect
+	
+	if item.is_transfer_pending:
+		var new_stylebox_normal := StyleBoxFlat.new()
+		new_stylebox_normal.bg_color = Color.TRANSPARENT
+		new_stylebox_normal.border_width_top = 2
+		new_stylebox_normal.border_width_bottom = 2
+		new_stylebox_normal.border_width_left = 2
+		new_stylebox_normal.border_width_right = 2
+		new_stylebox_normal.border_color = ItemTree.ROW_OUTLINE_COLOR
+		item_rect.add_theme_stylebox_override("panel", new_stylebox_normal)
 
 
 func get_item_at_mouse_pos(pos: Vector2) -> D2Item:

@@ -477,31 +477,31 @@ class ItemTransferCommand extends BasicCommand:
 		if source_view == null:
 			source_view = _get_current_view() # snapshot only once
 
+		item.is_transfer_pending = true
 		var current_view := _get_current_view()
 		current_view.remove_item(item)
 
 		if destination_placement:
 			destination_placement.apply_to_item(item)
 		destination_view.add_item(item)
-		item.is_transfer_pending = true
 	
 	
 	func undo_move_view() -> void:
+		item.is_transfer_pending = false
 		# Restore view
 		destination_view.remove_item(item)
 		# Restore position
 		source_placement.apply_to_item(item)
 		source_view.add_item(item)
-		item.is_transfer_pending = false
 	
 	
 	func execute_move_data() -> void:
+		item.is_transfer_pending = false
 		if source_data != destination_data:
 			var item_bytes := source_data.extract_item_bytes(item)
 			destination_data.add_item_bytes(item, item_bytes)
 		if not source_placement.matches_item(item):
 			destination_data.write_current_item_position(item)
-		item.is_transfer_pending = false
 	
 	
 	func validate_move_data() -> bool:
