@@ -61,7 +61,7 @@ Loot Goblin uses a simple query language for more control:
 
 Combining multiple terms allows filtering for specific items
 
-Example: `b: ring & r: rare & fcr & !corrupt` will match uncorrupted rare rings with faster cast rate
+Example: `t: ring & r: rare & fcr & !corrupt` will match uncorrupted rare rings with faster cast rate
 
 # File Format
 
