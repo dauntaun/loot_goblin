@@ -207,7 +207,7 @@ func update_tooltip(item: D2Item) -> void:
 		label.newline()
 	
 	# Properties
-	if not item.is_identified:
+	if not item.is_misc and not item.is_identified:
 		label.push_color(D2Colors.COLOR_CORRUPTED)
 		label.add_text("Unidentified")
 		label.pop()
