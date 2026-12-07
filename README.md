@@ -9,7 +9,7 @@ Stash manager for Project Diablo II singleplayer. Loot Goblin helps you:
 
 ![screenshot](https://github.com/dauntaun/loot_goblin/blob/main/assets/screenshot/screenshot1.png "test")
 
-<img src="https://github.com/[favicon.ico](https://github.com/dauntaun/loot_goblin/blob/main/assets/screenshot/filtering.gif )" width="512">
+<img src="https://github.com/dauntaun/loot_goblin/blob/main/assets/screenshot/filtering.gif" width="512">
 
 ## Setup
 
