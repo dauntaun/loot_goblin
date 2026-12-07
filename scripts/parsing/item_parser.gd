@@ -178,6 +178,11 @@ static func _parse_item_at_cursor(cursor: BitCursor, list_start_byte: int) -> D2
 	
 	if item.is_tome:
 		cursor.discard_bits(5)
+	
+	# S14 oddity
+	if not item.is_identified and item.item_version == D2Item.ItemVersion.PD2_SEASON14 and (item.rarity == D2Item.ItemRarity.UNIQUE or item.rarity == D2Item.ItemRarity.SET):
+		cursor.discard_bits(4) #TODO check if this applies in S13
+	
 	cursor.discard_bits(1)
 	if item.is_armor:
 		if item.item_version == D2Item.ItemVersion.PD2_SEASON13 or item.item_version == D2Item.ItemVersion.PD2_SEASON14:
@@ -357,6 +362,7 @@ static func _parse_item_at_cursor(cursor: BitCursor, list_start_byte: int) -> D2
 			if property.stat_id == 39 or property.stat_id == 41 or property.stat_id == 43 or property.stat_id == 45: # Resists
 				item.total_res += property.params[0]
 	item.length = (cursor._bit_pos>>3) - start_byte
+	
 	return item
 
 
