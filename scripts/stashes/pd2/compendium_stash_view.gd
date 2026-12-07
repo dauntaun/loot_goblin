@@ -12,6 +12,8 @@ func can_add_items(
 	var seen_set_ids: Array[int]
 	
 	for item: D2Item in items:
+		if not item.is_identified:
+			return false
 		match item.rarity:
 			D2Item.ItemRarity.UNIQUE:
 				if not Grail.can_accept_unique(item.unique_id):
