@@ -1,23 +1,13 @@
 # Loot Goblin
 **Works with PD2 Season 14**
 
-![test](https://github.com/dauntaun/loot_goblin/blob/main/assets/screenshot/screenshot1.png "test")
-
-Stash manager for Project Diablo II singleplayer. Main features:
-- Infinite offline item storage
-- View, search and filter items across all saves files
+Stash manager for Project Diablo II singleplayer. Loot Goblin helps you:
+- Store an infinite amount of items offline
+- Search and locate items across all save files
+- Filter items for specific properties
 - Transfer items between save files
-- Import items from PlugY
 
-Supported save files:
-- Read/Write:
-   - Goblin: `*.gstash)`
-   - PD2 shared (shared pages 1-9): `*.stash`
-   - PD2 compendium (unique and set pages): `.compendium`
-   - D2 character (personal page, character and mercenary): `*.d2s`
-- Read-only:
-   - PlugY personal: `*.d2x`
-   - PlugY shared: `*.sss`
+![screenshot](https://github.com/dauntaun/loot_goblin/blob/main/assets/screenshot/screenshot1.png "test")
 
 ## Setup
 
@@ -44,6 +34,16 @@ Goblin save files are stored in:
 
 Automatic backups are stored in:
 `%Appdata%/Roaming/Godot/app_userdata/Loot Goblin/backups`
+
+Supported save files:
+- Read/Write:
+   - Goblin: `*.gstash)`
+   - PD2 shared (shared pages 1-9): `*.stash`
+   - PD2 compendium (unique and set pages): `.compendium`
+   - D2 character (personal page, character and mercenary): `*.d2s`
+- Read-only (for importing items into Loot Goblin):
+   - PlugY personal: `*.d2x`
+   - PlugY shared: `*.sss`
 
 
 # Filtering
