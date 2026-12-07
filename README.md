@@ -2,14 +2,35 @@
 **Works with PD2 Season 14**
 
 Stash manager for Project Diablo II singleplayer. Loot Goblin helps you:
-- Store an infinite amount of items offline
-- Search and locate items across all save files
-- Filter items for specific properties
-- Transfer items between save files
+<details>
+  <summary>📷Store an infinite amount of items offline</summary>
 
-![screenshot](https://github.com/dauntaun/loot_goblin/blob/main/assets/screenshot/screenshot1.png "test")
+  ![Screenshot](./assets/screenshot/store.gif)
 
-<img src="https://github.com/dauntaun/loot_goblin/blob/main/assets/screenshot/filtering.gif" width="512">
+</details>
+
+<details>
+  <summary>📷Search and locate items across all save files</summary>
+
+  ![Screenshot](./assets/screenshot/find.gif)
+
+</details>
+
+<details>
+  <summary>📷Filter items for specific properties</summary>
+
+  ![Screenshot](./assets/screenshot/filter.gif)
+
+</details>
+
+<details>
+  <summary>📷Transfer items between save files</summary>
+
+  ![Screenshot](./assets/screenshot/retrieve.gif)
+
+</details>
+
+![screenshot](./assets/screenshot/screenshot1.png "Main")
 
 ## Setup
 
