@@ -7,7 +7,7 @@ extends Control
 # Main toolbar
 @onready var _save_transfers_button: TransferChangesTrackerGUI = %SaveChanges
 @onready var _cancel_transfers_button: Button = %CancelChanges
-@onready var _reload_button: Button = %ReloadButton
+@onready var _reload_button: WarningButton = %ReloadButton
 
 # Settings
 @onready var _settings_gui: GoblinSettingsGUI = %Settings
@@ -53,6 +53,7 @@ func _ready():
 	_settings_gui.open_backups_button.pressed.connect(func() -> void: OS.shell_open(OS.get_user_data_dir()))
 	_settings_gui.plugy_importer.import_plugy_requested.connect(_import_plugy_items_to_goblin_stash)
 	_reload_button.pressed.connect(_reload_loaded_save_files)
+	_reload_button.warning_shown.connect(func() -> void: _save_transfers_button.show_warning())
 	_settings_gui.load_stash_button.pressed.connect(_stash_loader.popup)
 	_settings_gui.reset_goblin_button.pressed.connect(_reset_goblin_stash_file)
 	_stash_loader.file_selected.connect(_import_save_file)

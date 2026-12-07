@@ -38,7 +38,7 @@ func _forward_scroll_events(event: InputEvent) -> void:
 
 func _update_command_labels() -> void:
 	disabled = _saving_disabled or CommandQueue.is_command_queue_clear()
-	_cancel_button.disabled = disabled
+	_cancel_button.disabled = CommandQueue.is_command_queue_clear()
 	_transfer_panel.update_command_labels()
 
 
@@ -67,6 +67,7 @@ func _hide_changes() -> void:
 
 
 func clear_save_button() -> void:
+	tooltip_text = "Save changes"
 	disabled = true
 	_cancel_button.disabled = true
 	_transfer_panel.clear_command_labels()
@@ -74,11 +75,10 @@ func clear_save_button() -> void:
 
 
 func show_warning() -> void:
-	text = "Save disabled"
+	tooltip_text = "Saving disabled"
 	_saving_disabled = true
 	disabled = true
 
 
 func hide_warning() -> void:
-	text = ""
 	_saving_disabled = false

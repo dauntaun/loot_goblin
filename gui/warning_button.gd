@@ -1,6 +1,7 @@
 class_name WarningButton
 extends Button
 
+signal warning_shown
 
 @export var warning_panel: PanelContainer
 
@@ -13,6 +14,7 @@ func show_warning() -> void:
 	if warning_panel:
 		warning_panel.show()
 	theme_type_variation = "YellowButton"
+	warning_shown.emit()
 
 
 func hide_warning() -> void:
