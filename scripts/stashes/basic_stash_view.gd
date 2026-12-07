@@ -31,7 +31,7 @@ func can_add_items(
 		page_index: int,
 		item_location := D2Item.ItemLocation.STORED,
 		store_location := D2Item.StoreLocation.NONE) -> bool:
-	return true
+	return _items.size() + items.size() <= D2ItemList.MAX_ITEM_COUNT
 
 
 func add_item(item: D2Item) -> void:

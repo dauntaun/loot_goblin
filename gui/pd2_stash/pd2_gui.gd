@@ -108,7 +108,7 @@ func _on_selected_item_tree_exited(item_rect: ItemRect) -> void:
 
 
 func _update_selection() -> void:
-	var selected_items: Array[D2Item] = []
+	var selected_items: Array[D2Item]
 	
 	for item_rect: ItemRect in _selected_item_rects:
 		if is_instance_valid(item_rect):

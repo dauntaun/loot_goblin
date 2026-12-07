@@ -6,6 +6,8 @@ signal bytes_shifted(delta: int, from_offset: int)
 
 static var stash_id_counter := 0
 
+const MAX_ITEM_COUNT := 65536
+
 var stash_id: int
 var init_successful: bool
 var _data: PackedByteArray
@@ -36,7 +38,7 @@ func _init(cursor: BitCursor) -> void:
 
 
 func verify_header() -> bool:
-	return _data.decode_u16(_start_byte) == ItemParser.ITEM_SIGNATURE
+	return _data.decode_u16(_start_byte) == ItemParser.ITEM_SIGNATURE and _items.size() <= MAX_ITEM_COUNT
 
 
 func get_items() -> Array[D2Item]:
