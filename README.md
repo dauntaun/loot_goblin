@@ -21,7 +21,9 @@ Supported save files:
 
 ## Setup
 
-**!!! Important !!!**
+## **!!! Important !!!**
+
+**Recommended to backup your saves before using**
 
 ```
 Diablo II needs to be closed or in the main menu / character select for save files to stay in sync in Loot Goblin
@@ -31,7 +33,6 @@ Diablo II reads save files into memory when entering a game and re-writes them w
 Outside changes made in Loot Goblin will be overwritten by Diablo II while the game is running
 
 When Loot Goblin detects outside changes to loaded save files, exit the game and reload Loot Goblin
-
 ```
 
 Choose the PD2 save folder location in settings (`Save` folder in the Diablo II installation containing `pd2_shared.stash`). Choose which stash page should be selected by default and whether to automatically store items from this page on startup.
