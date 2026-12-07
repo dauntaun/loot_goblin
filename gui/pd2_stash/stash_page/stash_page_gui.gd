@@ -32,6 +32,8 @@ var _initialized := false
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	CommandQueue.queue_committed.connect(func() -> void:
 		for item_rect: ItemRect in _item_rect_mapping.values():
 			item_rect.add_theme_stylebox_override("panel", StyleBoxEmpty.new()))
