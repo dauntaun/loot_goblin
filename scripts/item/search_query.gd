@@ -654,6 +654,8 @@ class CompiledStringQuery:
 				return _matches_property_pseudo(item, numeric_expression, [48, 49, 50, 51, 54, 55])
 			"stats":
 				return _matches_property_pseudo(item, numeric_expression, [0, 1, 2, 3])
+			"anyclass":
+				return _matches_property(item, numeric_expression, 83)
 			"ama":
 				return _matches_multi_param_property(item, numeric_expression, 83, 0)
 			"sor":
@@ -668,42 +670,58 @@ class CompiledStringQuery:
 				return _matches_multi_param_property(item, numeric_expression, 83, 5)
 			"ass":
 				return _matches_multi_param_property(item, numeric_expression, 83, 6)
+			"anytab":
+				return _matches_property(item, numeric_expression, 188)
+			"amatab":
+				return _matches_any_multi_param_property(item, numeric_expression, 188, [0, 1, 2])
 			"amatab1":
 				return _matches_multi_param_property(item, numeric_expression, 188, 0)
 			"amatab2":
 				return _matches_multi_param_property(item, numeric_expression, 188, 1)
 			"amatab3":
 				return _matches_multi_param_property(item, numeric_expression, 188, 2)
+			"sortab":
+				return _matches_any_multi_param_property(item, numeric_expression, 188, [8, 9, 10])
 			"sortab1":
 				return _matches_multi_param_property(item, numeric_expression, 188, 8)
 			"sortab2":
 				return _matches_multi_param_property(item, numeric_expression, 188, 9)
 			"sortab3":
 				return _matches_multi_param_property(item, numeric_expression, 188, 10)
+			"nectab":
+				return _matches_any_multi_param_property(item, numeric_expression, 188, [16, 17, 18])
 			"nectab1":
 				return _matches_multi_param_property(item, numeric_expression, 188, 16)
 			"nectab2":
 				return _matches_multi_param_property(item, numeric_expression, 188, 17)
 			"nectab3":
 				return _matches_multi_param_property(item, numeric_expression, 188, 18)
+			"paltab":
+				return _matches_any_multi_param_property(item, numeric_expression, 188, [24, 25, 26])
 			"paltab1":
 				return _matches_multi_param_property(item, numeric_expression, 188, 24)
 			"paltab2":
 				return _matches_multi_param_property(item, numeric_expression, 188, 25)
 			"paltab3":
 				return _matches_multi_param_property(item, numeric_expression, 188, 26)
+			"bartab":
+				return _matches_any_multi_param_property(item, numeric_expression, 188, [32, 33, 34])
 			"bartab1":
 				return _matches_multi_param_property(item, numeric_expression, 188, 32)
 			"bartab2":
 				return _matches_multi_param_property(item, numeric_expression, 188, 33)
 			"bartab3":
 				return _matches_multi_param_property(item, numeric_expression, 188, 34)
+			"drutab":
+				return _matches_any_multi_param_property(item, numeric_expression, 188, [40, 41, 42])
 			"drutab1":
 				return _matches_multi_param_property(item, numeric_expression, 188, 40)
 			"drutab2":
 				return _matches_multi_param_property(item, numeric_expression, 188, 41)
 			"drutab3":
 				return _matches_multi_param_property(item, numeric_expression, 188, 42)
+			"asstab":
+				return _matches_any_multi_param_property(item, numeric_expression, 188, [48, 49, 50])
 			"asstab1":
 				return _matches_multi_param_property(item, numeric_expression, 188, 48)
 			"asstab2":
@@ -716,14 +734,7 @@ class CompiledStringQuery:
 	static func _matches_property(item: D2Item, numeric_expression: NumericExpression, stat_id: int) -> bool:
 		for prop: Dictionary in item.all_properties:
 			if prop.stat_id == stat_id:
-				return NumericExpression.matches(numeric_expression, prop.params[0])
-		return false
-	
-	static func _matches_multi_param_property(item: D2Item, numeric_expression: NumericExpression, stat_id: int, param_one: int) -> bool:
-		for prop: Dictionary in item.all_properties:
-			if prop.stat_id == stat_id:
-				if prop.params[0] == param_one:
-					return NumericExpression.matches(numeric_expression, prop.params[1])
+				return NumericExpression.matches(numeric_expression, prop.params[-1])
 		return false
 	
 	static func _matches_property_pseudo(item: D2Item, numeric_expression: NumericExpression, stat_ids: Array[int]) -> bool:
@@ -736,6 +747,19 @@ class CompiledStringQuery:
 		if numeric_expression.operator == NumericExpression.Operator.EXISTS:
 			return found
 		return NumericExpression.matches(numeric_expression, value_sum)
+	
+	static func _matches_multi_param_property(item: D2Item, numeric_expression: NumericExpression, stat_id: int, param_one: int) -> bool:
+		for prop: Dictionary in item.all_properties:
+			if prop.stat_id == stat_id:
+				if prop.params[0] == param_one:
+					return NumericExpression.matches(numeric_expression, prop.params[1])
+		return false
+	
+	static func _matches_any_multi_param_property(item: D2Item, numeric_expression: NumericExpression, stat_id: int, params: Array[int]) -> bool:
+		for param: int in params:
+			if _matches_multi_param_property(item, numeric_expression, stat_id, param):
+				return true
+		return false
 	
 	func _compile_single_term(term: String, negated: bool, conditional: bool) -> Dictionary:
 		var numeric_expression := NumericExpression.parse(term)
@@ -971,6 +995,15 @@ class NumericExpression:
 		"wsm": true,
 		"mindmg": true,
 		"maxdmg": true,
+		"amatab": true,
+		"sortab": true,
+		"nectab": true,
+		"paltab": true,
+		"bartab": true,
+		"drutab": true,
+		"asstab": true,
+		"anytab": true,
+		"anyclass": true,
 	}
 	
 	var key: String
