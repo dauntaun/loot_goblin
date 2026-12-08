@@ -437,6 +437,7 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("4_1u8w0")
 warning_panel = NodePath("../ReloadWarning")
+warning_tooltip = "Save files were accessed or modified, reload to sync"
 
 [node name="ReloadTimer" type="Timer" parent="MarginContainer/Stash/HBoxContainer/PanelContainer/HBoxContainer/ReloadButton" unique_id=1763119666]
 unique_name_in_owner = true
@@ -455,7 +456,8 @@ icon = ExtResource("7_qsp4k")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("9_0cp0l")
-warning_panel = NodePath("../UpdateWarning")
+warning_panel = NodePath("../ReloadWarning")
+warning_tooltip = "New version available on GitHub"
 
 [node name="GithubRequest" type="HTTPRequest" parent="MarginContainer/Stash/HBoxContainer/PanelContainer/HBoxContainer/SettingsView" unique_id=244685665]
 unique_name_in_owner = true
@@ -481,6 +483,20 @@ disabled = true
 icon = ExtResource("29_htxhm")
 expand_icon = true
 
+[node name="ReloadWarning" type="PanelContainer" parent="MarginContainer/Stash/HBoxContainer/PanelContainer/HBoxContainer" unique_id=714526178]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0cp0l")
+
+[node name="Label" type="Label" parent="MarginContainer/Stash/HBoxContainer/PanelContainer/HBoxContainer/ReloadWarning" unique_id=1722414677]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.90588236, 0.90588236, 0.015686275, 1)
+theme_override_font_sizes/font_size = 27
+text = "!"
+
 [node name="PD2View" type="Button" parent="MarginContainer/Stash/HBoxContainer/PanelContainer/HBoxContainer" unique_id=1031039175 node_paths=PackedStringArray("target_control")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 0)
@@ -492,36 +508,6 @@ action_mode = 0
 text = "Transfer"
 script = ExtResource("10_4lmeg")
 target_control = NodePath("../../../../MainSelector/MainView/PD2GUI")
-
-[node name="ReloadWarning" type="PanelContainer" parent="MarginContainer/Stash/HBoxContainer/PanelContainer/HBoxContainer" unique_id=714526178]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(38, 0)
-layout_mode = 2
-tooltip_text = "Save files were accessed or modified, reload to sync"
-theme_override_styles/panel = SubResource("StyleBoxFlat_0cp0l")
-
-[node name="Label" type="Label" parent="MarginContainer/Stash/HBoxContainer/PanelContainer/HBoxContainer/ReloadWarning" unique_id=1722414677]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.90588236, 0.90588236, 0.015686275, 1)
-theme_override_font_sizes/font_size = 27
-text = "!"
-
-[node name="UpdateWarning" type="PanelContainer" parent="MarginContainer/Stash/HBoxContainer/PanelContainer/HBoxContainer" unique_id=378956471]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(38, 0)
-layout_mode = 2
-tooltip_text = "New version available on GitHub"
-theme_override_styles/panel = SubResource("StyleBoxFlat_0cp0l")
-
-[node name="Label" type="Label" parent="MarginContainer/Stash/HBoxContainer/PanelContainer/HBoxContainer/UpdateWarning" unique_id=578506711]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.90588236, 0.90588236, 0.015686275, 1)
-theme_override_font_sizes/font_size = 27
-text = "!"
 
 [node name="MainSelector" type="TabContainer" parent="MarginContainer/Stash" unique_id=1838158964]
 unique_name_in_owner = true

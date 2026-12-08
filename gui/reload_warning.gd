@@ -6,7 +6,7 @@ var _pd2_save: PD2SaveFile
 
 
 func _ready() -> void:
-	hide_warning()
+	super()
 	StashRegistry.registration_completed.connect(_start_monitoring_changes)
 	reload_timer.timeout.connect(_check_for_changes)
 

@@ -6,7 +6,7 @@ const GITHUB_URL := "https://api.github.com/repos/dauntaun/loot_goblin/releases/
 
 
 func _ready() -> void:
-	hide_warning()
+	super()
 	_github_request.request_completed.connect(_on_request_completed)
 	if GlobalSettings.check_for_updates:
 		_github_request.request(GITHUB_URL)
