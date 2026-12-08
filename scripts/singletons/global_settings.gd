@@ -29,6 +29,7 @@ const SETTINGS := {
 	"default_goblin_source": {"section": GLOBAL_SECTION, "default": 1, "min": 0, "max": 1},
 	"load_goblin": {"section": GLOBAL_SECTION, "default": true},
 	"instant_search": {"section": GLOBAL_SECTION, "default": true},
+	"double_click_transfer": {"section": GLOBAL_SECTION, "default": true},
 	"show_goblin_tooltips": {"section": GLOBAL_SECTION, "default": true},
 	"show_pd2_tooltips": {"section": GLOBAL_SECTION, "default": true},
 	"show_ilvl_in_tooltips": {"section": GLOBAL_SECTION, "default": false},
@@ -57,6 +58,7 @@ var default_goblin_source: int
 var load_goblin: bool
 var max_backups: int
 var instant_search: bool
+var double_click_transfer: bool
 var show_goblin_tooltips: bool
 var show_pd2_tooltips: bool
 var show_ilvl_in_tooltips: bool

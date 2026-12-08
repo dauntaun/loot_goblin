@@ -153,11 +153,10 @@ size_flags_horizontal = 3
 focus_behavior_recursive = 2
 theme = SubResource("Theme_82xsv")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_1u8w0")
-current_tab = 4
+current_tab = 0
 tabs_visible = false
 
 [node name="Global" type="ScrollContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs" unique_id=465583009]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -300,6 +299,25 @@ size_flags_horizontal = 3
 text = "Instant item search"
 
 [node name="InstantSearch" type="CheckBox" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Characters" unique_id=274816361]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme = SubResource("Theme_82xsv")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cegan")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_82xsv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_getpj")
+
+[node name="Characters8" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global" unique_id=676022427]
+layout_mode = 2
+tooltip_text = "Transfer items on left mouse button double click"
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Characters8" unique_id=654512814]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Transfer on double click"
+
+[node name="DoubleClick" type="CheckBox" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Characters8" unique_id=1371679001]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -970,6 +988,7 @@ focus_mode = 0
 text = "Reset"
 
 [node name="Updates" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs" unique_id=797038563]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 8
 metadata/_tab_index = 4

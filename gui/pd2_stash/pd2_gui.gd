@@ -39,7 +39,7 @@ func _ready() -> void:
 
 
 func _on_item_rect_clicked(item_rect: ItemRect, double_click: bool) -> void:
-	if double_click and ItemSelection.can_transfer_selection():
+	if double_click and ItemSelection.can_transfer_selection() and GlobalSettings.double_click_transfer:
 		ItemSelection.transfer_selection()
 		return
 	if Input.is_key_pressed(KEY_CTRL):

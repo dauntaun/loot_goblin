@@ -20,6 +20,7 @@ const FILE_FONT = preload("uid://cen8snwgwauy1")
 @onready var _choose_load_goblin: CheckBox = %LoadGoblin
 @onready var _reset_goblin_debug: Control = %ResetGoblinDebug
 @onready var _choose_instant_search: CheckBox = %InstantSearch
+@onready var _choose_double_click: CheckBox = %DoubleClick
 @onready var _choose_goblin_tooltips: CheckBox = %StashTooltips
 @onready var _choose_pd2_tooltips: CheckBox = %PD2Tooltips
 @onready var _choose_ilvl_tooltips: CheckBox = %IlvlTooltips
@@ -69,6 +70,7 @@ func _ready() -> void:
 	# Connect to global settings
 	_choose_load_goblin.toggled.connect(GlobalSettings.update_setting.bind("load_goblin"))
 	_choose_instant_search.toggled.connect(GlobalSettings.update_setting.bind("instant_search"))
+	_choose_double_click.toggled.connect(GlobalSettings.update_setting.bind("double_click_transfer"))
 	_choose_goblin_tooltips.toggled.connect(GlobalSettings.update_setting.bind("show_goblin_tooltips"))
 	_choose_pd2_tooltips.toggled.connect(GlobalSettings.update_setting.bind("show_pd2_tooltips"))
 	_choose_ilvl_tooltips.toggled.connect(GlobalSettings.update_setting.bind("show_ilvl_in_tooltips"))
@@ -175,6 +177,7 @@ func sync_controls_with_settings() -> void:
 	_choose_collection.selected = GlobalSettings.default_collection
 	_choose_goblin_source.selected = GlobalSettings.default_goblin_source
 	_choose_instant_search.button_pressed = GlobalSettings.instant_search
+	_choose_double_click.button_pressed = GlobalSettings.double_click_transfer
 	_choose_goblin_tooltips.button_pressed = GlobalSettings.show_goblin_tooltips
 	_choose_pd2_tooltips.button_pressed = GlobalSettings.show_pd2_tooltips
 	_choose_ilvl_tooltips.button_pressed = GlobalSettings.show_ilvl_in_tooltips

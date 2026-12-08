@@ -205,7 +205,7 @@ func _on_items_selected(items: Array[D2Item]) -> void:
 
 
 func _on_item_double_clicked() -> void:
-	if _pd2_gui.visible and ItemSelection.can_transfer_selection():
+	if _pd2_gui.visible and ItemSelection.can_transfer_selection() and GlobalSettings.double_click_transfer:
 		ItemSelection.transfer_selection()
 		_context_menu.disable_option(StashContextMenu.ContextOption.SEND, true)
 
