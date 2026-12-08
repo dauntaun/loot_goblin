@@ -36,8 +36,12 @@ func init_rect(item: D2Item) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			rect_clicked.emit(event.double_click)
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				rect_clicked.emit(event.double_click)
+				TooltipHandler.hide_tooltip()
+			elif Rect2(Vector2.ZERO, size).has_point(event.position) and GlobalSettings.show_pd2_tooltips:
+				TooltipHandler.show_tooltip_above_target(_item, self)
 
 
 func hide_background_texture() -> void:
@@ -45,7 +49,8 @@ func hide_background_texture() -> void:
 
 
 func _show_tooltip() -> void:
-	if GlobalSettings.show_pd2_tooltips:
+	grab_click_focus()
+	if GlobalSettings.show_pd2_tooltips and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		TooltipHandler.show_tooltip_above_target(_item, self)
 
 
