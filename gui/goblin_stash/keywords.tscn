@@ -766,20 +766,6 @@ size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "xp"
 
-[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer31" unique_id=1383922548]
-layout_mode = 2
-
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer14" unique_id=91376966]
-layout_mode = 2
-size_flags_horizontal = 8
-text = "All Skills"
-
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer31/HBoxContainer14" unique_id=1491809900]
-layout_mode = 2
-size_flags_horizontal = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
-text = "skills"
-
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/GridContainer" unique_id=1677492567]
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
@@ -2692,22 +2678,8 @@ theme_override_styles/panel = ExtResource("1_tmf38")
 
 [node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/PanelContainer" unique_id=982623580]
 layout_mode = 2
-text = "Amazon Skills"
+text = "Skills"
 horizontal_alignment = 1
-
-[node name="HBoxContainer15" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer25" unique_id=1694378136]
-layout_mode = 2
-
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer15" unique_id=665871973]
-layout_mode = 2
-size_flags_horizontal = 8
-text = "Amazon"
-
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer15" unique_id=370836739]
-layout_mode = 2
-size_flags_horizontal = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
-text = "ama"
 
 [node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer25" unique_id=1428519609]
 layout_mode = 2
@@ -2715,37 +2687,152 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer16" unique_id=567149978]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Bow and Crossbow"
+text = "All Skill Levels"
 
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer16" unique_id=1953590560]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
-text = "amatab1"
+text = "skills"
 
-[node name="HBoxContainer17" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer25" unique_id=1461381173]
+[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer25" unique_id=916546422]
 layout_mode = 2
 
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer17" unique_id=1794026762]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer14" unique_id=408984852]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer14/HBoxContainer" unique_id=297686633]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Any Class"
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer14/HBoxContainer" unique_id=1799108035]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8396248, 0.873257, 0.96903044, 1)
+theme_override_fonts/font = ExtResource("2_r0db3")
+text = "[Pseudo]"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer14" unique_id=125183872]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "anyclass"
+
+[node name="HBoxContainer15" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer25" unique_id=2057177305]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer15" unique_id=1199187881]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer15/HBoxContainer" unique_id=235688174]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Any Tab"
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer15/HBoxContainer" unique_id=520002840]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8396248, 0.873257, 0.96903044, 1)
+theme_override_fonts/font = ExtResource("2_r0db3")
+text = "[Pseudo]"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer15" unique_id=292243059]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "anytab"
+
+[node name="VBoxContainer34" type="VBoxContainer" parent="PanelContainer/GridContainer" unique_id=1038798616]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/GridContainer/VBoxContainer34" unique_id=1158058262]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_tmf38")
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/PanelContainer" unique_id=1810812260]
+layout_mode = 2
+text = "Amazon Skills"
+horizontal_alignment = 1
+
+[node name="HBoxContainer15" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer34" unique_id=1936061800]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer15" unique_id=679115719]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Amazon"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer15" unique_id=783556482]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "ama"
+
+[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer34" unique_id=2068404589]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer14" unique_id=1805050728]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer14/HBoxContainer" unique_id=230787998]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Any Tab"
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer14/HBoxContainer" unique_id=1695961604]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8396248, 0.873257, 0.96903044, 1)
+theme_override_fonts/font = ExtResource("2_r0db3")
+text = "[Pseudo]"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer14" unique_id=1551462370]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "amatab"
+
+[node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer34" unique_id=250634648]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer16" unique_id=931210999]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Bow and Crossbow"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer16" unique_id=354526849]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "amatab1"
+
+[node name="HBoxContainer17" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer34" unique_id=1268001471]
+layout_mode = 2
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer17" unique_id=826274516]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Passive and Magic"
 
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer17" unique_id=1244370593]
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer17" unique_id=214341199]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "amatab2"
 
-[node name="HBoxContainer18" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer25" unique_id=622630939]
+[node name="HBoxContainer18" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer34" unique_id=52271559]
 layout_mode = 2
 
-[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer18" unique_id=1588144829]
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer18" unique_id=1580699809]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Javelin and Spear"
 
-[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer18" unique_id=923248962]
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer34/HBoxContainer18" unique_id=1063575461]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
@@ -2779,6 +2866,30 @@ layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "sor"
+
+[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer26" unique_id=897509716]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer26/HBoxContainer14" unique_id=1640377897]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer26/HBoxContainer14/HBoxContainer" unique_id=1552567961]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Any Tab"
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer26/HBoxContainer14/HBoxContainer" unique_id=380962076]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8396248, 0.873257, 0.96903044, 1)
+theme_override_fonts/font = ExtResource("2_r0db3")
+text = "[Pseudo]"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer26/HBoxContainer14" unique_id=1574950000]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "sortab"
 
 [node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer26" unique_id=2074440712]
 layout_mode = 2
@@ -2851,6 +2962,30 @@ size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "nec"
 
+[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer27" unique_id=1637752033]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer27/HBoxContainer14" unique_id=1806010604]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer27/HBoxContainer14/HBoxContainer" unique_id=311922013]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Any Tab"
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer27/HBoxContainer14/HBoxContainer" unique_id=1475882384]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8396248, 0.873257, 0.96903044, 1)
+theme_override_fonts/font = ExtResource("2_r0db3")
+text = "[Pseudo]"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer27/HBoxContainer14" unique_id=26184683]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "nectab"
+
 [node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer27" unique_id=622594764]
 layout_mode = 2
 
@@ -2921,6 +3056,30 @@ layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "pal"
+
+[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer28" unique_id=1713324227]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer28/HBoxContainer14" unique_id=1735727548]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer28/HBoxContainer14/HBoxContainer" unique_id=1436084836]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Any Tab"
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer28/HBoxContainer14/HBoxContainer" unique_id=675006976]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8396248, 0.873257, 0.96903044, 1)
+theme_override_fonts/font = ExtResource("2_r0db3")
+text = "[Pseudo]"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer28/HBoxContainer14" unique_id=986131211]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "paltab"
 
 [node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer28" unique_id=1372726918]
 layout_mode = 2
@@ -2993,6 +3152,30 @@ size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "dru"
 
+[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer29" unique_id=1260301836]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer29/HBoxContainer14" unique_id=1355285450]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer29/HBoxContainer14/HBoxContainer" unique_id=522191340]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Any Tab"
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer29/HBoxContainer14/HBoxContainer" unique_id=974333914]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8396248, 0.873257, 0.96903044, 1)
+theme_override_fonts/font = ExtResource("2_r0db3")
+text = "[Pseudo]"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer29/HBoxContainer14" unique_id=1112877539]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "drutab"
+
 [node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer29" unique_id=723208887]
 layout_mode = 2
 
@@ -3063,6 +3246,30 @@ layout_mode = 2
 size_flags_horizontal = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
 text = "ass"
+
+[node name="HBoxContainer14" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer30" unique_id=2069515001]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer30/HBoxContainer14" unique_id=2040398507]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer30/HBoxContainer14/HBoxContainer" unique_id=924115911]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Any Tab"
+
+[node name="Label" type="Label" parent="PanelContainer/GridContainer/VBoxContainer30/HBoxContainer14/HBoxContainer" unique_id=1816085857]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8396248, 0.873257, 0.96903044, 1)
+theme_override_fonts/font = ExtResource("2_r0db3")
+text = "[Pseudo]"
+
+[node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer30/HBoxContainer14" unique_id=1254925790]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnost")
+text = "asstab"
 
 [node name="HBoxContainer16" type="HBoxContainer" parent="PanelContainer/GridContainer/VBoxContainer30" unique_id=1790792052]
 layout_mode = 2
