@@ -2687,7 +2687,7 @@ layout_mode = 2
 [node name="Prop" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer16" unique_id=567149978]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "All Skill Levels"
+text = "All Skills"
 
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer25/HBoxContainer16" unique_id=1953590560]
 layout_mode = 2
