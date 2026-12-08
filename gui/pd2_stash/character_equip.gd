@@ -2,7 +2,7 @@ class_name CharacterEquipGUI
 extends PanelContainer
 
 
-signal item_rect_clicked(item_rect: ItemRect, double_click: bool)
+signal item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool)
 
 const ITEM_RECT_SCENE = preload("uid://dmcf3j2822imo")
 
@@ -114,6 +114,6 @@ func _reset() -> void:
 			node.queue_free()
 
 
-func _relay_item_rect_clicked(double_click: bool, item_rect: ItemRect) -> void:
-	item_rect_clicked.emit(item_rect, double_click)
+func _relay_item_rect_clicked(double_click: bool, right_click: bool, item_rect: ItemRect) -> void:
+	item_rect_clicked.emit(item_rect, double_click, right_click)
 	

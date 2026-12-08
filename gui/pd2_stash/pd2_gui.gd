@@ -30,15 +30,22 @@ func _ready() -> void:
 	_pd2_stash.tab_changed.connect(set_destination_with_current_source.unbind(1))
 	_pd2_stash.item_rect_clicked.connect(_on_item_rect_clicked)
 	_pd2_stash.grid_right_clicked.connect(_on_grid_right_clicked)
+	_pd2_stash.grid_left_clicked.connect(_on_grid_left_clicked)
 	_pd2_character.item_rect_clicked.connect(_on_item_rect_clicked)
 	_pd2_character.grid_right_clicked.connect(_on_grid_right_clicked)
+	_pd2_character.grid_left_clicked.connect(_on_grid_left_clicked)
 	_stash_tab_container.tab_changed.connect(_on_stash_tab_changed)
 	_pd2_character_select.character_selected.connect(_init_character)
 	ItemSelection.selection_cleared.connect(clear_selection)
 	StashRegistry.registration_completed.connect(_init_pd2_gui)
 
 
-func _on_item_rect_clicked(item_rect: ItemRect, double_click: bool) -> void:
+func _on_item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool) -> void:
+	if right_click:
+		var parent := item_rect.get_parent()
+		if parent is StashPageGUI:
+			_on_grid_right_clicked(parent)
+		return
 	if double_click and ItemSelection.can_transfer_selection() and GlobalSettings.double_click_transfer:
 		ItemSelection.transfer_selection()
 		return
@@ -142,6 +149,14 @@ func _on_grid_right_clicked(grid: StashPageGUI) -> void:
 	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, not ItemSelection.can_transfer_selection())
 	_context_menu.position = get_global_mouse_position()
 	_context_menu.popup()
+
+
+func _on_grid_left_clicked(_grid: StashPageGUI) -> void:
+	if Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_SHIFT):
+		return
+	clear_selection()
+	ItemSelection.clear_selection()
+	item_selected.emit()
 
 
 func _on_stash_tab_changed(tab: int) -> void:

@@ -3,8 +3,9 @@ class_name StashPageGUI
 extends Control
 
 
-signal item_rect_clicked(item_rect: ItemRect, double_click: bool)
+signal item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool)
 signal right_clicked_grid
+signal left_clicked_grid
 
 const ITEM_RECT_SCENE = preload("uid://dmcf3j2822imo")
 const MIN_CELL_SIZE := 40
@@ -50,6 +51,8 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			right_clicked_grid.emit()
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			left_clicked_grid.emit()
 
 
 func _notification(what):
@@ -190,6 +193,6 @@ func remove_item(item: D2Item) -> void:
 	_item_rect_mapping.erase(item)
 
 
-func _relay_item_rect_clicked(double_click: bool, item_rect: ItemRect) -> void:
-	item_rect_clicked.emit(item_rect, double_click)
+func _relay_item_rect_clicked(double_click: bool, right_click: bool, item_rect: ItemRect) -> void:
+	item_rect_clicked.emit(item_rect, double_click, right_click)
 	_prev_selected_item = item_rect._item

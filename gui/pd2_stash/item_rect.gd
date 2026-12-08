@@ -1,7 +1,7 @@
 class_name ItemRect
 extends Control
 
-signal rect_clicked(double_click: bool)
+signal rect_clicked(double_click: bool, right_click: bool)
 
 @onready var quantity_label: Label = %QuantityLabel
 @onready var background_texture: TextureRect = %BackgroundTexture
@@ -38,10 +38,13 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
-				rect_clicked.emit(event.double_click)
+				rect_clicked.emit(event.double_click, false)
 				TooltipHandler.hide_tooltip()
 			elif Rect2(Vector2.ZERO, size).has_point(event.position) and GlobalSettings.show_pd2_tooltips:
 				TooltipHandler.show_tooltip_above_target(_item, self)
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			if event.pressed:
+				rect_clicked.emit(event.double_click, true)
 
 
 func hide_background_texture() -> void:

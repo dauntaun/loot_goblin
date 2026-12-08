@@ -1,8 +1,9 @@
 class_name PD2StashGUI
 extends TabContainer
 
-signal item_rect_clicked(item_rect: ItemRect, double_click: bool)
+signal item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool)
 signal grid_right_clicked(grid: StashPageGUI)
+signal grid_left_clicked(grid: StashPageGUI)
 
 @onready var _unloaded_label: Control = %PD2UnloadedLabel
 
@@ -30,11 +31,13 @@ func _ready() -> void:
 		var stash_page := get_child(i) as StashPageGUI
 		stash_page.item_rect_clicked.connect(_relay_item_rect_clicked)
 		stash_page.right_clicked_grid.connect(_relay_right_clicked_grid.bind(stash_page))
+		stash_page.left_clicked_grid.connect(func() -> void: grid_left_clicked.emit(stash_page))
 		_shared_pages.append(stash_page)
 	
 	tab_changed.connect(_on_tab_changed)
 	_personal_page.item_rect_clicked.connect(_relay_item_rect_clicked)
 	_personal_page.right_clicked_grid.connect(_relay_right_clicked_grid.bind(_personal_page))
+	_personal_page.left_clicked_grid.connect(func() -> void: grid_left_clicked.emit(_personal_page))
 
 
 func init_shared_pages(pd2_pages: PagedStashView) -> void:
@@ -147,8 +150,8 @@ func _on_tab_changed(_tab: int) -> void:
 	_unloaded_label.visible = not _initialized_personal
 
 
-func _relay_item_rect_clicked(item_rect: ItemRect, double_click: bool) -> void:
-	item_rect_clicked.emit(item_rect, double_click)
+func _relay_item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool) -> void:
+	item_rect_clicked.emit(item_rect, double_click, right_click)
 
 
 func _relay_right_clicked_grid(grid: StashPageGUI) -> void:
