@@ -42,7 +42,7 @@ func _on_item_rect_clicked(item_rect: ItemRect, double_click: bool) -> void:
 	if double_click and ItemSelection.can_transfer_selection() and GlobalSettings.double_click_transfer:
 		ItemSelection.transfer_selection()
 		return
-	if Input.is_key_pressed(KEY_CTRL):
+	if Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_SHIFT):
 		if item_rect in _selected_item_rects:
 			_deselect_item(item_rect)
 		else:

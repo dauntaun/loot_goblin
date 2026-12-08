@@ -96,7 +96,7 @@ func _monitor_double_click(event: InputEvent) -> void:
 
 
 func _on_item_tooltip_pressed(_toggled: bool, item: D2Item, button: Button) -> void:
-	if Input.is_key_pressed(KEY_CTRL):
+	if Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_SHIFT):
 		if item in _selected_items:
 			_selected_items.erase(item)
 			button.set_pressed_no_signal(false)
