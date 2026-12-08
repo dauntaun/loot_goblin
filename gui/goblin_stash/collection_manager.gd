@@ -83,6 +83,8 @@ func _on_collection_renamed() -> void:
 	var chosen_name := row.get_text(0)
 	
 	var collection_id: int = row.get_metadata(0)
+	if chosen_name == StashRegistry.get_collection_name(collection_id):
+		return
 	var rename_collection_record := CommandQueue.RenameCollectionCommand.new(collection_id, chosen_name)
 	CommandQueue.record_command(rename_collection_record)
 
