@@ -34,7 +34,7 @@ const PROPERTY_REGEX_PATTERN_BY_CORRUPT_VALUE := {
 	31: "Faster Cast Rate|Poison Skill Damage",
 	32: "Socketed",
 	33: "Enhanced Defense",
-	34: "Half Freeze Duration|Replenish Life",
+	34: "Replenish Life", # Legacy
 	35: "Faster Hit Recovery",
 	36: r"Fire Resist \+\d+%",
 	37: r"Cold Resist \+\d+%",
@@ -79,7 +79,8 @@ const PROPERTY_REGEX_PATTERN_BY_CORRUPT_VALUE := {
 	76: "Ignore Target's Defense",
 	77: "Damage to Undead|Attack Rating against Undead",
 	78: "Deadly Strike|Density|Experience",
-	91: "to Monster Defense Per Hit"
+	91: "to Monster Defense Per Hit",
+	92: "Half Freeze Duration",
 }
 
 @export var compact_tooltip: bool = false
