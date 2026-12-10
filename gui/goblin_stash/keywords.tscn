@@ -163,7 +163,7 @@ theme_override_constants/separation = 0
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer12/HBoxContainer" unique_id=996522932]
 layout_mode = 2
 size_flags_horizontal = 10
-text = "type:/t: "
+text = "type: or t: "
 
 [node name="Keyword2" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer12/HBoxContainer" unique_id=1259585122]
 layout_mode = 2
@@ -187,7 +187,7 @@ theme_override_constants/separation = 0
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer13/HBoxContainer" unique_id=538864529]
 layout_mode = 2
 size_flags_horizontal = 10
-text = "base:/b:"
+text = "base: or b:"
 
 [node name="Keyword2" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer13/HBoxContainer" unique_id=1081825365]
 layout_mode = 2
@@ -211,7 +211,7 @@ theme_override_constants/separation = 0
 [node name="Keyword" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer15/HBoxContainer" unique_id=141893523]
 layout_mode = 2
 size_flags_horizontal = 10
-text = "prop:/p:"
+text = "prop: or p:"
 
 [node name="Keyword2" type="Label" parent="PanelContainer/GridContainer/VBoxContainer16/HBoxContainer15/HBoxContainer" unique_id=1012759041]
 layout_mode = 2
