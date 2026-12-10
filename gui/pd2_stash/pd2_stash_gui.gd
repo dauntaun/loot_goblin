@@ -146,8 +146,11 @@ func _on_item_removed_from_personal_stash(item: D2Item) -> void:
 		_personal_page.remove_item(item)
 
 
-func _on_tab_changed(_tab: int) -> void:
-	_unloaded_label.visible = not _initialized_personal
+func _on_tab_changed(tab: int) -> void:
+	if tab == 0:
+		_unloaded_label.visible = not _initialized_personal
+	else:
+		_unloaded_label.visible = not _initialized_shared
 
 
 func _relay_item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool) -> void:
