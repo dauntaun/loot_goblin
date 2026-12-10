@@ -8,7 +8,8 @@ const MERC_SIGNATURE := 0x666a # jf
 const NAME_BYTE_OFFSET := 20
 const NAME_BYTE_LENGTH := 16
 const STATUS_FLAGS_BYTE_OFFSET := 36
-const HARDCORE_STATUS_BIT := 1 << 2
+const HARDCORE_STATUS_BITMASK := 4
+const DEATH_STATUS_BITMASK := 8
 const CLASS_BYTE_OFFSET := 40
 const LEVEL_BYTE_OFFSET := 43
 const ATTRIBUTES_BYTE_OFFSET := 765
@@ -58,6 +59,7 @@ var character_class_code: int
 var character_class_name: String
 var character_level: int
 var is_hardcore: bool
+var has_died: bool
 
 
 func load_file() -> void:
@@ -75,7 +77,8 @@ func load_file() -> void:
 			break
 		character_name += char(char_code)
 	
-	is_hardcore = data.decode_u8(STATUS_FLAGS_BYTE_OFFSET) & HARDCORE_STATUS_BIT
+	is_hardcore = data.decode_u8(STATUS_FLAGS_BYTE_OFFSET) & HARDCORE_STATUS_BITMASK
+	has_died = data.decode_u8(STATUS_FLAGS_BYTE_OFFSET) & DEATH_STATUS_BITMASK
 	character_class_code = data.decode_u8(CLASS_BYTE_OFFSET)
 	character_class_name = CLASS_NAMES[character_class_code]
 	character_level = data.decode_u8(LEVEL_BYTE_OFFSET)

@@ -11,6 +11,7 @@ var character_class_code: int
 var character_class_name: String
 var character_level: int
 var is_hardcore: bool
+var is_dead: bool
 
 
 func _init() -> void:
