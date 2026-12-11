@@ -193,11 +193,11 @@ bg_color = Color(0.1, 0.1, 0.1, 0.6)
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_c4sjg"]
 
+[sub_resource type="ButtonGroup" id="ButtonGroup_qnost"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_wnkbs"]
+
 [sub_resource type="ButtonGroup" id="ButtonGroup_f6a44"]
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_0cbny"]
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_hrvbo"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_htxhm"]
 
@@ -223,7 +223,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ig7tw")
-enable_debug = true
 
 [node name="StashLoader" type="FileDialog" parent="." unique_id=1557473263]
 unique_name_in_owner = true
@@ -2478,15 +2477,15 @@ script = ExtResource("7_yaehf")
 
 [node name="Button4" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1186643183 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_f6a44")
+button_group = SubResource("ButtonGroup_qnost")
 
 [node name="Button5" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=564218416 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_0cbny")
+button_group = SubResource("ButtonGroup_wnkbs")
 
 [node name="Button6" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1420966950 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_hrvbo")
+button_group = SubResource("ButtonGroup_f6a44")
 
 [node name="BottomTableInfo" type="PanelContainer" parent="MarginContainer/Stash" unique_id=2066197238]
 custom_minimum_size = Vector2(0, 38)
