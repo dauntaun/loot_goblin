@@ -31,6 +31,7 @@ func refresh() -> void:
 	_tree.clear()
 	_tree.create_item() # Root
 	_disable_conditional_buttons(true)
+	_add_button.disabled = CommandQueue.is_command_queue_blocked()
 	var collection_ids := StashRegistry.get_goblin_collection_ids()
 	for collection_id: int in collection_ids:
 		var row := _tree.create_item()
