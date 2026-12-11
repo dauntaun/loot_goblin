@@ -9,19 +9,20 @@ extends Control
 
 
 func _ready() -> void:
-	GlobalSettings.debug_enabled.connect(show_selection_debug)
-	if not GlobalSettings.debug_mode:
-		hide()
-
-
-func show_selection_debug() -> void:
-	show()
 	clear_labels()
 	ItemSelection.selection_changed.connect(update_labels)
 	ItemSelection.destination_changed.connect(update_labels.unbind(1))
 	ItemSelection.active_character_changed.connect(update_labels.unbind(1))
 	ItemSelection.active_collection_changed.connect(update_labels.unbind(1))
 	ItemSelection.active_page_changed.connect(update_labels.unbind(1))
+	
+	visible = GlobalSettings.debug_info
+	GlobalSettings.setting_changed.connect(_toggle_visibility)
+
+
+func _toggle_visibility(value: Variant, setting: String) -> void:
+	if setting == "debug_info":
+		visible = value
 
 
 func update_labels() -> void:

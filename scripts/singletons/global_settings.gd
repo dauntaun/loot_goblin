@@ -1,8 +1,7 @@
 # GlobalSettings
 extends Node
 
-signal setting_changed(setting: String, value: Variant)
-signal debug_enabled
+signal setting_changed(value: Variant, setting: String)
 signal config_loaded
 signal config_saved
 
@@ -37,6 +36,7 @@ const SETTINGS := {
 	"max_backups": {"section": GLOBAL_SECTION, "default": 5, "min": 0, "max": 10},
 	"background_color": {"section": GLOBAL_SECTION, "default": Color("#4f4770")},
 	"check_for_updates": {"section": GLOBAL_SECTION, "default": true},
+	"debug_info": {"section": GLOBAL_SECTION, "default": false},
 
 	# PD2
 	"pd2_folder": {"section": PD2_SECTION, "default": "C:/Program Files (x86)/Diablo II/Save"},
@@ -52,6 +52,7 @@ var version: String
 var debug_mode := false
 var force_update_cache := false
 # Setting vars
+var debug_info: bool
 var default_source: int
 var default_collection: int
 var default_goblin_source: int
@@ -94,7 +95,6 @@ func _ready() -> void:
 
 func enable_debug() -> void:
 	debug_mode = true
-	debug_enabled.emit()
 
 
 func get_shared_stash_path() -> String:

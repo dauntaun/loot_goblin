@@ -28,6 +28,7 @@ const FILE_FONT = preload("uid://cen8snwgwauy1")
 @onready var _choose_max_backups: SpinBox = %BackupNumber
 @onready var _restore_background_color_button: Button = %UndoColor
 @onready var _choose_background_color: ColorPickerButton = %ChooseColor
+@onready var _choose_debug_info: CheckBox = %ChooseDebug
 # PD2 Settings
 @onready var _pd2_save_folder_picker: FileDialog = %DefaultPD2StashPicker
 @onready var _loaded_pd2_files: GridContainer = %LoadedPD2Files
@@ -78,6 +79,7 @@ func _ready() -> void:
 	_choose_max_backups.value_changed.connect(GlobalSettings.update_setting.bind("max_backups"))
 	_choose_background_color.color_changed.connect(GlobalSettings.update_setting.bind("background_color"))
 	_restore_background_color_button.pressed.connect(_restore_background_color)
+	_choose_debug_info.toggled.connect(GlobalSettings.update_setting.bind("debug_info"))
 	
 	_choose_pd2_save_folder.pressed.connect(_pd2_save_folder_picker.popup)
 	_pd2_save_folder_picker.dir_selected.connect(func(dir: String) -> void:
@@ -184,6 +186,7 @@ func sync_controls_with_settings() -> void:
 	_choose_character_level.value = GlobalSettings.character_level
 	_choose_max_backups.value = GlobalSettings.max_backups
 	_choose_background_color.color = GlobalSettings.background_color
+	_choose_debug_info.button_pressed = GlobalSettings.debug_info
 	
 	_default_folder_line.text = GlobalSettings.pd2_folder
 	_choose_default_stash_page.value = GlobalSettings.pd2_stash_page

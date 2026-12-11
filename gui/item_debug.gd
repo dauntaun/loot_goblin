@@ -16,15 +16,15 @@ extends Control
 
 
 func _ready() -> void:
-	GlobalSettings.debug_enabled.connect(show_item_debug)
-	if not GlobalSettings.debug_mode:
-		hide()
-
-
-func show_item_debug() -> void:
-	show()
 	clear_labels()
 	ItemSelection.selection_changed.connect(update_labels)
+	visible = GlobalSettings.debug_info
+	GlobalSettings.setting_changed.connect(_toggle_visibility)
+
+
+func _toggle_visibility(value: Variant, setting: String,) -> void:
+	if setting == "debug_info":
+		visible = value
 
 
 func update_labels() -> void:

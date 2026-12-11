@@ -365,6 +365,25 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_cegan")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_82xsv")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_getpj")
 
+[node name="Updates" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global" unique_id=176988586]
+layout_mode = 2
+tooltip_text = "Check for updates on startup"
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Updates" unique_id=1642857993]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Check for updates"
+
+[node name="ChooseUpdateCheck" type="CheckBox" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Updates" unique_id=500835407]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme = SubResource("Theme_82xsv")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cegan")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_82xsv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_getpj")
+
 [node name="Characters6" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global" unique_id=819672400]
 layout_mode = 2
 
@@ -383,16 +402,16 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_cegan")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_82xsv")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_getpj")
 
-[node name="Updates" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global" unique_id=176988586]
+[node name="Updates2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global" unique_id=1991406490]
 layout_mode = 2
-tooltip_text = "Check for updates on startup"
+tooltip_text = "Show item and selection debug information"
 
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Updates" unique_id=1642857993]
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Updates2" unique_id=679630391]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Check for updates"
+text = "Enable debug"
 
-[node name="ChooseUpdateCheck" type="CheckBox" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Updates" unique_id=500835407]
+[node name="ChooseDebug" type="CheckBox" parent="MarginContainer/HBoxContainer/MarginContainer/SettingsTabs/Global/Global/Updates2" unique_id=1465192314]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

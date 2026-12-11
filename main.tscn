@@ -28,8 +28,6 @@
 [ext_resource type="Script" uid="uid://ca5msa8j3tiyd" path="res://gui/pd2_stash/pd2_gui.gd" id="17_4k2k6"]
 [ext_resource type="Script" uid="uid://dhj51n3tix73q" path="res://gui/item_transfer_gui.gd" id="17_4lmeg"]
 [ext_resource type="Script" uid="uid://bpwxj1p1ih47x" path="res://gui/goblin_stash/quick_numeric_filters_config.gd" id="17_d2t1y"]
-[ext_resource type="StyleBox" uid="uid://cou8mxx8ie4ac" path="res://gui/resources/custom_theme/panel_stylebox.tres" id="18_0cp0l"]
-[ext_resource type="PackedScene" uid="uid://dfqosv12wxnro" path="res://gui/item_tooltip/item_tooltip.tscn" id="19_d2t1y"]
 [ext_resource type="Script" uid="uid://fut63vcier4j" path="res://gui/pd2_stash/stash_page/materials_page_gui.gd" id="19_h8e4i"]
 [ext_resource type="Script" uid="uid://c1i44eebtrmdq" path="res://gui/goblin_stash/item_tree.gd" id="20_f6a44"]
 [ext_resource type="Script" uid="uid://bdj20u42kbbfv" path="res://gui/settings_shower.gd" id="20_getpj"]
@@ -167,7 +165,19 @@ bg_color = Color(0.1, 0.1, 0.1, 0.3)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_seu75"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c4sjg"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnost"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wnkbs"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qsp4k"]
 
@@ -188,16 +198,6 @@ bg_color = Color(0.1, 0.1, 0.1, 0.3)
 [sub_resource type="ButtonGroup" id="ButtonGroup_0cbny"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_hrvbo"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vivmo"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_detail = 5
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_yfquv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_htxhm"]
 
@@ -223,6 +223,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ig7tw")
+enable_debug = true
 
 [node name="StashLoader" type="FileDialog" parent="." unique_id=1557473263]
 unique_name_in_owner = true
@@ -1836,61 +1837,215 @@ size_flags_vertical = 3
 text_overrun_behavior = 3
 fit_to_longest_item = false
 
-[node name="TabContainer" type="TabContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI" unique_id=1936822289]
+[node name="ItemDebug" type="FoldableContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI" unique_id=1779544654]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qnost")
+folded = true
+title = "Item debug"
+script = ExtResource("20_gngh3")
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug" unique_id=1731366971]
+visible = false
+layout_mode = 2
+columns = 2
+
+[node name="ItemDebugData" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=1995515047]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "data: GOBLIN"
+text_overrun_behavior = 3
+
+[node name="ItemDebugDataID" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=1303929955]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "data_id:"
+text_overrun_behavior = 3
+
+[node name="ItemDebugView" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=1213644584]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "view: GOBLIN"
+text_overrun_behavior = 3
+
+[node name="ItemDebugViewID" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=1268344638]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "view_id:"
+text_overrun_behavior = 3
+
+[node name="ItemDebugID" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=1162194559]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "item_id: 125"
+text_overrun_behavior = 3
+
+[node name="ItemDebugStart" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=1435917161]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "start_byte: 1076"
+text_overrun_behavior = 3
+
+[node name="ItemDebugLength" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=1303380650]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "length: 54"
+text_overrun_behavior = 3
+
+[node name="ItemDebugLocation" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=790865653]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "location_id: STORED"
+text_overrun_behavior = 3
+
+[node name="ItemDebugStore" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=351390798]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "store_id: PD2_STASH"
+text_overrun_behavior = 3
+
+[node name="ItemDebugEquipped" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=147132309]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "equipped_id: 8"
+text_overrun_behavior = 3
+
+[node name="ItemDebugCoord" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=2051892434]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "coord: (0, 0)"
+text_overrun_behavior = 3
+
+[node name="ItemDebugVersion" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/ItemDebug/GridContainer" unique_id=1768839409]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "ver: EXPANSION"
+text_overrun_behavior = 3
+
+[node name="SelectionDebug" type="FoldableContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI" unique_id=109319993]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wnkbs")
+folded = true
+title = "Destination debug"
+script = ExtResource("22_qnost")
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/SelectionDebug" unique_id=927309072]
+visible = false
+layout_mode = 2
+columns = 2
+
+[node name="SelectionDebugDestinationStash" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/SelectionDebug/GridContainer" unique_id=172121175]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "dest_stash:"
+text_overrun_behavior = 3
+
+[node name="SelectionDebugDestinationStashID" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/SelectionDebug/GridContainer" unique_id=1009539220]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "dest_stash_id:"
+text_overrun_behavior = 3
+
+[node name="SelectionDebugDestinationCollection" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/SelectionDebug/GridContainer" unique_id=1323114369]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "dest_goblin:"
+text_overrun_behavior = 3
+
+[node name="SelectionDebugDestinationCharacter" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/SelectionDebug/GridContainer" unique_id=603614640]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "dest_char:"
+text_overrun_behavior = 3
+
+[node name="SelectionDebugDestinationPage" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/SelectionDebug/GridContainer" unique_id=1451815497]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("21_0n3wm")
+text = "dest_page:"
+text_overrun_behavior = 3
+
+[node name="PD2GUI" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI" unique_id=637162578]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxEmpty_c4sjg")
-current_tab = 0
-tabs_visible = false
 
-[node name="PD2GUI" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer" unique_id=637162578]
-layout_mode = 2
-size_flags_vertical = 3
-metadata/_tab_index = 0
-
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI" unique_id=118364883]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI" unique_id=118364883]
 custom_minimum_size = Vector2(502, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer" unique_id=1355846765]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer" unique_id=1355846765]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer" unique_id=685708450]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer" unique_id=685708450]
 layout_mode = 2
 
-[node name="MaterialsPageGUI" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=27369489]
+[node name="MaterialsPageGUI" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=27369489]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 631)
 layout_mode = 2
 theme_override_constants/separation = 0
 script = ExtResource("19_h8e4i")
 
-[node name="StashTabContainer" type="TabContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI" unique_id=288700340]
+[node name="StashTabContainer" type="TabContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI" unique_id=288700340]
 unique_name_in_owner = true
 layout_mode = 2
 current_tab = 0
 tabs_visible = false
 
-[node name="Stash" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=2020840460]
+[node name="Stash" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=2020840460]
 layout_mode = 2
 theme_override_constants/separation = 0
 metadata/_tab_index = 0
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash" unique_id=1063119374]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash" unique_id=1063119374]
 custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_qsp4k")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer" unique_id=785762345 node_paths=PackedStringArray("switch_buttons", "tab_container")]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer" unique_id=785762345 node_paths=PackedStringArray("switch_buttons", "tab_container")]
 layout_mode = 2
 theme_override_constants/separation = 2
 script = ExtResource("22_1u8w0")
 switch_buttons = [NodePath("Button2"), NodePath("Button3"), NodePath("Button4"), NodePath("Button5"), NodePath("Button6"), NodePath("Button7"), NodePath("Button8"), NodePath("Button9"), NodePath("Button10"), NodePath("Button11")]
 tab_container = NodePath("../../Control/PD2Stash")
 
-[node name="Button2" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1886767923]
+[node name="Button2" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1886767923]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1900,7 +2055,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "P"
 
-[node name="Button3" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1995808133]
+[node name="Button3" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1995808133]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1909,7 +2064,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "1"
 
-[node name="Button4" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1751366596]
+[node name="Button4" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1751366596]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1918,7 +2073,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "2"
 
-[node name="Button5" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1911452920]
+[node name="Button5" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1911452920]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1927,7 +2082,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "3"
 
-[node name="Button6" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1057362828]
+[node name="Button6" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1057362828]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1936,7 +2091,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "4"
 
-[node name="Button7" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=504824871]
+[node name="Button7" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=504824871]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1945,7 +2100,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "5"
 
-[node name="Button8" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=284407163]
+[node name="Button8" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=284407163]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1954,7 +2109,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "6"
 
-[node name="Button9" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=2108018363]
+[node name="Button9" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=2108018363]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1963,7 +2118,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "7"
 
-[node name="Button10" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=2118048722]
+[node name="Button10" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=2118048722]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1972,7 +2127,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "8"
 
-[node name="Button11" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1853475974]
+[node name="Button11" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/PanelContainer/HBoxContainer" unique_id=1853475974]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -1981,12 +2136,12 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_xuqvo")
 text = "9"
 
-[node name="Control" type="Control" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash" unique_id=327941432]
+[node name="Control" type="Control" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash" unique_id=327941432]
 custom_minimum_size = Vector2(400, 600)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PD2Stash" type="TabContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control" unique_id=1393421888]
+[node name="PD2Stash" type="TabContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control" unique_id=1393421888]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -2002,56 +2157,56 @@ current_tab = 0
 tabs_visible = false
 script = ExtResource("2_0xm2m")
 
-[node name="P" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=515020742 instance=ExtResource("3_1bvp3")]
+[node name="P" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=515020742 instance=ExtResource("3_1bvp3")]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="1" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=2032256108 instance=ExtResource("3_1bvp3")]
+[node name="1" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=2032256108 instance=ExtResource("3_1bvp3")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="2" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=49358181 instance=ExtResource("3_1bvp3")]
+[node name="2" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=49358181 instance=ExtResource("3_1bvp3")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="3" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=138434014 instance=ExtResource("3_1bvp3")]
+[node name="3" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=138434014 instance=ExtResource("3_1bvp3")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="4" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=310145185 instance=ExtResource("3_1bvp3")]
+[node name="4" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=310145185 instance=ExtResource("3_1bvp3")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
-[node name="5" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=500271032 instance=ExtResource("3_1bvp3")]
+[node name="5" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=500271032 instance=ExtResource("3_1bvp3")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="6" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=418890744 instance=ExtResource("3_1bvp3")]
+[node name="6" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=418890744 instance=ExtResource("3_1bvp3")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 6
 
-[node name="7" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=1476579254 instance=ExtResource("3_1bvp3")]
+[node name="7" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=1476579254 instance=ExtResource("3_1bvp3")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 7
 
-[node name="8" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=1881201766 instance=ExtResource("3_1bvp3")]
+[node name="8" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=1881201766 instance=ExtResource("3_1bvp3")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 8
 
-[node name="9" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=1170490190 instance=ExtResource("3_1bvp3")]
+[node name="9" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2Stash" unique_id=1170490190 instance=ExtResource("3_1bvp3")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 9
 
-[node name="PD2UnloadedLabel" type="ColorRect" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control" unique_id=270774300]
+[node name="PD2UnloadedLabel" type="ColorRect" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control" unique_id=270774300]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -2062,7 +2217,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.16470589, 0.15686275, 0.19607843, 1)
 
-[node name="Label" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2UnloadedLabel" unique_id=344382161]
+[node name="Label" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer/Stash/Control/PD2UnloadedLabel" unique_id=344382161]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2073,49 +2228,49 @@ text = "Stash not loaded"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="GemsPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=1102498369 instance=ExtResource("21_0rl1p")]
+[node name="GemsPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=1102498369 instance=ExtResource("21_0rl1p")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="RunesPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=1043886180 instance=ExtResource("22_facbu")]
+[node name="RunesPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=1043886180 instance=ExtResource("22_facbu")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="MiscPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=730596088 instance=ExtResource("23_b1qrp")]
+[node name="MiscPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=730596088 instance=ExtResource("23_b1qrp")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="MapsPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=1225462234 instance=ExtResource("24_come4")]
+[node name="MapsPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=1225462234 instance=ExtResource("24_come4")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
-[node name="UbersPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=253536773 instance=ExtResource("25_h8e4i")]
+[node name="UbersPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=253536773 instance=ExtResource("25_h8e4i")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="UniquePage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=897256637 instance=ExtResource("32_0n3wm")]
+[node name="UniquePage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=897256637 instance=ExtResource("32_0n3wm")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 6
 
-[node name="SetPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=1962430201 instance=ExtResource("33_qnost")]
+[node name="SetPage" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/StashTabContainer" unique_id=1962430201 instance=ExtResource("33_qnost")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 7
 
-[node name="Cube" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI" unique_id=27299840]
+[node name="Cube" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI" unique_id=27299840]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 280)
@@ -2123,7 +2278,7 @@ layout_mode = 2
 size_flags_vertical = 3
 metadata/_tab_index = 2
 
-[node name="CubeInventory" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/Cube" unique_id=1117402724 instance=ExtResource("3_1bvp3")]
+[node name="CubeInventory" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/MaterialsPageGUI/Cube" unique_id=1117402724 instance=ExtResource("3_1bvp3")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
@@ -2132,7 +2287,7 @@ size_flags_vertical = 4
 grid_width = 4
 grid_height = 4
 
-[node name="PD2Character" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=58812329]
+[node name="PD2Character" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=58812329]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -2140,23 +2295,23 @@ theme_override_constants/separation = 0
 script = ExtResource("15_0odxb")
 metadata/_tab_index = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character" unique_id=2143643474]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character" unique_id=2143643474]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer" unique_id=43518204]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer" unique_id=43518204]
 custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kq58d")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/PanelContainer" unique_id=610894630 node_paths=PackedStringArray("switch_buttons", "tab_container")]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/PanelContainer" unique_id=610894630 node_paths=PackedStringArray("switch_buttons", "tab_container")]
 layout_mode = 2
 theme_override_constants/separation = 2
 script = ExtResource("22_1u8w0")
 switch_buttons = [NodePath("Button"), NodePath("Button2")]
 tab_container = NodePath("../../CharInventorySelector")
 
-[node name="Button" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1203081337]
+[node name="Button" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1203081337]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -2166,7 +2321,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_qsp4k")
 text = "Character"
 
-[node name="Button2" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/PanelContainer/HBoxContainer" unique_id=652066981]
+[node name="Button2" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/PanelContainer/HBoxContainer" unique_id=652066981]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -2175,7 +2330,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_qsp4k")
 text = "Mercenary"
 
-[node name="CharInventorySelector" type="TabContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer" unique_id=1483047963]
+[node name="CharInventorySelector" type="TabContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer" unique_id=1483047963]
 layout_mode = 2
 size_flags_stretch_ratio = 9.8
 theme_override_styles/panel = SubResource("StyleBoxEmpty_074og")
@@ -2183,13 +2338,13 @@ tab_alignment = 1
 current_tab = 0
 tabs_visible = false
 
-[node name="Character" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/CharInventorySelector" unique_id=219751203 instance=ExtResource("8_vivmo")]
+[node name="Character" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/CharInventorySelector" unique_id=219751203 instance=ExtResource("8_vivmo")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 metadata/_tab_index = 0
 
-[node name="Mercenary" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/CharInventorySelector" unique_id=1426035165 instance=ExtResource("8_vivmo")]
+[node name="Mercenary" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/VBoxContainer/CharInventorySelector" unique_id=1426035165 instance=ExtResource("8_vivmo")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -2197,26 +2352,26 @@ size_flags_vertical = 3
 is_merc = true
 metadata/_tab_index = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character" unique_id=2065016560]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character" unique_id=2065016560]
 layout_mode = 2
 
-[node name="CharInventory" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/PanelContainer" unique_id=1108596511 instance=ExtResource("3_1bvp3")]
+[node name="CharInventory" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/VBoxContainer/PD2Character/PanelContainer" unique_id=1108596511 instance=ExtResource("3_1bvp3")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 320)
 layout_mode = 2
 size_flags_stretch_ratio = 1.04
 grid_height = 8
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer" unique_id=1123320502]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer" unique_id=1123320502]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer" unique_id=1297475510 node_paths=PackedStringArray("switch_buttons", "tab_container")]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer" unique_id=1297475510 node_paths=PackedStringArray("switch_buttons", "tab_container")]
 layout_mode = 2
 script = ExtResource("22_1u8w0")
 switch_buttons = [NodePath("Button"), NodePath("Button2"), NodePath("Button3"), NodePath("Button4"), NodePath("Button5"), NodePath("Button6"), NodePath("Button7"), NodePath("Button8")]
 tab_container = NodePath("../../VBoxContainer/MaterialsPageGUI/StashTabContainer")
 
-[node name="Button" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=467524601]
+[node name="Button" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=467524601]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -2226,7 +2381,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
 text = "Stash"
 
-[node name="Button2" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=551730082]
+[node name="Button2" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=551730082]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -2235,7 +2390,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
 text = "Gems"
 
-[node name="Button3" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1406778356]
+[node name="Button3" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1406778356]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -2244,7 +2399,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
 text = "Runes"
 
-[node name="Button4" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=207409816]
+[node name="Button4" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=207409816]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -2253,7 +2408,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
 text = "Misc"
 
-[node name="Button5" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=9847181]
+[node name="Button5" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=9847181]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -2262,7 +2417,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
 text = "Maps"
 
-[node name="Button6" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1174527768]
+[node name="Button6" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1174527768]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"ToggleGroupButton"
@@ -2271,7 +2426,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
 text = "Ubers"
 
-[node name="Button7" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1002917565]
+[node name="Button7" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1002917565]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Not implemented"
@@ -2281,7 +2436,7 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
 text = "Uniques"
 
-[node name="Button8" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1493490499]
+[node name="Button8" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1493490499]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Not implemented"
@@ -2291,293 +2446,47 @@ action_mode = 0
 button_group = SubResource("ButtonGroup_c4sjg")
 text = "Sets"
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=841166944]
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=841166944]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3" unique_id=1618427723]
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3" unique_id=1618427723]
 custom_minimum_size = Vector2(0, 29)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("6_getpj")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/PanelContainer2" unique_id=440122449]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/PanelContainer2" unique_id=440122449]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 
-[node name="Label" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/PanelContainer2/MarginContainer" unique_id=1683348896]
+[node name="Label" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/PanelContainer2/MarginContainer" unique_id=1683348896]
 layout_mode = 2
 text = "Characters"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3" unique_id=1595699]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3" unique_id=1595699]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 4
 
-[node name="CharacterSelect" type="GridContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer" unique_id=1437826459]
+[node name="CharacterSelect" type="GridContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer" unique_id=1437826459]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("7_yaehf")
 
-[node name="Button4" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1186643183 instance=ExtResource("7_2cqfq")]
+[node name="Button4" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1186643183 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
 button_group = SubResource("ButtonGroup_f6a44")
 
-[node name="Button5" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=564218416 instance=ExtResource("7_2cqfq")]
+[node name="Button5" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=564218416 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
 button_group = SubResource("ButtonGroup_0cbny")
 
-[node name="Button6" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1420966950 instance=ExtResource("7_2cqfq")]
+[node name="Button6" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/PD2GUI/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/VBoxContainer3/ScrollContainer/CharacterSelect" unique_id=1420966950 instance=ExtResource("7_2cqfq")]
 layout_mode = 2
 button_group = SubResource("ButtonGroup_hrvbo")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer" unique_id=880676999]
-visible = false
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 0
-metadata/_tab_index = 1
-
-[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer" unique_id=1680627447]
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer2" unique_id=201862842]
-layout_mode = 2
-theme_override_styles/panel = ExtResource("6_getpj")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer2/PanelContainer" unique_id=816073425]
-layout_mode = 2
-theme_override_constants/margin_left = 8
-
-[node name="SelectedLabel" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer2/PanelContainer/MarginContainer" unique_id=334307962]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Selected"
-
-[node name="Right" type="ScrollContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer" unique_id=1530115130]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/focus = ExtResource("18_0cp0l")
-draw_focus_border = true
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 4
-
-[node name="SelectedItemTooltipDisplay" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/Right" unique_id=1441275393]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/Right/SelectedItemTooltipDisplay" unique_id=1395079596]
-layout_mode = 2
-size_flags_vertical = 3
-vertical_scroll_mode = 0
-
-[node name="ItemInfo" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/Right/SelectedItemTooltipDisplay/ScrollContainer" unique_id=592829503 instance=ExtResource("19_d2t1y")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_vivmo")
-compact_tooltip = true
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer" unique_id=2076409617]
-layout_mode = 2
-theme_override_constants/margin_right = 8
-
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer" unique_id=404265046]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer" unique_id=145180738]
-layout_mode = 2
-
-[node name="ItemDebug" type="FoldableContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer" unique_id=331942970]
-unique_name_in_owner = true
-layout_mode = 2
-folded = true
-title = "Item debug"
-script = ExtResource("20_gngh3")
-
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug" unique_id=211431570]
-visible = false
-layout_mode = 2
-columns = 2
-
-[node name="ItemDebugData" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=681948243]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "data: GOBLIN"
-text_overrun_behavior = 3
-
-[node name="ItemDebugDataID" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=976273012]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "data_id:"
-text_overrun_behavior = 3
-
-[node name="ItemDebugView" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=1282932926]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "view: GOBLIN"
-text_overrun_behavior = 3
-
-[node name="ItemDebugViewID" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=218672117]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "view_id:"
-text_overrun_behavior = 3
-
-[node name="ItemDebugID" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=751450015]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "item_id: 125"
-text_overrun_behavior = 3
-
-[node name="ItemDebugStart" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=1295903855]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "start_byte: 1076"
-text_overrun_behavior = 3
-
-[node name="ItemDebugLength" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=311767620]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "length: 54"
-text_overrun_behavior = 3
-
-[node name="ItemDebugLocation" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=1879792966]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "location_id: STORED"
-text_overrun_behavior = 3
-
-[node name="ItemDebugStore" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=1348321794]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "store_id: PD2_STASH"
-text_overrun_behavior = 3
-
-[node name="ItemDebugEquipped" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=233497049]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "equipped_id: 8"
-text_overrun_behavior = 3
-
-[node name="ItemDebugCoord" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=631970141]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "coord: (0, 0)"
-text_overrun_behavior = 3
-
-[node name="ItemDebugVersion" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/ItemDebug/GridContainer" unique_id=556404361]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "ver: EXPANSION"
-text_overrun_behavior = 3
-
-[node name="SelectionDebug" type="FoldableContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer" unique_id=763175333]
-unique_name_in_owner = true
-layout_mode = 2
-folded = true
-title = "Selection debug"
-script = ExtResource("22_qnost")
-
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/SelectionDebug" unique_id=2012509233]
-visible = false
-layout_mode = 2
-columns = 2
-
-[node name="SelectionDebugDestinationStash" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/SelectionDebug/GridContainer" unique_id=215463992]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "dest_stash:"
-text_overrun_behavior = 3
-
-[node name="SelectionDebugDestinationStashID" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/SelectionDebug/GridContainer" unique_id=15863923]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "dest_stash_id:"
-text_overrun_behavior = 3
-
-[node name="SelectionDebugDestinationCollection" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/SelectionDebug/GridContainer" unique_id=428925913]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "dest_goblin:"
-text_overrun_behavior = 3
-
-[node name="SelectionDebugDestinationCharacter" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/SelectionDebug/GridContainer" unique_id=1787461919]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "dest_char:"
-text_overrun_behavior = 3
-
-[node name="SelectionDebugDestinationPage" type="Label" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/TabContainer/VBoxContainer/MarginContainer/PanelContainer/VBoxContainer/SelectionDebug/GridContainer" unique_id=1259304873]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("21_0n3wm")
-text = "dest_page:"
-text_overrun_behavior = 3
-
-[node name="VBoxContainer2" type="HBoxContainer" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI" unique_id=261650881 node_paths=PackedStringArray("switch_buttons", "tab_container")]
-visible = false
-layout_mode = 2
-script = ExtResource("22_1u8w0")
-switch_buttons = [NodePath("Button"), NodePath("Button2")]
-tab_container = NodePath("../TabContainer")
-
-[node name="Button" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/VBoxContainer2" unique_id=1783263751]
-custom_minimum_size = Vector2(0, 38)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"ToggleGroupButton"
-toggle_mode = true
-button_pressed = true
-action_mode = 0
-button_group = SubResource("ButtonGroup_yfquv")
-text = "PD2"
-
-[node name="Button2" type="Button" parent="MarginContainer/Stash/MainSelector/MainView/PD2GUI/VBoxContainer2" unique_id=1388104465]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"ToggleGroupButton"
-toggle_mode = true
-action_mode = 0
-button_group = SubResource("ButtonGroup_yfquv")
-text = "Item Preview"
 
 [node name="BottomTableInfo" type="PanelContainer" parent="MarginContainer/Stash" unique_id=2066197238]
 custom_minimum_size = Vector2(0, 38)

@@ -1,7 +1,6 @@
 class_name ItemTransferGUI
 extends Control
 
-@onready var item_info: ItemTooltip = %ItemInfo
 @onready var transfer_button: Button = %TransferButton
 
 # To stash
@@ -11,7 +10,6 @@ extends Control
 @onready var page_option: OptionButton = %PageOption
 @onready var character_option: OptionButton = %CharacterOption
 @onready var collection_option: OptionButton = %CollectionOption
-@onready var selected_label: Label = %SelectedLabel
 
 var selected_item: D2Item
 
@@ -79,10 +77,8 @@ func _sync_goblin_options() -> void:
 
 func _update_item_info() -> void:
 	selected_item = ItemSelection.get_last_selected_item()
-	item_info.update_tooltip(selected_item)
 	var item_count := ItemSelection.get_selected_items().size()
 	transfer_button.text = "Send (%d)" % ItemSelection.get_selected_items().size() if item_count > 1 else "Send"
-	selected_label.text = "Selected (%d)" % item_count if item_count > 1 else "Selected"
 	
 	_update_transfer_button()
 
