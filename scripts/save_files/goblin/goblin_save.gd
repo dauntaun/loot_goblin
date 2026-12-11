@@ -13,37 +13,36 @@ const MAIN_COLLECTION_NAME := "Main"
 var collections: Array[GoblinCollection]
 
 
-func load_file() -> void:
+func load_file() -> D2ParseError:
 	# Main parsing
 	var header := data.decode_u32(0)
 	if header != FILE_HEADER:
-		push_error("Unknown Goblin file header")
-		return
+		var error := D2ParseError.new("Unknown Goblin file header")
+		return error
 	var file_version := data.decode_u16(FILE_VERSION_BYTE_OFFSET)
 	if file_version != FILE_VERSION_ONE:
-		push_error("Unknown Goblin file version")
-		return
+		var error := D2ParseError.new("Unknown Goblin file version")
+		return error
 	var collections_count := data.decode_u16(COLLECTIONS_COUNT_BYTE_OFFSET)
 	if collections_count < 1:
-		push_error("No collections found")
-		return
+		var error := D2ParseError.new("No collections found")
+		return error
 	
 	# Collections parsing
 	var cursor := BitCursor.new(data, MAIN_COLLECTION_START_BYTE_OFFSET << 3)
 	for i: int in collections_count:
-		var collection := GoblinCollection.from_cursor(cursor)
-		if not collection:
-			return
-		if not collection.item_list.init_successful:
-			return
+		var collection := GoblinCollection.new()
+		var error := collection.parse_from_cursor(cursor)
+		if error:
+			return error
 		collections.append(collection)
 		collection.item_list.bytes_shifted.connect(_update_collection_offsets)
 	
 	if not collections[0].name == MAIN_COLLECTION_NAME:
-		push_error("Unknown main collection")
-		return
+		var error := D2ParseError.new("Unknown main collection")
+		return error
 	
-	load_successful = true
+	return null
 
 
 func save_file(path: String) -> void:
@@ -73,7 +72,9 @@ func write_header() -> void:
 	data.encode_u16(FILE_VERSION_BYTE_OFFSET, FILE_VERSION_ONE)
 	data.encode_u16(COLLECTIONS_COUNT_BYTE_OFFSET, 1)
 	# Main collection header
-	var main := GoblinCollection.new(MAIN_COLLECTION_START_BYTE_OFFSET, data)
+	var main := GoblinCollection.new()
+	main._data = data
+	main._start_byte = MAIN_COLLECTION_START_BYTE_OFFSET
 	main.name = MAIN_COLLECTION_NAME
 	main.write_headers()
 	main.init_item_list()
@@ -188,20 +189,19 @@ class GoblinCollection: # 74 bytes
 	var _data: PackedByteArray
 	
 	
-	func _init(start_byte: int, data: PackedByteArray) -> void:
-		_start_byte = start_byte
-		_data = data
+	func _init() -> void:
 		collection_id = collection_id_counter
 		collection_id_counter += 1
 	
 	
-	static func from_cursor(cursor: BitCursor) -> GoblinCollection:
+	func parse_from_cursor(cursor: BitCursor) -> D2ParseError:
+		_data = cursor._data
+		_start_byte = cursor._bit_pos >> 3
 		var start_bit := cursor._bit_pos
-		var collection := GoblinCollection.new(start_bit >> 3, cursor._data)
 		var collection_header := cursor.read_bits(2 << 3)
 		if collection_header != COLLECTION_HEADER:
-			push_error("Unknown Goblin collection header")
-			return
+			var error := D2ParseError.new("Unknown Goblin collection header")
+			return error
 		cursor.set_at(start_bit + (COLLECTION_NAME_BYTE_OFFSET << 3))
 		var collection_name: String = ""
 		for i: int in COLLECTION_NAME_BYTE_LENGTH:
@@ -209,10 +209,12 @@ class GoblinCollection: # 74 bytes
 			if char_code == 0:
 				break
 			collection_name += char(char_code)
-		collection.name = collection_name
+		name = collection_name
 		cursor.set_at(start_bit + (ITEM_LIST_BYTE_OFFSET << 3))
-		collection.item_list = D2ItemList.new(cursor)
-		return collection
+		item_list = D2ItemList.new()
+		
+		var _error := item_list.parse_from_cursor(cursor)
+		return _error
 	
 	
 	func write_headers() -> void:
@@ -226,14 +228,15 @@ class GoblinCollection: # 74 bytes
 	
 	
 	func init_item_list() -> void:
-		var cursor := BitCursor.new(_data, (_start_byte + ITEM_LIST_BYTE_OFFSET) << 3)
-		item_list = D2ItemList.new(cursor)
+		item_list = D2ItemList.new()
+		item_list._data = _data
+		item_list._start_byte = _start_byte + ITEM_LIST_BYTE_OFFSET
+		item_list._end_byte = item_list._start_byte + 4
 	
 	
 	func write_name() -> void:
 		var name_bytes := name.to_ascii_buffer()
 		if name_bytes.size() >= COLLECTION_NAME_BYTE_LENGTH:
-			push_error("Collection name is too long")
 			return
 			
 		for i: int in COLLECTION_NAME_BYTE_LENGTH:

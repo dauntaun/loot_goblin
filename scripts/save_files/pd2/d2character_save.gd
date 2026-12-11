@@ -62,10 +62,10 @@ var is_hardcore: bool
 var has_died: bool
 
 
-func load_file() -> void:
+func load_file() -> D2ParseError:
 	if data.decode_u32(0) != FILE_SIGNATURE:
-		push_error("Unknown character save header")
-		return
+		var _error := D2ParseError.new("Unknown character save header")
+		return _error
 	character_id = character_id_counter
 	character_id_counter += 1
 	
@@ -84,8 +84,60 @@ func load_file() -> void:
 	character_level = data.decode_u8(LEVEL_BYTE_OFFSET)
 	var merc_id := data.decode_u32(MERCENARY_ID_OFFSET)
 	has_mercenary = merc_id != 0
-	load_successful = true
-	read_item_lists()
+	
+	# Read item lists
+	var cursor := BitCursor.new(data, ATTRIBUTES_BYTE_OFFSET << 3)
+	# Skip identifier "gf"
+	cursor.discard_bits(2 << 3)
+	# Parse attributes
+	# 1. read 9 bits id. (reverse them)
+	# 2. if the id is 0x1ff, terminate the loop
+	# 3. read bit length from attribute map for that id.
+	# 4. read bit length nr of bits. 
+	while true:
+		var attribute_id := cursor.read_bits(9)
+		if attribute_id == 0x1ff:
+			break
+		var value := cursor.read_bits(ATRRIBUTE_MAP[attribute_id].bit_length)
+	cursor.discard_to_byte_boundary()
+	# Skip skill section
+	if not data.decode_u16(cursor._bit_pos>>3) == SKILLS_SIGNATURE:
+		var _error := D2ParseError.new("Unknown skills signature")
+		return _error
+	cursor.discard_bits(32 << 3)
+	# Cursor is now at item list
+	cursor.discard_bits(3 << 3) # No idea why we have to discard 3 bytes
+	item_list = D2ItemList.new()
+	var error := item_list.parse_from_cursor(cursor)
+	if error:
+		return error
+	item_list.bytes_shifted.connect(_update_item_list_offsets)
+	# Cursor is now at fake corpse item list
+	if not data.decode_u16(cursor._bit_pos>>3) == ItemParser.ITEM_SIGNATURE:
+		var _error := D2ParseError.new("Unknown corpse itemlist signature")
+		return _error
+	cursor.discard_bits(2 << 3)
+	has_corpse = data.decode_u16(cursor._bit_pos>>3) == 1
+	cursor.discard_bits(2 << 3)
+	if has_corpse:
+		cursor.discard_bits(12 << 3)
+		corpse_item_list = D2ItemList.new()
+		var _error := corpse_item_list.parse_from_cursor(cursor)
+		if _error:
+			return _error
+		corpse_item_list.bytes_shifted.connect(_update_item_list_offsets)
+	# Cursor is now at merc items
+	if not data.decode_u16(cursor._bit_pos>>3) == MERC_SIGNATURE:
+		var _error := D2ParseError.new("Unknown merc signature")
+		return _error
+	cursor.discard_bits(2 << 3)
+	if has_mercenary:
+		merc_item_list = D2ItemList.new()
+		var _error := merc_item_list.parse_from_cursor(cursor)
+		if _error:
+			return _error
+	
+	return null
 
 
 func save_file(path: String) -> void:
@@ -112,63 +164,6 @@ func verify_headers() -> bool:
 	if has_corpse and not corpse_item_list.verify_header():
 		return false
 	return true
-
-
-func read_item_lists() -> void:
-	var cursor := BitCursor.new(data, ATTRIBUTES_BYTE_OFFSET << 3)
-	# Skip identifier "gf"
-	cursor.discard_bits(2 << 3)
-	# Parse attributes
-	# 1. read 9 bits id. (reverse them)
-	# 2. if the id is 0x1ff, terminate the loop
-	# 3. read bit length from attribute map for that id.
-	# 4. read bit length nr of bits. 
-	while true:
-		var attribute_id := cursor.read_bits(9)
-		#var attribute_id := cursor.read_bits_reversed(9)
-		if attribute_id == 0x1ff:
-			break
-		var value := cursor.read_bits(ATRRIBUTE_MAP[attribute_id].bit_length)
-	cursor.discard_to_byte_boundary()
-	# Skip skill section
-	if not data.decode_u16(cursor._bit_pos>>3) == SKILLS_SIGNATURE:
-		push_error("Unknown skills signature")
-		load_successful = false
-		return
-	cursor.discard_bits(32 << 3)
-	# Cursor is now at item list
-	cursor.discard_bits(3 << 3) # No idea why we have to discard 3 bytes
-	item_list = D2ItemList.new(cursor)
-	if not item_list.init_successful:
-		load_successful = false
-		return
-	item_list.bytes_shifted.connect(_update_item_list_offsets)
-	# Cursor is now at fake corpse item list
-	if not data.decode_u16(cursor._bit_pos>>3) == ItemParser.ITEM_SIGNATURE:
-		push_error("Unknown corpse itemlist signature")
-		load_successful = false
-		return
-	cursor.discard_bits(2 << 3)
-	has_corpse = data.decode_u16(cursor._bit_pos>>3) == 1
-	cursor.discard_bits(2 << 3)
-	if has_corpse:
-		cursor.discard_bits(12 << 3)
-		corpse_item_list = D2ItemList.new(cursor)
-		if not corpse_item_list.init_successful:
-			load_successful = false
-			return
-		corpse_item_list.bytes_shifted.connect(_update_item_list_offsets)
-	# Cursor is now at merc items
-	if not data.decode_u16(cursor._bit_pos>>3) == MERC_SIGNATURE:
-		push_error("Unknown merc signature")
-		load_successful = false
-		return
-	cursor.discard_bits(2 << 3)
-	if has_mercenary:
-		merc_item_list = D2ItemList.new(cursor)
-		if not merc_item_list.init_successful:
-			load_successful = false
-			return
 
 
 func _update_item_list_offsets(delta: int, from_offset: int) -> void:

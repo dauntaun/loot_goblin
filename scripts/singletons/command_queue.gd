@@ -222,9 +222,11 @@ class AddCollectionCommand extends BasicCommand:
 	
 	
 	func execute_move_view() -> void:
-		var new_data := PackedByteArray()
-		new_data.resize(74)
-		_collection = GoblinSaveFile.GoblinCollection.new(0, new_data)
+		var data := PackedByteArray()
+		data.resize(74)
+		_collection = GoblinSaveFile.GoblinCollection.new()
+		_collection._start_byte = 0
+		_collection._data = data
 		_collection.name = collection_name
 		_collection.write_headers()
 		_collection.init_item_list()

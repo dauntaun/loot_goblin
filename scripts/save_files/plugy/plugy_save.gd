@@ -11,7 +11,7 @@ const STASH_PAGE_SIGNATURE: int = 0x5453 ## ST
 var stash_pages: Array[PlugyStashPage]
 
 
-func load_file() -> void:
+func load_file() -> D2ParseError:
 	var header := data.decode_u32(0)
 	var file_version := data.decode_u16(FILE_VERSION_BYTE_OFFSET)
 	# Decide begin byte depending on file version
@@ -22,27 +22,30 @@ func load_file() -> void:
 		elif file_version == FILE_VERSION_TWO:
 			begin_byte = 14
 		else:
-			push_error("Unknown PlugY file version")
-			return
+			var error := D2ParseError.new("Unknown PlugY file version")
+			return error
 	elif header == PERSONAL_STASH_HEADER:
 		begin_byte = 14
 	else:
-		push_error("Unknown PlugY file header")
-		return
+		var error := D2ParseError.new("Unknown PlugY file header")
+		return error
 	# Parse stash pages
 	var cursor := BitCursor.new(data, begin_byte << 3)
+	var page_number := 1
 	while true:
 		if not cursor.can_read(16):
-			load_successful = true
-			return
+			return null
 		elif cursor._data.decode_u16(cursor._bit_pos>>3) == STASH_PAGE_SIGNATURE:
-			var plugy_page := PlugyStashPage.new(cursor)
-			if not plugy_page.item_list.init_successful:
-				return
+			var plugy_page := PlugyStashPage.new()
+			plugy_page.page_number = page_number
+			var error := plugy_page.parse_from_cursor(cursor)
+			if error:
+				return error
 			stash_pages.append(plugy_page)
+			page_number += 1
 		else:
-			return
-	load_successful = true
+			return null
+	return null
 
 
 func save_file(_path: String) -> void:
@@ -79,8 +82,10 @@ class PlugyStashPage:
 	
 	var item_list: D2ItemList
 	var page_name: String
+	var page_number: int # Begin at 1
 	
-	func _init(cursor: BitCursor) -> void:
+	
+	func parse_from_cursor(cursor: BitCursor) -> D2ParseError:
 		cursor.discard_bits(FLAGS_BYTE_OFFSET * 8) # 2
 		# Skip flags section
 		if cursor._data.decode_u16(cursor._bit_pos>>3) != ItemParser.ITEM_SIGNATURE:
@@ -92,4 +97,8 @@ class PlugyStashPage:
 				break
 			page_name += char(char_code)
 		# Cursor is now at item list
-		item_list = D2ItemList.new(cursor)
+		item_list = D2ItemList.new()
+		var result := item_list.parse_from_cursor(cursor)
+		if result:
+			result = D2ParseError.new("Could not parse PlugY page: %s (%d)\n%s" % [page_name, page_number, result.error_message])
+		return result

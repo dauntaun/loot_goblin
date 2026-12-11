@@ -1,4 +1,4 @@
-class_name D2ItemList #TODO make an error handler and pass it to ItemParser
+class_name D2ItemList
 
 signal list_cleared
 signal items_imported
@@ -9,7 +9,6 @@ static var stash_id_counter := 0
 const MAX_ITEM_COUNT := 65536
 
 var stash_id: int
-var init_successful: bool
 var _data: PackedByteArray
 var _start_byte: int
 var _end_byte: int
@@ -18,23 +17,25 @@ var _items: Array[D2Item]
 var _parsed_item_count: int
 
 
-func _init(cursor: BitCursor) -> void:
-	_data = cursor._data # cursor at JM item list header
-	if _data.is_empty():
-		init_successful = true
-		return
-	if _data.decode_u16(cursor._bit_pos>>3) != ItemParser.ITEM_SIGNATURE:
-		push_error("Invalid item list header")
-		return
-	_start_byte = cursor._bit_pos >> 3
-	cursor.discard_bits(16) # cursor at item count header
-	_parsed_item_count = cursor.read_bits(16) # cursor at first item JM header
+func _init() -> void:
 	stash_id = stash_id_counter
 	stash_id_counter += 1
-	_items = ItemParser.parse_item_list_at_cursor(cursor, _parsed_item_count, self)
+
+
+func parse_from_cursor(cursor: BitCursor) -> D2ParseError:
+	_data = cursor._data # cursor at JM item list header
+	_start_byte = cursor._bit_pos >> 3
+	if _data.size() < 4 or _data.decode_u16(cursor._bit_pos>>3) != ItemParser.ITEM_SIGNATURE:
+		var _error := D2ParseError.new("Invalid item list header")
+		return _error
+	cursor.discard_bits(16) # cursor at item count header
+	_parsed_item_count = cursor.read_bits(16) # cursor at first item JM header
+	var error := ItemParser.parse_item_list_at_cursor(cursor, _parsed_item_count, self)
+	if error:
+		return error
+	
 	_end_byte = cursor._bit_pos >> 3
-	if not _items.has(null):
-		init_successful = true
+	return null
 
 
 func verify_header() -> bool:

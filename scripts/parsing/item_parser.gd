@@ -5,33 +5,42 @@ const ITEM_SIGNATURE: int = 0x4D4A ## JM
 static var item_id_counter: int = 0
 
 
-static func parse_item_list_at_cursor(cursor: BitCursor, item_count: int, item_list: D2ItemList) -> Array[D2Item]:
-	if item_count <= 0:
-		return []
-	var items: Array[D2Item]
-	items.resize(item_count)
+static func parse_item_list_at_cursor(cursor: BitCursor, item_count: int, item_list: D2ItemList) -> D2ParseError:
 	var data := cursor._data
 	var start_byte := item_list.get_start_byte()
 	var stash_id := item_list.stash_id
 	for i: int in item_count:
 		if not cursor.can_read(16):
-			push_error("Cursor out of bounds")
-			break
+			var error := D2ParseError.new("Invalid item header, cursor out bounds")
+			if not item_list._items.is_empty():
+				_append_last_item_to_error_message(error, item_list._items[-1])
+			return error
 		elif data.decode_u16(cursor._bit_pos>>3) == ITEM_SIGNATURE:
-			var item: D2Item = _parse_item_at_cursor(cursor, start_byte)
+			var item := D2Item.new()
+			var error := _parse_item_at_cursor(item, cursor, start_byte)
+			if error:
+				if not item_list._items.is_empty():
+					_append_last_item_to_error_message(error, item_list._items[-1])
+				return error
 			item.item_id = item_id_counter
 			ItemRegistry.item_data_register[item_id_counter] = stash_id
 			ItemRegistry.item_register[item_id_counter] = item
 			item_id_counter += 1
-			items[i] = item
+			item_list._items.append(item)
 		else:
-			push_error("Invalid item header")
-			break
-	return items
+			var error := D2ParseError.new("Invalid item header")
+			_append_last_item_to_error_message(error, item_list._items[-1])
+			return error
+	return null
 
 
-static func _parse_item_at_cursor(cursor: BitCursor, list_start_byte: int) -> D2Item:
-	var item := D2Item.new()
+static func _append_last_item_to_error_message(error: D2ParseError, item: D2Item) -> void:
+	error.error_message += "\nPrevious item was: %s\n" % item.item_name
+	for property: String in item.all_properties_formatted:
+		error.error_message += property + "\n"
+
+
+static func _parse_item_at_cursor(item: D2Item, cursor: BitCursor, list_start_byte: int) -> D2ParseError:
 	var start_byte := cursor._bit_pos >> 3
 	item.start_offset = (cursor._bit_pos >> 3) - list_start_byte
 	
@@ -62,7 +71,7 @@ static func _parse_item_at_cursor(cursor: BitCursor, list_start_byte: int) -> D2
 		
 		cursor.discard_to_byte_boundary()
 		item.length = (cursor._bit_pos>>3) - start_byte
-		return item
+		return null
 	
 	# Item code
 	var code_string: String = ""
@@ -71,6 +80,10 @@ static func _parse_item_at_cursor(cursor: BitCursor, list_start_byte: int) -> D2
 		if char_code == 32: # space terminates
 			break
 		code_string += char(char_code)
+	if not TxtDB.has_item_code(code_string):
+		var error := D2ParseError.new("Invalid item code")
+		return error
+	
 	item.code_string = code_string
 	
 	item.item_type = TxtDB.get_item_type(code_string)
@@ -92,7 +105,7 @@ static func _parse_item_at_cursor(cursor: BitCursor, list_start_byte: int) -> D2
 		item.build_search_cache()
 		cursor.discard_to_byte_boundary()
 		item.length = (cursor._bit_pos>>3) - start_byte
-		return item
+		return null
 	
 	item.is_armor = TxtDB.item_is_armor(code_string)
 	if item.is_armor:
@@ -241,7 +254,10 @@ static func _parse_item_at_cursor(cursor: BitCursor, list_start_byte: int) -> D2
 	# Internal items
 	var socketed_items: Array[D2Item]
 	for i: int in item.socketed_item_count:
-		var socketed_item: D2Item = _parse_item_at_cursor(cursor, list_start_byte)
+		var socketed_item := D2Item.new()
+		var error := _parse_item_at_cursor(socketed_item, cursor, list_start_byte)
+		if error:
+			return error
 		socketed_items.append(socketed_item)
 	item.socketed_items = socketed_items
 	
@@ -363,7 +379,7 @@ static func _parse_item_at_cursor(cursor: BitCursor, list_start_byte: int) -> D2
 				item.total_res += property.params[0]
 	item.length = (cursor._bit_pos>>3) - start_byte
 	
-	return item
+	return null
 
 
 static func _read_item_property_list(cursor: BitCursor, target_array: Array[Dictionary], id_bit_length: int, id_terminator: int, save_bits_key: String, save_add_key: String, save_param_bits_key: String) -> void:

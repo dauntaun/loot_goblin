@@ -11,20 +11,18 @@ var item_list: D2ItemList
 var _header: D2SaveHeader
 
 
-func load_file() -> void:
+func load_file() -> D2ParseError:
 	if data.decode_u32(0) != COMPENDIUM_HEADER:
-		push_error("Unknown compendium header")
-		return
+		var error := D2ParseError.new("Unknown compendium header")
+		return error
 	if data.decode_u8(FILE_VERSION_BYTE_OFFSET) != FILE_VERSION_ONE:
-		push_error("Unknown compendium file version")
-		return
+		var error := D2ParseError.new("Unknown compendium file version")
+		return error
 	
 	_header = D2SaveHeader.new(data)
 	var cursor := BitCursor.new(data, ITEM_LIST_BYTE_OFFSET << 3)
-	item_list = D2ItemList.new(cursor)
-	if not item_list.init_successful:
-		return
-	load_successful = true
+	item_list = D2ItemList.new()
+	return item_list.parse_from_cursor(cursor)
 
 
 func save_file(path: String) -> void:

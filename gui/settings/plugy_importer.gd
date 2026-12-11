@@ -52,9 +52,10 @@ func _enable_import() -> void:
 func _import_plugy_stash(path: String) -> void:
 	_plugy_files.clear()
 	var plugy_file := PlugySaveFile.new(path)
-	if not plugy_file.load_successful:
+	var error := plugy_file.load_file()
+	if error:
 		push_error("Could not open plugy stash")
-		OS.alert("Could not open " + plugy_file.load_path.get_file(), "Error")
+		OS.alert("Could not open " + plugy_file.load_path.get_file() + "\n" + error.error_message, "Error")
 		return
 	_plugy_files.append(plugy_file)
 	_plugy_files_container.get_children().map(func(x): x.queue_free())
@@ -120,9 +121,10 @@ func _import_plugy_folder(dir: String) -> void:
 	_plugy_files_container.get_children().map(func(x): x.queue_free())
 	for path: String in valid_files:
 		var plugy_file := PlugySaveFile.new(dir.path_join(path))
-		if not plugy_file.load_successful:
+		var error := plugy_file.load_file()
+		if error:
 			push_error("Could not open plugy stash")
-			OS.alert("Could not open " + plugy_file.load_path.get_file(), "Error")
+			OS.alert("Could not open " + plugy_file.load_path.get_file() + "\n" + error.error_message, "Error")
 		else:
 			_plugy_files.append(plugy_file)
 			var item_count: int = plugy_file.get_total_item_count()

@@ -772,6 +772,9 @@ func get_item_max_sockets(code_string: String) -> int:
 # NAME GETTERS
 # ============================================================
 
+func has_item_code(code_string: String) -> bool:
+	return all_codes.has(code_string)
+
 func get_item_unique_name(unique_id: int) -> String:
 	return localize(unique_items[unique_id]["index"])
 

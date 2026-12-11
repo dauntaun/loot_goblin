@@ -15,25 +15,29 @@ var materials_page: MaterialsPage
 var item_list: D2ItemList
 
 
-func load_file() -> void:
+func load_file() -> D2ParseError:
 	var signature := data.decode_u32(0)
 	if signature != FILE_SIGNATURE:
-		push_error("Unknown PD2 file header")
-		return
+		var error := D2ParseError.new("Unknown PD2 file header")
+		return error
 	var file_version := data.decode_u16(4)
+	if file_version == FILE_VERSION_LEGACY:
+		var error := D2ParseError.new("S13 shared saves not supported")
+		return error
 	if file_version != FILE_VERSION:
-		push_error("Unknown PD2 file version")
-		return
+		var error := D2ParseError.new("Unknown PD2 file version")
+		return error
 	
 	header = D2SaveHeader.new(data)
 	var cursor := BitCursor.new(data, ITEM_LIST_BYTE_OFFSET << 3)
-	item_list = D2ItemList.new(cursor)
-	if not item_list.init_successful:
-		return
+	item_list = D2ItemList.new()
+	var _error := item_list.parse_from_cursor(cursor)
+	if _error:
+		return _error
 	discovery = CompendiumDiscovery.new(data)
 	materials_page = MaterialsPage.new(data)
 	
-	load_successful = true
+	return null
 
 
 func save_file(path: String) -> void:

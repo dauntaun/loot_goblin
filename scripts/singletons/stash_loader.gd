@@ -2,7 +2,7 @@ class_name StashLoader
 
 
 static func load_and_register_save_file(path: String) -> bool:
-	var save_file := BasicSaveFile.load_save_file(path)
+	var save_file := load_save_file(path)
 	if not save_file:
 		return false
 	
@@ -31,7 +31,7 @@ static func load_and_register_pd2_folder(dir: String) -> void:
 		var character_files = files.filter(func(x: String): return x.ends_with(D2CharacterSaveFile.EXTENSION)) as Array[String]
 		for file: String in character_files:
 			var path := dir.path_join(file)
-			var pd2_char: D2CharacterSaveFile = BasicSaveFile.load_save_file(path)
+			var pd2_char: D2CharacterSaveFile = load_save_file(path)
 			if not pd2_char:
 				continue
 			if pd2_char.is_hardcore != GlobalSettings.hardcore_shared_stash:
@@ -39,3 +39,31 @@ static func load_and_register_pd2_folder(dir: String) -> void:
 			if pd2_char.is_hardcore and pd2_char.has_died:
 				continue
 			StashRegistry.register_character_save(pd2_char)
+
+
+static func load_save_file(path: String) -> BasicSaveFile:
+	var file: BasicSaveFile
+	match path.get_extension():
+		GoblinSaveFile.EXTENSION:
+			file = GoblinSaveFile.new(path)
+		D2CharacterSaveFile.EXTENSION:
+			file = D2CharacterSaveFile.new(path)
+		PD2SaveFile.EXTENSION:
+			file = PD2SaveFile.new(path)
+		CompendiumSaveFile.EXTENSION:
+			file = CompendiumSaveFile.new(path)
+		_:
+			show_load_error(path, D2ParseError.new("Unsupported extension: %s" % path.get_extension()))
+			return null
+	var error := file.load_file()
+	if error:
+		show_load_error(path, error)
+		return null
+		
+	return file
+
+
+static func show_load_error(path: String, error: D2ParseError) -> void:
+	push_error("Could not load: ", path.get_file())
+	OS.alert("Could not load " + path.get_file() + "\n" + error.error_message, "Error")
+	
