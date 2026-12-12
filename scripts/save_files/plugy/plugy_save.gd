@@ -6,9 +6,9 @@ const PERSONAL_STASH_HEADER: int = 0x4D545343 ## CSTM
 const FILE_VERSION_BYTE_OFFSET: int = 4
 const FILE_VERSION_ONE: int = 0x3130 ## 01
 const FILE_VERSION_TWO: int = 0x3230 ## 02
-const STASH_PAGE_SIGNATURE: int = 0x5453 ## ST
 
 var stash_pages: Array[PlugyStashPage]
+var page_count: int
 
 
 func load_file() -> D2ParseError:
@@ -19,32 +19,29 @@ func load_file() -> D2ParseError:
 	if header == SHARED_STASH_HEADER:
 		if file_version == FILE_VERSION_ONE:
 			begin_byte = 10
+			page_count = data.decode_u32(6)
 		elif file_version == FILE_VERSION_TWO:
 			begin_byte = 14
+			page_count = data.decode_u32(10)
 		else:
 			var error := D2ParseError.new("Unknown PlugY file version")
 			return error
 	elif header == PERSONAL_STASH_HEADER:
 		begin_byte = 14
+		page_count = data.decode_u32(10)
 	else:
 		var error := D2ParseError.new("Unknown PlugY file header")
 		return error
 	# Parse stash pages
 	var cursor := BitCursor.new(data, begin_byte << 3)
-	var page_number := 1
-	while true:
-		if not cursor.can_read(16):
-			return null
-		elif cursor._data.decode_u16(cursor._bit_pos>>3) == STASH_PAGE_SIGNATURE:
-			var plugy_page := PlugyStashPage.new()
-			plugy_page.page_number = page_number
-			var error := plugy_page.parse_from_cursor(cursor)
-			if error:
-				return error
-			stash_pages.append(plugy_page)
-			page_number += 1
-		else:
-			return null
+	for page_index: int in page_count:
+		var plugy_page := PlugyStashPage.new()
+		plugy_page.page_number = page_index + 1
+		var error := plugy_page.parse_from_cursor(cursor)
+		if error:
+			return error
+		stash_pages.append(plugy_page)
+	
 	return null
 
 
@@ -65,7 +62,7 @@ func get_total_item_count() -> int:
 
 
 func get_page_count() -> int:
-	return stash_pages.size()
+	return page_count
 
 
 func get_all_item_lists() -> Array[D2ItemList]:
@@ -76,6 +73,7 @@ func get_all_item_lists() -> Array[D2ItemList]:
 
 
 class PlugyStashPage:
+	const STASH_PAGE_SIGNATURE := 0x5453 ## ST
 	const FLAGS_BYTE_OFFSET := 2
 	const FLAGS_BYTE_LENGTH := 4
 	const PAGE_NAME_MAX_CHARACTERS := 21
@@ -86,6 +84,9 @@ class PlugyStashPage:
 	
 	
 	func parse_from_cursor(cursor: BitCursor) -> D2ParseError:
+		if cursor._data.decode_u16(cursor._bit_pos>>3) != STASH_PAGE_SIGNATURE:
+			var _error := D2ParseError.new("Invalid PlugY stash page header")
+			return _error
 		cursor.discard_bits(FLAGS_BYTE_OFFSET * 8) # 2
 		# Skip flags section
 		if cursor._data.decode_u16(cursor._bit_pos>>3) != ItemParser.ITEM_SIGNATURE:
@@ -98,7 +99,7 @@ class PlugyStashPage:
 			page_name += char(char_code)
 		# Cursor is now at item list
 		item_list = D2ItemList.new()
-		var result := item_list.parse_from_cursor(cursor)
-		if result:
-			result = D2ParseError.new("Could not parse PlugY page: %s (%d)\n%s" % [page_name, page_number, result.error_message])
-		return result
+		var error := item_list.parse_from_cursor(cursor)
+		if error:
+			error = D2ParseError.new("Could not parse PlugY page: %s (%d)\n%s" % [page_name, page_number, error.error_message])
+		return error
