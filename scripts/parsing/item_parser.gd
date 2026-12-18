@@ -161,9 +161,14 @@ static func _parse_item_at_cursor(item: D2Item, cursor: BitCursor, list_start_by
 			item.required_level = maxi(item.required_level, req_level_set)
 		D2Item.ItemRarity.UNIQUE:
 			item.unique_id = cursor.read_bits(12)
-			item.item_name = TxtDB.get_item_unique_name(item.unique_id)
-			var req_level_unique: int = TxtDB.get_item_required_level_unique(item.unique_id)
-			item.required_level = maxi(item.required_level, req_level_unique)
+			if item.unique_id in TxtDB.QUEST_UNIQUE_IDS:
+				item.is_quest = true
+			if item.unique_id == 4095:
+				item.item_name = item.base_name
+			else:
+				item.item_name = TxtDB.get_item_unique_name(item.unique_id)
+				var req_level_unique: int = TxtDB.get_item_required_level_unique(item.unique_id)
+				item.required_level = maxi(item.required_level, req_level_unique)
 		D2Item.ItemRarity.RARE, D2Item.ItemRarity.CRAFTED:
 			item.first_rare_name_id = cursor.read_bits(8)
 			item.second_rare_name_id = cursor.read_bits(8)

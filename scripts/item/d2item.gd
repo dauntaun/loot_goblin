@@ -89,6 +89,7 @@ var required_level: int
 var is_misc: bool
 var is_rune: bool
 var is_tome: bool
+var is_quest: bool
 var is_stackable: bool
 var runeword_id: int
 var personalized_name: String

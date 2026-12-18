@@ -37,8 +37,9 @@ const TREASURE_CLASS_ITEMS: Dictionary[String, Array] = {
  "TC3": ["buc", "cap", "clb", "dgr", "ob1", "hax", "jav", "ktr", "lea", "lbt", "lgl", "qui", "lbl", "scp", "sbw", "sst", "ssd", "tkf", "wnd"],
 }
 
-const DCLONE_CODES := ["utb", "uh9", "uth", "7qr", "7bs"]
-const RATHMA_CODES := ["rbe", "rar", "ram"]
+const DCLONE_CODES: Array[String] = ["utb", "uh9", "uth", "7qr", "7bs"]
+const RATHMA_CODES: Array[String] = ["rbe", "rar", "ram"]
+const QUEST_UNIQUE_IDS: Array[int] = [123, 124, 125, 126, 127, 128, 4095]
 const CLASS_ID_BY_CODE: Dictionary[String, int] = {
 	"ama": 0,
 	"sor": 1,
@@ -937,7 +938,7 @@ func get_item_invfile(item: D2Item) -> Texture2D:
 	else:
 		invfile = all_codes[item.code_string]["invfile"]
 	if item.rarity == D2Item.ItemRarity.UNIQUE:
-		var unique_invfile: String = unique_items[item.unique_id]["invfile"]
+		var unique_invfile: String = unique_items.get(item.unique_id, {}).get("invfile", "")
 		if unique_invfile == "":
 			unique_invfile = all_codes[item.code_string].get("uniqueinvfile", "")
 		else:

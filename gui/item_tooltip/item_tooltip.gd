@@ -113,8 +113,9 @@ func update_tooltip(item: D2Item) -> void:
 		if item.has_runeword:
 			label.pop()
 			label.push_color(D2Colors.COLOR_GRAY)
-		label.add_text(item.base_name)
-		label.newline()
+		if not item.is_quest:
+			label.add_text(item.base_name)
+			label.newline()
 	label.pop()
 	
 	# Socketed runes
