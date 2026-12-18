@@ -60,6 +60,15 @@ static func _parse_item_at_cursor(item: D2Item, cursor: BitCursor, list_start_by
 	
 	# Ear return
 	if item.is_ear:
+		cursor.discard_bits(3) # ear class 76
+		cursor.discard_bits(7) # ear level 79
+		var ear_name := "" # 86
+		for i: int in 15:
+			var char_code: int = cursor.read_bits(7)
+			if char_code == 0:
+				break
+			ear_name += char(char_code)
+			
 		item.code_string = "ear"
 		item.item_type = TxtDB.get_item_type(item.code_string)
 		item.is_misc = true
