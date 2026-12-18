@@ -117,6 +117,11 @@ const MODIFY_TBL: Dictionary[String, String] = {
 	"StrSklTabItem6" : "+%d to Combat Skills",
 }
 
+const MODIFY_UNIQUES: Dictionary[int, Dictionary] = {
+	339: {"lvl req": "54", "code": "7cr2"}, # Armageddon's blade
+	352: {"lvl req": "75", "code": "rin"}, # Kadala's Heirloom
+}
+
 const CUSTOM_PROPERTIES: Dictionary[String, Dictionary] = {
 	"dmg-max": {"stat1": "mindamage", "stat2": "secondary_mindamage", "stat3": "item_throw_mindamage"},
 	"dmg-min": {"stat1": "maxdamage", "stat2": "secondary_maxdamage", "stat3": "item_throw_maxdamage"},
@@ -350,6 +355,11 @@ func _build_database() -> void:
 	# Setup hidden stats
 	for stat_id: int in HIDDEN_STATS:
 		item_stat_cost[stat_id]["descfunc"] = 0
+	# Setup hardcoded uniques
+	for unique_id: int in MODIFY_UNIQUES:
+		var unique: Dictionary = unique_items[unique_id]
+		for key: String in MODIFY_UNIQUES[unique_id]:
+			unique[key] = MODIFY_UNIQUES[unique_id][key]
 	
 	# Setup localization
 	localization_table = {}
@@ -520,7 +530,7 @@ func _build_database() -> void:
 	var unique_entries: Array[GrailEntry]
 	for unique_id: int in unique_items:
 		var row: Dictionary = unique_items[unique_id]
-		if int(row["enabled"]) != 1 or int(row["lvl"]) == 0:
+		if (int(row["enabled"]) != 1 or int(row["lvl"]) == 0) and unique_id != 352 and unique_id != 339: #Kadala and Armageddons blade
 			continue
 		var code_string: String = row["code"]
 		var type := get_item_type(code_string)
@@ -535,6 +545,8 @@ func _build_database() -> void:
 		unique_entry.item_code = code_string
 		# Setup exclusions from completion count
 		if (code_string in DCLONE_CODES or code_string in RATHMA_CODES) and row["rarity"] == "0":
+			unique_entry.is_excluded = true
+		if unique_id == 352 or unique_id == 339:
 			unique_entry.is_excluded = true
 		match unique_id: # Paired uniques: Arm of King Leoric, Cyclopean, Akarat
 			473:
@@ -579,6 +591,8 @@ func _build_database() -> void:
 			main_category = Grail.UniqueCategory.RING
 		elif base == "Amulet":
 			main_category = Grail.UniqueCategory.AMULET
+		elif type == "2H Crystal Sword":
+			main_category = Grail.UniqueCategory.SWORD
 		else:
 			main_category = Grail.UniqueCategory.keys().find(type.to_upper())
 		unique_entry.main_category = main_category
@@ -606,6 +620,8 @@ func _build_database() -> void:
 			return a.main_category < b.main_category
 		if sort_by_id and a.txt_id != b.txt_id:
 			return a.txt_id < b.txt_id
+		if a.is_excluded != b.is_excluded:
+			return b.is_excluded
 		if a.req_level != b.req_level:
 			return a.req_level < b.req_level
 		if a.item_tier != b.item_tier:

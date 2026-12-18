@@ -67,7 +67,7 @@ func _build_tree(entries: Array[GrailEntry]) -> void:
 		else:
 			row.set_custom_color(1, D2Colors.COLOR_GRAY)
 		row.set_text(2, str(entry.req_level))
-		row.set_text(3, str(entry.item_qlvl))
+		row.set_text(3, str(entry.item_qlvl) if entry.item_qlvl != 0 else "")
 		row.set_text(4, entry.item_tc)
 		if entry.item_tc == "TC87":
 			row.set_custom_color(4, D2Colors.COLOR_CRAFTED)
