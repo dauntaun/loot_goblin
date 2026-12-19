@@ -207,6 +207,9 @@ func update_tooltip(item: D2Item) -> void:
 	if item.required_level > 0:
 		label.add_text("Required Level: %d" % [item.required_level])
 		label.newline()
+	if GlobalSettings.debug_info and item.unique_signature != 0:
+			label.add_text("Signature: 0x%08X" % item.unique_signature)
+			label.newline()
 	
 	# Properties
 	if not item.is_misc and not item.is_identified:
