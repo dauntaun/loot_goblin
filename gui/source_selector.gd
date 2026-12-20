@@ -138,6 +138,7 @@ func get_source_stash_ids() -> Array[int]:
 					stash_ids.append(StashRegistry.get_compendium_stash_id())
 				SourceSelector.PD2Source.CHARACTER:
 					stash_ids.append(StashRegistry.get_character_stash_id(_selected_character_id))
+					stash_ids.append(StashRegistry.get_mercenary_stash_id(_selected_character_id))
 	return stash_ids
 
 
