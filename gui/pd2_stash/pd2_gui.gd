@@ -5,7 +5,7 @@ signal item_selected
 
 var _selected_item_rects: Array[ItemRect]
 var _context_menu: StashContextMenu
-var _right_clicked_grid: StashPageGUI
+var _right_clicked_container: Control
 
 @onready var _goblin_gui: GoblinStashGUI = %GoblinStash
 
@@ -40,11 +40,9 @@ func _ready() -> void:
 	StashRegistry.registration_completed.connect(_init_pd2_gui)
 
 
-func _on_item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool) -> void:
+func _on_item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool, container: Control) -> void:
 	if right_click:
-		var parent := item_rect.get_parent()
-		if parent is StashPageGUI:
-			_on_grid_right_clicked(parent)
+		_on_grid_right_clicked(container)
 		return
 	if double_click and ItemSelection.can_transfer_selection() and GlobalSettings.double_click_transfer:
 		ItemSelection.transfer_selection()
@@ -87,7 +85,6 @@ func clear_selection() -> void:
 	for item_rect: ItemRect in _selected_item_rects:
 		if is_instance_valid(item_rect):
 			item_rect.deselect()
-	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, true)
 	_selected_item_rects.clear()
 
 
@@ -110,7 +107,6 @@ func set_destination_with_current_source() -> void:
 func _on_selected_item_tree_exited(item_rect: ItemRect) -> void:
 	if item_rect:
 		_selected_item_rects.erase(item_rect)
-		
 	_update_selection()
 
 
@@ -123,7 +119,6 @@ func _update_selection() -> void:
 			
 	ItemSelection.set_selection(selected_items)
 	_goblin_gui.set_destination_with_current_source()
-	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, selected_items.is_empty())
 	item_selected.emit()
 
 
@@ -133,19 +128,18 @@ func _on_context_menu_picked(option: StashContextMenu.ContextOption, _parameters
 			ItemSelection.transfer_selection()
 		StashContextMenu.ContextOption.SELECT_ALL:
 			clear_selection()
-			for item_rect: ItemRect in _right_clicked_grid._item_rect_mapping.values():
+			for item_rect: ItemRect in _right_clicked_container._item_rect_mapping.values():
 				item_rect.select()
-			_selected_item_rects = _right_clicked_grid._item_rect_mapping.values()
-			ItemSelection.set_selection(_right_clicked_grid._item_rect_mapping.keys())
+			_selected_item_rects = _right_clicked_container._item_rect_mapping.values()
+			ItemSelection.set_selection(_right_clicked_container._item_rect_mapping.keys())
 			_goblin_gui.set_destination_with_current_source()
-			_context_menu.disable_option(StashContextMenu.ContextOption.SEND, _right_clicked_grid._item_rect_mapping.keys().is_empty())
 			item_selected.emit()
 		StashContextMenu.ContextOption.TOGGLE_TRANSFER:
 			visible = not visible
 
 
-func _on_grid_right_clicked(grid: StashPageGUI) -> void:
-	_right_clicked_grid = grid
+func _on_grid_right_clicked(container: Control) -> void:
+	_right_clicked_container = container
 	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, not ItemSelection.can_transfer_selection())
 	_context_menu.position = get_global_mouse_position()
 	_context_menu.popup()

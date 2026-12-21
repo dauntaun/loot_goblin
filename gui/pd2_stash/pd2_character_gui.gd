@@ -1,7 +1,7 @@
 class_name PD2CharacterGUI
 extends Control
 
-signal item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool)
+signal item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool, container: Control)
 signal grid_right_clicked(grid: StashPageGUI)
 signal grid_left_clicked(grid: StashPageGUI)
 
@@ -15,14 +15,14 @@ var _merc_view: CharacterStashView
 
 
 func _ready() -> void:
-	char_inventory.item_rect_clicked.connect(_relay_item_rect_clicked)
-	cube_inventory.item_rect_clicked.connect(_relay_item_rect_clicked)
+	char_inventory.item_rect_clicked.connect(_relay_item_rect_clicked.bind(char_inventory))
+	cube_inventory.item_rect_clicked.connect(_relay_item_rect_clicked.bind(cube_inventory))
 	char_inventory.right_clicked_grid.connect(_relay_right_clicked_grid.bind(char_inventory))
 	char_inventory.left_clicked_grid.connect(func() -> void: grid_left_clicked.emit(char_inventory))
 	cube_inventory.right_clicked_grid.connect(_relay_right_clicked_grid.bind(cube_inventory))
 	cube_inventory.left_clicked_grid.connect(func() -> void: grid_left_clicked.emit(cube_inventory))
-	char_equip.item_rect_clicked.connect(_relay_item_rect_clicked)
-	merc_equip.item_rect_clicked.connect(_relay_item_rect_clicked)
+	char_equip.item_rect_clicked.connect(_relay_item_rect_clicked.bind(char_equip))
+	merc_equip.item_rect_clicked.connect(_relay_item_rect_clicked.bind(merc_equip))
 
 
 func init_character_inventory(char_stash_view: CharacterStashView, merc_stash_view: CharacterStashView = null) -> void:
@@ -60,8 +60,8 @@ func _reset_character_inventory() -> void:
 	cube_inventory._reset()
 
 
-func _relay_item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool) -> void:
-	item_rect_clicked.emit(item_rect, double_click, right_click)
+func _relay_item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool, container: Control) -> void:
+	item_rect_clicked.emit(item_rect, double_click, right_click, container)
 
 
 func _relay_right_clicked_grid(grid: StashPageGUI) -> void:

@@ -1,7 +1,6 @@
 class_name CharacterEquipGUI
 extends PanelContainer
 
-
 signal item_rect_clicked(item_rect: ItemRect, double_click: bool, right_click: bool)
 
 const ITEM_RECT_SCENE = preload("uid://dmcf3j2822imo")
@@ -82,7 +81,6 @@ func add_item_rect(item: D2Item) -> void:
 	equip_map[item.equipped_id].add_child(item_rect)
 	_item_rect_mapping[item] = item_rect
 	item_rect.init_rect(item)
-	#item_rect.hide_background_texture()
 	item_rect.rect_clicked.connect(_relay_item_rect_clicked.bind(item_rect))
 
 
@@ -116,4 +114,3 @@ func _reset() -> void:
 
 func _relay_item_rect_clicked(double_click: bool, right_click: bool, item_rect: ItemRect) -> void:
 	item_rect_clicked.emit(item_rect, double_click, right_click)
-	
