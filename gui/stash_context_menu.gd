@@ -23,6 +23,7 @@ func enable_sort_submenu() -> void:
 	_sort_menu.add_radio_check_item("Ethereal", ItemSorter.SortKey.ETH)
 	_sort_menu.add_radio_check_item("Corruption", ItemSorter.SortKey.CORRUPT)
 	_sort_menu.add_radio_check_item("Sockets", ItemSorter.SortKey.SOCKETS)
+	_sort_menu.add_radio_check_item("Stash", ItemSorter.SortKey.STASH)
 	_sort_menu.add_radio_check_item("Type", ItemSorter.SortKey.TYPE)
 	_sort_menu.add_radio_check_item("Base", ItemSorter.SortKey.BASE)
 	_sort_menu.add_radio_check_item("Average damage", ItemSorter.SortKey.DAM)
