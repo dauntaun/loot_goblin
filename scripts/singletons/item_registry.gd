@@ -5,6 +5,10 @@ var item_register: Dictionary[int, D2Item] ## item_id -> D2Item
 var item_data_register: Dictionary[int, int] ## item_id -> stash_id (d2itemlist)
 var item_view_register: Dictionary[int, int] ## item_id -> stash_id (view)
 
+func register_item(item: D2Item, item_id, stash_id: int) -> void:
+	item_data_register[item_id] = stash_id
+	item_register[item_id] = item
+
 
 func get_item_data_stash_id(item_id: int) -> int:
 	return item_data_register[item_id]

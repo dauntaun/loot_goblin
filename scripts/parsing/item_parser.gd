@@ -23,8 +23,7 @@ static func parse_item_list_at_cursor(cursor: BitCursor, item_count: int, item_l
 					_append_last_item_to_error_message(error, item_list._items[-1])
 				return error
 			item.item_id = item_id_counter
-			ItemRegistry.item_data_register[item_id_counter] = stash_id
-			ItemRegistry.item_register[item_id_counter] = item
+			ItemRegistry.register_item(item, item_id_counter, stash_id)
 			item_id_counter += 1
 			item_list._items.append(item)
 		else:
