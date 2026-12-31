@@ -7,3 +7,4 @@ export_presets.cfg
 /local_data/
 *.exe
 .*~lock.*
+*.tmp
