@@ -183,7 +183,6 @@ func _on_context_menu_picked(option: StashContextMenu.ContextOption, parameters:
 	match option:
 		StashContextMenu.ContextOption.SEND:
 			ItemSelection.transfer_selection()
-			_context_menu.disable_option(StashContextMenu.ContextOption.SEND, true)
 		StashContextMenu.ContextOption.SELECT_ALL:
 			_current_itemlist_controller.select_all_items()
 		StashContextMenu.ContextOption.TOGGLE_TRANSFER:
@@ -201,18 +200,15 @@ func _on_items_selected(items: Array[D2Item]) -> void:
 	ItemSelection.set_selection(items)
 	_pd2_gui.set_destination_with_current_source()
 	item_selected.emit()
-	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, not ItemSelection.can_transfer_selection())
 
 
 func _on_item_double_clicked() -> void:
 	if _pd2_gui.visible and ItemSelection.can_transfer_selection() and GlobalSettings.double_click_transfer:
 		ItemSelection.transfer_selection()
-		_context_menu.disable_option(StashContextMenu.ContextOption.SEND, true)
 
 
 func clear_selection() -> void:
 	_current_itemlist_controller.clear_selection()
-	_context_menu.disable_option(StashContextMenu.ContextOption.SEND, true)
 
 
 func _switch_itemlist_controller(controller: BasicItemListController) -> void:
